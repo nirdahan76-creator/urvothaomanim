@@ -2534,8 +2534,7 @@ window.BUSINESSES = [
     "link": "https://www.instagram.com/russo_coffee?igsh=M3JiM3oyYmcxcG1m",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJa1JTyfkPHRURlcg-CnP0uUE",
-    "pinFromGoogle": true
+    "googleId": "ChIJa1JTyfkPHRURlcg-CnP0uUE"
   },
   {
     "id": "g2",
@@ -2574,8 +2573,7 @@ window.BUSINESSES = [
     "link": "https://tabitisrael.co.il/site/%D7%94%D7%A4%D7%95%D7%93%D7%99-%D7%A9%D7%9C-%D7%91%D7%A8%D7%91%D7%99",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJ0Qu7P7gPHRURAFcsKJXNoSc",
-    "pinFromGoogle": true
+    "googleId": "ChIJ0Qu7P7gPHRURAFcsKJXNoSc"
   },
   {
     "id": "g3",
@@ -2605,8 +2603,7 @@ window.BUSINESSES = [
     "link": "http://www.btbfoodfirst.com/",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJSyN2HgAPHRURuU2SMr4pnlw",
-    "pinFromGoogle": true
+    "googleId": "ChIJSyN2HgAPHRURuU2SMr4pnlw"
   },
   {
     "id": "g4",
@@ -2650,8 +2647,7 @@ window.BUSINESSES = [
     "hoursFrom": "google",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJVT5qExcPHRURdtyQr54d8_A",
-    "pinFromGoogle": true
+    "googleId": "ChIJVT5qExcPHRURdtyQr54d8_A"
   },
   {
     "id": "g5",
@@ -2665,8 +2661,7 @@ window.BUSINESSES = [
     "hours": null,
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJEZ2oRiAPHRUR3uEQlsQEm0M",
-    "pinFromGoogle": true
+    "googleId": "ChIJEZ2oRiAPHRUR3uEQlsQEm0M"
   },
   {
     "id": "g6",
@@ -2708,8 +2703,7 @@ window.BUSINESSES = [
     "link": "https://www.facebook.com/profile.php?id=100089478540727&mibextid=ZbWKwL",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJJRpYGh4PHRURRoiWyxTpuJM",
-    "pinFromGoogle": true
+    "googleId": "ChIJJRpYGh4PHRURRoiWyxTpuJM"
   },
   {
     "id": "g7",
@@ -2723,8 +2717,7 @@ window.BUSINESSES = [
     "hours": null,
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJ00SvpW4RHRUR81SgNs3KTHQ",
-    "pinFromGoogle": true
+    "googleId": "ChIJ00SvpW4RHRUR81SgNs3KTHQ"
   },
   {
     "id": "g8",
@@ -2762,8 +2755,7 @@ window.BUSINESSES = [
     "hoursFrom": "google",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo",
-    "pinFromGoogle": true
+    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo"
   },
   {
     "id": "g9",
@@ -2802,8 +2794,7 @@ window.BUSINESSES = [
     "link": "https://instagram.com/pablo4health?utm_medium=copy_link",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJM1aNHhEPHRUR0ABuuJeHKs0",
-    "pinFromGoogle": true
+    "googleId": "ChIJM1aNHhEPHRUR0ABuuJeHKs0"
   },
   {
     "id": "g10",
@@ -2836,8 +2827,7 @@ window.BUSINESSES = [
     "link": "http://www.yaaritbukanet.com/",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJE4GuCTMPHRURVK_GiApg2Dw",
-    "pinFromGoogle": true
+    "googleId": "ChIJE4GuCTMPHRURVK_GiApg2Dw"
   }
 ];
 
@@ -3089,46 +3079,6 @@ window.COORDS = {
   "o26": [
     32.472296,
     34.980251
-  ],
-  "g1": [
-    32.473164,
-    34.980691
-  ],
-  "g2": [
-    32.47296,
-    34.980919
-  ],
-  "g3": [
-    32.472993,
-    34.981077
-  ],
-  "g4": [
-    32.472363,
-    34.981934
-  ],
-  "g5": [
-    32.472929,
-    34.981386
-  ],
-  "g6": [
-    32.472399,
-    34.981556
-  ],
-  "g7": [
-    32.472005,
-    34.981448
-  ],
-  "g8": [
-    32.472223,
-    34.981627
-  ],
-  "g9": [
-    32.47209,
-    34.981208
-  ],
-  "g10": [
-    32.472744,
-    34.980914
   ]
 };
 
