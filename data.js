@@ -59,6 +59,11 @@ window.CATEGORIES = [
     "id": "stay",
     "label": "לינה ואירועים",
     "icon": "🏕️"
+  },
+  {
+    "id": "secondhand",
+    "label": "יד שנייה",
+    "icon": "♻️"
   }
 ];
 
@@ -450,7 +455,7 @@ window.BUSINESSES = [
     "id": "bmxga436b",
     "unit": 21,
     "name": "הבארטר",
-    "cat": "food",
+    "cat": "secondhand",
     "short": "פיצה וחנות יד שנייה",
     "desc": "",
     "tags": [],
