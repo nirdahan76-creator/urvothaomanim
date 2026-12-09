@@ -274,7 +274,6 @@ window.BUSINESSES = [
     "verified": true,
     "source": "migdalor-news.co.il",
     "hoursFrom": "google",
-    "pinFromGoogle": true,
     "googleId": "ChIJLb-iIpkPHRUROspxtPpNn1M"
   },
   {
@@ -1004,7 +1003,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "https://www.shirsol.com/",
-    "pinFromGoogle": true,
     "googleId": "ChIJg4bGJWoPHRURoVRt286Qr9s"
   },
   {
@@ -1118,7 +1116,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "https://natalylevin.com/",
-    "pinFromGoogle": true,
     "googleId": "ChIJa9bKpqoPHRURiY-Sx8w-jUU"
   },
   {
@@ -1275,7 +1272,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "http://www.earthcode.co.il/",
-    "pinFromGoogle": true,
     "googleId": "ChIJG-blPb0RHBURpFAvwQTbVRE"
   },
   {
@@ -1312,7 +1308,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "http://www.teahouse.co.il/",
-    "pinFromGoogle": true,
     "googleId": "ChIJ-QePliUPHRURhI4iR3t3Cds"
   },
   {
@@ -1349,7 +1344,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "https://www.hadasmor.com/",
-    "pinFromGoogle": true,
     "googleId": "ChIJ3-hX57APHRUREWyOH2tSHMc"
   },
   {
@@ -1506,7 +1500,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "https://or-ot.co.il/",
-    "pinFromGoogle": true,
     "googleId": "ChIJKaj5FZgPHRUR6uCYfXNdMFs"
   },
   {
@@ -1579,7 +1572,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "https://ahavastones.co.il/",
-    "pinFromGoogle": true,
     "googleId": "ChIJUbzIXgUPHRURi-I_oE6wE8I"
   },
   {
@@ -1650,49 +1642,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "googleId": "ChIJpc5I4_0PHRURUbKuEttzXR0"
-  },
-  {
-    "id": "o24",
-    "unit": 45,
-    "name": "תענוג",
-    "cat": "design",
-    "short": "חנות / גלריה",
-    "desc": "",
-    "tags": [],
-    "phone": "052-551-1612",
-    "hours": [
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
-      ],
-      null
-    ],
-    "hoursGeneral": true,
-    "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
-    "link": "http://www.taanugshop.co.il/",
-    "pinFromGoogle": true,
-    "googleId": "ChIJXXJkLD8PHRURYSfccZlkHQY"
   },
   {
     "id": "o25",
@@ -1780,7 +1729,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "http://mey-art.com/",
-    "pinFromGoogle": true,
     "googleId": "ChIJ4xqCunUPHRURRi_dLowVMZE"
   },
   {
@@ -1863,7 +1811,6 @@ window.BUSINESSES = [
     "verified": false,
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "link": "https://tobejewelry.com/",
-    "pinFromGoogle": true,
     "googleId": "ChIJpbjAxmXXAhURKhzBK7s67i0"
   },
   {
@@ -2209,7 +2156,6 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "http://ontopo.com/65896962?source=google",
-    "pinFromGoogle": true,
     "googleId": "ChIJ93xAHwAPHRURArzjToe306Q"
   },
   {
@@ -2758,45 +2704,6 @@ window.BUSINESSES = [
     "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo"
   },
   {
-    "id": "g9",
-    "unit": 77,
-    "name": "פבלו קברל – גלשנים",
-    "cat": "design",
-    "short": "תיקון ואומנות גלשנים",
-    "desc": "",
-    "tags": [],
-    "phone": "050-902-8507",
-    "hours": [
-      [
-        "12:00",
-        "17:00"
-      ],
-      [
-        "12:00",
-        "17:00"
-      ],
-      [
-        "12:00",
-        "17:00"
-      ],
-      [
-        "12:00",
-        "17:00"
-      ],
-      [
-        "12:00",
-        "17:00"
-      ],
-      null,
-      null
-    ],
-    "hoursFrom": "google",
-    "link": "https://instagram.com/pablo4health?utm_medium=copy_link",
-    "verified": false,
-    "source": "Google Places",
-    "googleId": "ChIJM1aNHhEPHRUR0ABuuJeHKs0"
-  },
-  {
     "id": "g10",
     "unit": 78,
     "name": "Yaarit Bukanet",
@@ -2909,27 +2816,27 @@ window.EVENTS = [
 
 window.COORDS = {
   "hatzvi": [
-    32.47203,
-    34.981166
+    32.47198,
+    34.981167
   ],
   "ananda": [
-    32.471989,
-    34.981504
+    32.47193,
+    34.981511
   ],
   "olika": [
-    32.472473,
-    34.981686
+    32.472462,
+    34.981645
   ],
   "pakapaka": [
-    32.472428,
-    34.980946
+    32.472379,
+    34.980953
   ],
   "local": [
     32.472288,
     34.980673
   ],
   "traklin": [
-    32.472817,
+    32.472786,
     34.981075
   ],
   "ruti": [
@@ -2949,8 +2856,8 @@ window.COORDS = {
     34.980335
   ],
   "leiblev": [
-    32.472052,
-    34.981686
+    32.471952,
+    34.981688
   ],
   "herschele": [
     32.473926,
@@ -2969,16 +2876,16 @@ window.COORDS = {
     34.981422
   ],
   "o2": [
-    32.472274,
-    34.981086
+    32.47215,
+    34.980815
   ],
   "o20": [
-    32.472401,
-    34.981461
+    32.472384,
+    34.981476
   ],
   "o36": [
-    32.472143,
-    34.981413
+    32.472087,
+    34.981441
   ],
   "o37": [
     32.473627,
@@ -2993,92 +2900,84 @@ window.COORDS = {
     34.981713
   ],
   "o43": [
-    32.472252,
-    34.981574
+    32.472155,
+    34.981567
   ],
   "o44": [
-    32.47246,
-    34.981526
+    32.472393,
+    34.981504
   ],
   "o23": [
     32.473917,
     34.982867
   ],
-  "studiobapardes": [
-    32.473185,
-    34.982018
-  ],
   "oblomov": [
-    32.472513,
-    34.981453
+    32.471913,
+    34.981438
   ],
   "cosmic": [
-    32.471868,
-    34.981435
+    32.4719,
+    34.981405
   ],
   "o1": [
-    32.47245,
-    34.98171
-  ],
-  "o6": [
-    32.471884,
-    34.981281
-  ],
-  "o9": [
-    32.472839,
-    34.981538
-  ],
-  "o13": [
-    32.472755,
-    34.981917
-  ],
-  "o14": [
-    32.471934,
-    34.981453
-  ],
-  "o15": [
-    32.472422,
-    34.981303
+    32.47179,
+    34.981013
   ],
   "o18": [
-    32.471983,
-    34.981581
-  ],
-  "o19": [
-    32.472979,
-    34.981334
-  ],
-  "o21": [
-    32.472524,
-    34.981559
+    32.472293,
+    34.981277
   ],
   "o22": [
-    32.472407,
-    34.982568
-  ],
-  "o24": [
-    32.472569,
-    34.981657
+    32.472695,
+    34.982572
   ],
   "o25": [
-    32.472665,
-    34.982455
-  ],
-  "o28": [
-    32.471921,
-    34.981408
+    32.472781,
+    34.982448
   ],
   "o34": [
-    32.473172,
-    34.980687
+    32.473014,
+    34.980785
   ],
-  "o38": [
-    32.472597,
-    34.981564
+  "g2": [
+    32.472946,
+    34.980828
+  ],
+  "g8": [
+    32.472446,
+    34.981582
+  ],
+  "o47": [
+    32.472315,
+    34.980917
+  ],
+  "o46": [
+    32.472222,
+    34.980914
+  ],
+  "o31": [
+    32.47255,
+    34.981743
   ],
   "o26": [
-    32.472296,
-    34.980251
+    32.472127,
+    34.981984
+  ],
+  "o17": [
+    32.472464,
+    34.981614
+  ],
+  "o7": [
+    32.471901,
+    34.981375
+  ],
+  "o4": [
+    32.473716,
+    34.982156
+  ],
+  "o3": [
+    32.47169,
+    34.981129
   ]
 };
 
