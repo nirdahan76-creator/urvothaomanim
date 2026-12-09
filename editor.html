@@ -442,6 +442,11 @@ function loadData(x, msg){ D = clone(x); selBiz = null; endFeatEdit(); fillForm(
 // ---------- direct publish (GitHub Pages + GitHub API) ----------
 const GHK = "uravot-gh", SHAK = KEY + "-sha";
 const gh = () => JSON.parse(localStorage.getItem(GHK) || "null");
+// אם המאגר שונה שם – העורך שרץ ב-GitHub Pages מעדכן לבד את שם המאגר לפי הכתובת
+(() => { const c = gh(); if (!c || !location.hostname.endsWith(".github.io")) return;
+  const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
+  if (repo && !repo.includes(".") && c.owner.toLowerCase() === owner.toLowerCase() && c.repo !== repo){ c.repo = repo; localStorage.setItem(GHK, JSON.stringify(c)); }
+})();
 function markDirty(){ const b = $("#bPub"); if (b) b.classList.toggle("dirty", !!localStorage.getItem(KEY)); }
 const b64enc = s => { const u = new TextEncoder().encode(s); let t = ""; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
