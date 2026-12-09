@@ -316,7 +316,7 @@ $("#f").onsubmit = e => {
     instagram: f.instagram.value.trim() || undefined, facebook: f.facebook.value.trim() || undefined, link: f.link.value.trim() || undefined,
     hours, verified: f.verified.checked };
   const b = editing && D.BUSINESSES.find(x => x.id === editing);
-  if (b){ Object.assign(b, data); save(); refresh(); toast("העסק עודכן"); return; }
+  if (b){ if (JSON.stringify(b.hours) !== JSON.stringify(hours)) delete b.hoursGeneral; Object.assign(b, data); save(); refresh(); toast("העסק עודכן"); return; }
   const id = "b" + Date.now().toString(36);
   D.BUSINESSES.push({ id, unit: Math.max(0, ...D.BUSINESSES.map(x => x.unit || 0)) + 1, ...data, source: "עורך המפה" });
   D.COORDS[id] = centerSpot(); save(); selectBiz(id, true); toast("העסק נוסף – גררו את הסיכה למקום");
