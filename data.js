@@ -2502,6 +2502,342 @@ window.BUSINESSES = [
     "hoursGeneral": true,
     "verified": false,
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+  },
+  {
+    "id": "g1",
+    "unit": 69,
+    "name": "קפה רוסו",
+    "cat": "coffee",
+    "short": "בית קפה",
+    "desc": "",
+    "tags": [],
+    "phone": "054-460-1779",
+    "hours": [
+      null,
+      null,
+      null,
+      [
+        "09:00",
+        "14:00"
+      ],
+      [
+        "09:00",
+        "14:00"
+      ],
+      [
+        "09:00",
+        "15:00"
+      ],
+      null
+    ],
+    "hoursFrom": "google",
+    "link": "https://www.instagram.com/russo_coffee?igsh=M3JiM3oyYmcxcG1m",
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJa1JTyfkPHRURlcg-CnP0uUE",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g2",
+    "unit": 70,
+    "name": "הפודי של ברבי",
+    "cat": "food",
+    "short": "פוד טראק – פיתות ואסאדו",
+    "desc": "",
+    "tags": [],
+    "phone": "073-327-7266",
+    "hours": [
+      null,
+      [
+        "12:00",
+        "18:30"
+      ],
+      [
+        "12:00",
+        "18:30"
+      ],
+      [
+        "12:00",
+        "18:30"
+      ],
+      [
+        "12:00",
+        "22:30"
+      ],
+      [
+        "12:00",
+        "16:00"
+      ],
+      null
+    ],
+    "hoursFrom": "google",
+    "link": "https://tabitisrael.co.il/site/%D7%94%D7%A4%D7%95%D7%93%D7%99-%D7%A9%D7%9C-%D7%91%D7%A8%D7%91%D7%99",
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJ0Qu7P7gPHRURAFcsKJXNoSc",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g3",
+    "unit": 71,
+    "name": "BTB Tacos",
+    "cat": "food",
+    "short": "טאקו",
+    "desc": "",
+    "tags": [],
+    "phone": "052-328-4077",
+    "hours": [
+      null,
+      null,
+      null,
+      null,
+      [
+        "16:00",
+        "00:00"
+      ],
+      [
+        "09:00",
+        "15:00"
+      ],
+      null
+    ],
+    "hoursFrom": "google",
+    "link": "http://www.btbfoodfirst.com/",
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJSyN2HgAPHRURuU2SMr4pnlw",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g4",
+    "unit": 72,
+    "name": "Casalinga",
+    "cat": "food",
+    "short": "מסעדה",
+    "desc": "",
+    "tags": [],
+    "phone": "055-456-8111",
+    "hours": [
+      [
+        "08:00",
+        "16:00"
+      ],
+      [
+        "08:00",
+        "16:00"
+      ],
+      [
+        "08:00",
+        "23:00"
+      ],
+      [
+        "08:00",
+        "23:30"
+      ],
+      [
+        "08:00",
+        "23:30"
+      ],
+      [
+        "08:00",
+        "16:00"
+      ],
+      [
+        "20:00",
+        "23:30"
+      ]
+    ],
+    "hoursFrom": "google",
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJVT5qExcPHRURdtyQr54d8_A",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g5",
+    "unit": 73,
+    "name": "המכוילה",
+    "cat": "night",
+    "short": "בר",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJEZ2oRiAPHRUR3uEQlsQEm0M",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g6",
+    "unit": 74,
+    "name": "אדמת פרא",
+    "cat": "art",
+    "short": "גלריה לאמנות",
+    "desc": "",
+    "tags": [],
+    "phone": "050-640-3249",
+    "hours": [
+      [
+        "10:00",
+        "17:00"
+      ],
+      [
+        "10:00",
+        "18:00"
+      ],
+      [
+        "10:00",
+        "18:00"
+      ],
+      [
+        "10:00",
+        "19:00"
+      ],
+      [
+        "10:00",
+        "19:00"
+      ],
+      [
+        "09:30",
+        "16:00"
+      ],
+      null
+    ],
+    "hoursFrom": "google",
+    "link": "https://www.facebook.com/profile.php?id=100089478540727&mibextid=ZbWKwL",
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJJRpYGh4PHRURRoiWyxTpuJM",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g7",
+    "unit": 75,
+    "name": "Blue Velvet",
+    "cat": "fashion",
+    "short": "בגדי וינטג׳",
+    "desc": "",
+    "tags": [],
+    "phone": "050-630-8168",
+    "hours": null,
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJ00SvpW4RHRUR81SgNs3KTHQ",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g8",
+    "unit": 76,
+    "name": "המאורה",
+    "cat": "design",
+    "short": "חנות",
+    "desc": "",
+    "tags": [],
+    "phone": "050-889-5581",
+    "hours": [
+      [
+        "11:00",
+        "18:00"
+      ],
+      [
+        "11:00",
+        "18:00"
+      ],
+      null,
+      [
+        "11:00",
+        "18:00"
+      ],
+      [
+        "11:00",
+        "00:00"
+      ],
+      [
+        "11:00",
+        "16:00"
+      ],
+      null
+    ],
+    "hoursFrom": "google",
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g9",
+    "unit": 77,
+    "name": "פבלו קברל – גלשנים",
+    "cat": "design",
+    "short": "תיקון ואומנות גלשנים",
+    "desc": "",
+    "tags": [],
+    "phone": "050-902-8507",
+    "hours": [
+      [
+        "12:00",
+        "17:00"
+      ],
+      [
+        "12:00",
+        "17:00"
+      ],
+      [
+        "12:00",
+        "17:00"
+      ],
+      [
+        "12:00",
+        "17:00"
+      ],
+      [
+        "12:00",
+        "17:00"
+      ],
+      null,
+      null
+    ],
+    "hoursFrom": "google",
+    "link": "https://instagram.com/pablo4health?utm_medium=copy_link",
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJM1aNHhEPHRUR0ABuuJeHKs0",
+    "pinFromGoogle": true
+  },
+  {
+    "id": "g10",
+    "unit": 78,
+    "name": "Yaarit Bukanet",
+    "cat": "design",
+    "short": "חנות מתנות",
+    "desc": "",
+    "tags": [],
+    "phone": "054-682-1885",
+    "hours": [
+      null,
+      null,
+      null,
+      [
+        "10:00",
+        "19:00"
+      ],
+      [
+        "10:00",
+        "19:00"
+      ],
+      [
+        "09:00",
+        "15:00"
+      ],
+      null
+    ],
+    "hoursFrom": "google",
+    "link": "http://www.yaaritbukanet.com/",
+    "verified": false,
+    "source": "Google Places",
+    "googleId": "ChIJE4GuCTMPHRURVK_GiApg2Dw",
+    "pinFromGoogle": true
   }
 ];
 
@@ -2753,6 +3089,46 @@ window.COORDS = {
   "o26": [
     32.472296,
     34.980251
+  ],
+  "g1": [
+    32.473164,
+    34.980691
+  ],
+  "g2": [
+    32.47296,
+    34.980919
+  ],
+  "g3": [
+    32.472993,
+    34.981077
+  ],
+  "g4": [
+    32.472363,
+    34.981934
+  ],
+  "g5": [
+    32.472929,
+    34.981386
+  ],
+  "g6": [
+    32.472399,
+    34.981556
+  ],
+  "g7": [
+    32.472005,
+    34.981448
+  ],
+  "g8": [
+    32.472223,
+    34.981627
+  ],
+  "g9": [
+    32.47209,
+    34.981208
+  ],
+  "g10": [
+    32.472744,
+    34.980914
   ]
 };
 
