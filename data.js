@@ -445,6 +445,19 @@ window.BUSINESSES = [
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
+  },
+  {
+    "id": "bmxga436b",
+    "unit": 21,
+    "name": "הבארטר",
+    "cat": "food",
+    "short": "פיצה וחנות יד שנייה",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
   }
 ];
 
@@ -580,6 +593,10 @@ window.COORDS = {
   "bmxfyzbc8": [
     32.473822,
     34.982883
+  ],
+  "bmxga436b": [
+    32.472981,
+    34.981422
   ]
 };
 
