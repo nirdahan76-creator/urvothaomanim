@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שלט QR · אורוות האמנים</title>
+<script src="qrcode.js"></script>
+<style>
+  body{margin:0;font-family:"Rubik","Assistant",system-ui,Arial,sans-serif;background:#eee;color:#2b1d14}
+  .ctl{max-width:600px;margin:16px auto;padding:12px;background:#fff;border-radius:12px;display:flex;gap:8px}
+  .ctl input{flex:1;padding:10px;font-size:15px;direction:ltr}
+  .ctl button{padding:10px 16px;background:#7a3e1d;color:#fff;border:0;border-radius:8px;cursor:pointer}
+  .sign{width:148mm;min-height:210mm;margin:0 auto 30px;background:#f7f1e8;border-radius:10px;overflow:hidden;
+        display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 4px 20px #0002}
+  .top{width:100%;padding:28px 20px;color:#fff;background:linear-gradient(160deg,#5a2a12,#c8743a)}
+  .top h1{margin:6px 0 0;font-size:40px} .top div{font-size:18px;opacity:.9}
+  h2{font-size:26px;margin:26px 20px 6px}
+  #qr{background:#fff;padding:14px;border-radius:16px;margin:12px}
+  #qr svg{width:62mm;height:62mm;display:block}
+  ul{list-style:none;padding:0;font-size:18px;line-height:1.9;margin:8px 0 20px}
+  .foot{margin-top:auto;padding:14px;font-size:14px;color:#7b6a5c}
+  @media print{ body{background:#fff} .ctl{display:none} .sign{box-shadow:none;margin:0} @page{size:A5;margin:0} }
+</style>
+</head>
+<body>
+<div class="ctl">
+  <input id="url" placeholder="https://כתובת-האפליקציה">
+  <button onclick="make()">צור QR</button>
+  <button onclick="print()">🖨️ הדפסה</button>
+</div>
+<div class="sign">
+  <div class="top"><div>ברוכים הבאים ל</div><h1>אורוות האמנים</h1><div>פרדס חנה-כרכור</div></div>
+  <h2>סרקו והורידו את האפליקציה</h2>
+  <div id="qr"></div>
+  <ul><li>🛍️ כל העסקים ושעות הפתיחה</li><li>🗺️ מפת המתחם</li><li>⭐ מסלולים, המלצות ואירועים</li></ul>
+  <div class="foot">פותחים את המצלמה בטלפון ומכוונים לקוד</div>
+</div>
+<script>
+const inp = document.getElementById("url");
+inp.value = new URLSearchParams(location.search).get("u") || location.href.replace(/qr\.html.*$/, "");
+function make(){
+  const q = qrcode(0, "M"); q.addData(inp.value.trim()); q.make();
+  document.getElementById("qr").innerHTML = q.createSvgTag({cellSize: 8, margin: 0, scalable: true});
+}
+make();
+</script>
+</body>
+</html>

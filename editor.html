@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עורך המפה והעסקים · אורוות האמנים</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<script src="vendor/leaflet.js"></script>
+<style>
+  :root{--bg:#f7f1e8;--card:#fffaf3;--ink:#2b1d14;--muted:#7b6a5c;--brand:#7a3e1d;--brand2:#c8743a;--line:#e8dccb;--ok:#2f7d4a;--bad:#a33a2a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Rubik","Assistant","Segoe UI",system-ui,Arial,sans-serif;font-size:15px;display:flex;flex-direction:column}
+  header{background:var(--brand);color:#fff;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;flex:1;min-width:150px}
+  header button,header select{border:0;border-radius:9px;padding:7px 11px;font:inherit;font-weight:600;cursor:pointer;background:#fff;color:var(--brand)}
+  header select{width:auto;max-width:200px}
+  header .ghost{background:rgba(255,255,255,.18);color:#fff}
+  .main{flex:1;display:flex;min-height:0}
+  #map{flex:1;min-width:0;direction:ltr}
+  aside{width:390px;overflow:auto;border-inline-start:1px solid var(--line);background:var(--bg);padding:10px}
+  @media (max-width:860px){ .main{flex-direction:column} #map{flex:none;height:58vh} aside{width:auto;border:0} }
+  .tabs{display:flex;background:#efe3d2;border-radius:11px;padding:4px;margin-bottom:10px}
+  .tabs button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px #0002}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:10px}
+  h2{font-size:15px;margin:2px 0 8px}
+  .item{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+  .item:hover{background:#f3e7d6}
+  .item.sel{background:#f6e2cc;border-color:var(--brand2)}
+  .item .ic{width:26px;text-align:center;font-size:17px}
+  .item .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .sub{font-size:12px;color:var(--muted)}
+  .st{font-size:11.5px;padding:2px 7px;border-radius:99px;white-space:nowrap}
+  .st.on{background:#e3f1e6;color:var(--ok)}
+  .sm{border:0;background:var(--brand);color:#fff;border-radius:7px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
+  .sm.red{background:var(--bad)} .sm.alt{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn{display:block;width:100%;border:0;border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;margin-top:7px}
+  .btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand)} .btn.red{background:var(--bad)}
+  label{display:block;font-size:13px;color:var(--muted);margin-top:7px}
+  input,select,textarea{width:100%;font:inherit;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  textarea{min-height:56px}
+  .hours{display:grid;grid-template-columns:48px 1fr;gap:4px 8px;align-items:center;margin-top:4px}
+  .hours input{padding:5px;direction:ltr;text-align:center}
+  .chk{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:14px} .chk input{width:auto}
+  .tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .tools button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font:inherit;font-weight:700;cursor:pointer}
+  .tools button.on{border-color:var(--brand2);background:#f6e2cc}
+  .drawbar{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .drawbar.on{display:flex}
+  .drawbar button{flex:1;padding:8px}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:900;background:#2b1d14;color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;direction:rtl;display:none;max-width:90%;pointer-events:none}
+  .banner.on{display:block}
+  .vtx{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--brand2);box-shadow:0 1px 3px #0007}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b1d14;color:#fff;padding:9px 15px;border-radius:10px;opacity:0;transition:.25s;z-index:2000;pointer-events:none}
+  .toast.on{opacity:1}
+  dialog{border:0;border-radius:14px;max-width:640px;width:92vw}
+  dialog textarea{height:50vh;direction:ltr;font-family:monospace;font-size:12px}
+  #bPub.dirty::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand2);margin-inline-start:6px;vertical-align:middle}
+  #bPub[disabled]{opacity:.6}
+  #pubDlg input{direction:ltr;text-align:left}
+  .steps{padding-inline-start:20px;margin:6px 0} .steps li{margin-bottom:6px}
+  code{background:#efe3d2;padding:0 4px;border-radius:4px;direction:ltr;unicode-bidi:embed;font-size:13px}
+  .satfail{position:absolute;inset:auto 10px 10px 10px;z-index:900;background:#fff7e6;border:1.5px solid var(--brand2);border-radius:10px;padding:10px;direction:rtl;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>✏️ עורך המפה · אורוות האמנים</h1>
+  <select id="base" title="רקע המפה"></select>
+  <button id="bPub">☁️ פרסום</button>
+  <button class="ghost" id="bPubCfg" title="הגדרות פרסום">⚙️</button>
+  <button class="ghost" id="bSave">💾 הורדה</button>
+  <button class="ghost" id="bCopy">📋 העתקה</button>
+  <button class="ghost" id="bReset">↺ איפוס</button>
+</header>
+<div class="main">
+  <div id="map" style="position:relative"><div class="banner" id="banner"></div></div>
+  <aside>
+    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="help">❓ עזרה</button></div>
+
+    <!-- ===== BUSINESSES ===== -->
+    <section id="t-biz">
+      <div class="card">
+        <h2>העסקים (<span id="cnt"></span>) <button class="sm" id="bNew" style="float:left">➕ עסק חדש</button></h2>
+        <div id="bizList"></div>
+      </div>
+      <div class="card">
+        <h2 id="fTitle">עסק חדש</h2>
+        <form id="f" autocomplete="off">
+          <label>שם העסק *</label><input name="name" required>
+          <label>קטגוריה</label><select name="cat" id="fCat"></select>
+          <label>תיאור קצר</label><input name="short">
+          <label>תיאור מלא</label><textarea name="desc"></textarea>
+          <label>תגיות (מופרדות בפסיק)</label><input name="tags" placeholder="כשר, טבעוני, מתאים לילדים">
+          <label>טלפון</label><input name="phone" inputmode="tel">
+          <label>אינסטגרם</label><input name="instagram" dir="ltr">
+          <label>פייסבוק</label><input name="facebook" dir="ltr">
+          <label>אתר / לוח אירועים</label><input name="link" dir="ltr">
+          <div class="chk"><input type="checkbox" name="noHours" id="noHours"><label for="noHours" style="margin:0;color:var(--ink)">שעות הפתיחה לא ידועות</label></div>
+          <div id="hoursBox"><label>שעות – למשל 10:00-18:00. ריק = סגור</label><div class="hours" id="hours"></div></div>
+          <div class="chk"><input type="checkbox" name="verified" id="verified" checked><label for="verified" style="margin:0;color:var(--ink)">המידע מאומת</label></div>
+          <button class="btn" type="submit">שמירת העסק</button>
+          <button class="btn alt" type="button" id="fClear">ניקוי הטופס</button>
+          <button class="btn red" type="button" id="fDelete" hidden>🗑️ מחיקת העסק</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== DRAW ===== -->
+    <section id="t-draw" hidden>
+      <div class="card">
+        <h2>הוספת סימון</h2>
+        <div class="tools">
+          <button data-tool="poi">📌 נקודה</button>
+          <button data-tool="line">〰️ כביש / שביל</button>
+          <button data-tool="area">⬛ שטח</button>
+        </div>
+        <label>סוג</label><select id="kind"></select>
+        <label>שם (לא חובה) – למשל "רח׳ היוגב", "חניון מזרחי"</label><input id="fname">
+        <div class="drawbar" id="drawbar">
+          <button class="sm" id="dDone">✔ סיום</button><button class="sm alt" id="dUndo">↶ נקודה אחרונה</button><button class="sm red" id="dCancel">✕ ביטול</button>
+        </div>
+        <p class="note" id="drawHint">בחרו כלי, ואז לחצו על המפה.</p>
+      </div>
+      <div class="card" id="featEdit" hidden>
+        <h2>עריכת סימון</h2>
+        <label>שם</label><input id="eName">
+        <label>סוג</label><select id="eKind"></select>
+        <p class="note" id="eHint"></p>
+        <button class="btn" id="eSave">שמירה</button>
+        <button class="btn alt" id="eDone">סיום עריכה</button>
+        <button class="btn red" id="eDel">🗑️ מחיקת הסימון</button>
+      </div>
+      <div class="card">
+        <h2>הסימונים (<span id="fcnt"></span>)</h2>
+        <div id="featList"></div>
+      </div>
+    </section>
+
+    <!-- ===== HELP ===== -->
+    <section id="t-help" hidden>
+      <div class="card note" style="font-size:14px;color:var(--ink)">
+        <h2>איך עובדים</h2>
+        <b>רקע:</b> תצלום לוויין חינמי של Esri. אם "לוויין חד (Clarity)" נראה טוב יותר – בחרו אותו למעלה. אפשר להגדיל עד זום 21.<br><br>
+        <b>עסקים:</b> "הוספה למפה" שם סיכה במרכז המסך – גוררים אותה לגג או לדלת של העסק. אפשר לגרור סיכות קיימות בכל רגע.<br><br>
+        <b>🐎 נקודת הניווט:</b> הסיכה הירוקה – לאן Waze ו-Google ינווטו. גררו אותה לכניסה הראשית.<br><br>
+        <b>נקודה:</b> חניה, כניסה, שירותים וכו׳ – לחיצה אחת על המפה.<br>
+        <b>כביש / שביל:</b> לוחצים נקודה אחרי נקודה לאורך הדרך, ואז "✔ סיום".<br>
+        <b>שטח:</b> חניון, מבנה, רחבה או גבול המתחם – לוחצים על הפינות מסביב, ואז "✔ סיום".<br><br>
+        <b>תיקון צורה:</b> בוחרים סימון ברשימה, וגוררים את העיגולים הלבנים בפינות.<br><br>
+        <b>שמירה:</b> הכל נשמר אוטומטית בדפדפן הזה כטיוטה (נקודה כתומה על "☁️ פרסום" = יש שינויים שלא פורסמו).<br>
+        <b>☁️ פרסום:</b> שולח את השינויים ישר לאפליקציה – המבקרים רואים אותם תוך כמה דקות.<br>
+        <b>💾 הורדה:</b> מוריד קובץ data.js (גיבוי, או עדכון ידני).
+      </div>
+      <div class="card note" style="font-size:14px;color:var(--ink)">
+        <h2>☁️ הקמת פרסום ישיר (פעם אחת)</h2>
+        האפליקציה יושבת באתר חינמי של GitHub Pages, והעורך מעדכן בו את data.js. את שלבים 1–5 עדיף לעשות ממחשב.
+        <ol class="steps">
+          <li>פותחים חשבון חינמי ב-<b>github.com</b>.</li>
+          <li>לוחצים <b>New repository</b>, נותנים שם (למשל <code>uravot</code>), בוחרים <b>Public</b> ויוצרים.</li>
+          <li>בעמוד המאגר: <b>uploading an existing file</b> → גוררים את <u>כל מה שבתוך</u> תיקיית uravot-app (כולל התיקייה vendor) → <b>Commit changes</b>.</li>
+          <li><b>Settings → Pages</b> → Source: <b>Deploy from a branch</b>, Branch: <b>main</b>, תיקייה <b>/ (root)</b> → Save. אחרי דקה-שתיים האפליקציה זמינה ב-<code>https://שם-משתמש.github.io/uravot/</code> – זו הכתובת לברקוד.</li>
+          <li>יוצרים טוקן: תמונת הפרופיל → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.
+            Repository access: <b>Only select repositories</b> → המאגר שלכם. Permissions: <b>Contents → Read and write</b>. תוקף – עד שנה. מעתיקים את הטוקן.</li>
+          <li>בטלפון פותחים בספארי את <code>…github.io/uravot/editor.html</code>, לוחצים ⚙️, מדביקים את הטוקן ושומרים. (מומלץ גם "הוספה למסך הבית".)</li>
+        </ol>
+        <b>אבטחה:</b> הטוקן נשמר רק במכשיר שבו הוזן, ולא נכנס לקובץ. בלי טוקן אי אפשר לפרסם, גם אם מישהו פותח את העורך. אם טלפון אבד – מוחקים את הטוקן ב-GitHub ויוצרים חדש.<br>
+        <b>כמה מכשירים:</b> אם במכשיר אחר פורסמה גרסה חדשה, העורך ישאל אם לטעון אותה. כל פרסום נשמר בהיסטוריה של GitHub, כך שאפשר לחזור לגרסה קודמת.
+      </div>
+    </section>
+  </aside>
+</div>
+<dialog id="dlg"><b>הקוד של data.js</b><textarea id="dlgTxt" readonly></textarea><button class="btn" onclick="dlg.close()">סגירה</button></dialog>
+<dialog id="pubDlg">
+  <b>☁️ פרסום ישיר לאפליקציה</b>
+  <p class="note">הגדרה חד-פעמית בכל מכשיר. ההסבר המלא בלשונית ❓ עזרה.</p>
+  <label>שם המשתמש ב-GitHub</label><input id="gOwner" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="username">
+  <label>שם המאגר (repository)</label><input id="gRepo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="uravot">
+  <label>ענף (branch)</label><input id="gBranch" autocapitalize="off" autocorrect="off" spellcheck="false" value="main">
+  <label>נתיב הקובץ במאגר</label><input id="gPath" autocapitalize="off" autocorrect="off" spellcheck="false" value="data.js">
+  <label>טוקן גישה (Token)</label><input id="gToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+  <p class="note">הטוקן נשמר רק במכשיר הזה ולא נכלל בקובץ data.js.</p>
+  <p class="note" id="gStat"></p>
+  <button class="btn" id="gSave">שמירה ובדיקת חיבור</button>
+  <button class="btn red" id="gOff">ניתוק המכשיר הזה</button>
+  <button class="btn alt" onclick="pubDlg.close()">סגירה</button>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="mapcore.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAYS = ["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","שבת"];
+const KEY = "uravot-editor-v2";
+const clone = o => JSON.parse(JSON.stringify(o));
+const r6 = n => +(+n).toFixed(6);
+const K = MapCore.KINDS;
+const ORIGINAL = clone({ SITE, CATEGORIES, BUSINESSES, ROUTES, EVENTS, COORDS: window.COORDS || {}, FEATURES: window.FEATURES || [] });
+let D = JSON.parse(localStorage.getItem(KEY) || "null") || clone(ORIGINAL);
+const catOf = id => D.CATEGORIES.find(c => c.id === id) || {icon:"🏷️",label:""};
+const toast = (t, ms) => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), ms || 1900); };
+const save = () => { localStorage.setItem(KEY, JSON.stringify(D)); markDirty(); };
+const banner = t => { $("#banner").textContent = t || ""; $("#banner").classList.toggle("on", !!t); };
+
+// ---------- map ----------
+const map = L.map("map", { zoomControl: true, maxZoom: 21 }).setView([D.SITE.lat, D.SITE.lng], 18);
+const bases = { esri: MapCore.tiles("esri"), clarity: MapCore.tiles("clarity") };
+$("#base").innerHTML = Object.entries(MapCore.SOURCES).map(([k,s]) => `<option value="${k}">${s.label}</option>`).join("") + `<option value="none">ללא רקע (רק הסימונים)</option>`;
+let curBase = null;
+function setBase(k){
+  if (curBase) map.removeLayer(curBase);
+  curBase = bases[k] || null; if (curBase) curBase.addTo(map).bringToBack();
+  $("#map").classList.toggle("mc-nosat", !curBase);
+  localStorage.setItem("uravot-editor-base", k);
+}
+$("#base").onchange = e => setBase(e.target.value);
+$("#base").value = localStorage.getItem("uravot-editor-base") || "esri"; setBase($("#base").value);
+let tileOk = 0, tileBad = 0;
+Object.values(bases).forEach(b => {
+  b.on("tileload", () => { tileOk++; document.querySelector(".satfail")?.remove(); });
+  b.on("tileerror", () => { if (++tileBad === 4 && !tileOk){ const d = document.createElement("div"); d.className = "satfail";
+    d.innerHTML = "<b>תצלום הלוויין לא נטען.</b> זה קורה בחלון תצוגה מקדימה או בלי אינטרנט – פתחו את editor.html בדפדפן רגיל (Chrome / Safari).";
+    $("#map").appendChild(d); } });
+});
+
+let featLayer = null, bizLayer = L.layerGroup().addTo(map), siteMarker = null, vtxLayer = L.layerGroup().addTo(map);
+let selBiz = null, selFeat = null, tool = null;
+
+function drawFeat(){
+  if (featLayer) featLayer.remove();
+  featLayer = MapCore.drawFeatures(map, D.FEATURES, {
+    draggablePoi: true,
+    onClick: (f, i) => { if (!tool) selectFeat(i); },
+    onDragEnd: (f, i, ll) => { f.ll = [r6(ll.lat), r6(ll.lng)]; save(); toast("המיקום נשמר"); },
+  });
+}
+function drawBiz(){
+  bizLayer.clearLayers();
+  for (const b of D.BUSINESSES){
+    const ll = D.COORDS[b.id]; if (!ll) continue;
+    const m = L.marker(ll, { icon: MapCore.pinIcon(catOf(b.cat).icon, selBiz === b.id ? "hl" : ""), draggable: true, zIndexOffset: selBiz === b.id ? 1000 : 500 })
+      .bindTooltip(b.name, { direction: "top", className: "mc-lbl", permanent: true }).addTo(bizLayer);
+    m.on("dragend", () => { const p = m.getLatLng(); D.COORDS[b.id] = [r6(p.lat), r6(p.lng)]; save(); toast(`${b.name} – המיקום נשמר`); });
+    m.on("click", () => { if (tool) return; showTab("biz"); selectBiz(b.id, true); });
+  }
+  if (siteMarker) siteMarker.remove();
+  siteMarker = L.marker([D.SITE.lat, D.SITE.lng], { icon: MapCore.pinIcon("🐎", "site"), draggable: true, zIndexOffset: 2000 })
+    .bindTooltip("נקודת הניווט (כניסה)", { direction: "top", className: "mc-lbl" }).addTo(map);
+  siteMarker.on("dragend", () => { const p = siteMarker.getLatLng(); D.SITE.lat = r6(p.lat); D.SITE.lng = r6(p.lng); save(); toast("נקודת הניווט עודכנה"); });
+}
+
+// ---------- tabs ----------
+function showTab(t){
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  ["biz","draw","help"].forEach(x => $("#t-"+x).hidden = x !== t);
+}
+document.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); };
+
+// ---------- businesses ----------
+function drawBizList(){
+  $("#cnt").textContent = D.BUSINESSES.length;
+  const placed = b => !!D.COORDS[b.id];
+  $("#bizList").innerHTML = [...D.BUSINESSES].sort((a,b) => placed(a) - placed(b)).map(b => `
+    <div class="item ${selBiz===b.id?"sel":""}" data-id="${b.id}">
+      <span class="ic">${catOf(b.cat).icon}</span><span class="nm">${esc(b.name)}</span>
+      ${placed(b) ? `<span class="st on">📍 במפה</span><button class="sm red" data-unplace="${b.id}" title="הסרה מהמפה">✕</button>`
+                  : `<button class="sm" data-place="${b.id}">הוספה למפה</button>`}
+    </div>`).join("");
+}
+function centerSpot(){
+  const c = map.getCenter(), n = Object.keys(D.COORDS).length % 6, off = [[4,0],[-4,0],[0,3],[0,-3],[4,3],[-4,-3]][n];
+  const s = .00004 * Math.pow(2, 19 - map.getZoom());
+  return [r6(c.lat + off[1]*s), r6(c.lng + off[0]*s)];
+}
+$("#bizList").onclick = e => {
+  const pl = e.target.closest("[data-place]"), un = e.target.closest("[data-unplace]"), it = e.target.closest(".item");
+  if (pl){ D.COORDS[pl.dataset.place] = centerSpot(); save(); selectBiz(pl.dataset.place, true); toast("הסיכה במרכז המפה – גררו אותה למקום"); return; }
+  if (un){ delete D.COORDS[un.dataset.unplace]; save(); refresh(); return; }
+  if (it) selectBiz(it.dataset.id, true);
+};
+function selectBiz(id, fill){
+  selBiz = id; refresh();
+  const ll = D.COORDS[id]; if (ll) map.panTo(ll);
+  if (fill) fillForm(D.BUSINESSES.find(b => b.id === id));
+}
+$("#fCat").innerHTML = D.CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.label}</option>`).join("");
+$("#hours").innerHTML = DAYS.map((d,i) => `<span>${d}</span><input data-day="${i}" placeholder="סגור">`).join("");
+$("#noHours").onchange = () => $("#hoursBox").hidden = $("#noHours").checked;
+let editing = null;
+function fillForm(b){
+  const f = $("#f"); editing = b ? b.id : null;
+  $("#fTitle").textContent = b ? `עריכה: ${b.name}` : "עסק חדש"; $("#fDelete").hidden = !b;
+  f.name.value = b?.name || ""; f.cat.value = b?.cat || D.CATEGORIES[0].id; f.short.value = b?.short || ""; f.desc.value = b?.desc || "";
+  f.tags.value = (b?.tags || []).join(", "); f.phone.value = b?.phone || "";
+  f.instagram.value = b?.instagram || ""; f.facebook.value = b?.facebook || ""; f.link.value = b?.link || "";
+  f.noHours.checked = b ? !b.hours : false; $("#hoursBox").hidden = f.noHours.checked;
+  document.querySelectorAll("#hours input").forEach((inp,i) => inp.value = b?.hours?.[i] ? b.hours[i].join("-") : "");
+  f.verified.checked = b ? b.verified !== false : true;
+}
+const parseH = v => { const m = v.trim().match(/^(\d{1,2}):?(\d{2})?\s*[-–]\s*(\d{1,2}):?(\d{2})?$/); if (!m) return null;
+  const t = (h,mm) => String(+h).padStart(2,"0") + ":" + (mm || "00"); return [t(m[1],m[2]), t(m[3],m[4])]; };
+$("#f").onsubmit = e => {
+  e.preventDefault(); const f = e.target, name = f.name.value.trim(); if (!name) return;
+  let hours = null;
+  if (!f.noHours.checked){ hours = []; let bad = false;
+    document.querySelectorAll("#hours input").forEach(inp => { const v = inp.value.trim(); if (!v) hours.push(null); else { const h = parseH(v); if (!h) bad = true; hours.push(h); } });
+    if (bad) return toast("שעה לא תקינה – למשל 10:00-18:00");
+    if (hours.every(h => !h)) hours = null; }  // nothing filled in = hours unknown
+  const data = { name, cat: f.cat.value, short: f.short.value.trim(), desc: f.desc.value.trim(),
+    tags: f.tags.value.split(",").map(s => s.trim()).filter(Boolean), phone: f.phone.value.trim(),
+    instagram: f.instagram.value.trim() || undefined, facebook: f.facebook.value.trim() || undefined, link: f.link.value.trim() || undefined,
+    hours, verified: f.verified.checked };
+  const b = editing && D.BUSINESSES.find(x => x.id === editing);
+  if (b){ Object.assign(b, data); save(); refresh(); toast("העסק עודכן"); return; }
+  const id = "b" + Date.now().toString(36);
+  D.BUSINESSES.push({ id, unit: Math.max(0, ...D.BUSINESSES.map(x => x.unit || 0)) + 1, ...data, source: "עורך המפה" });
+  D.COORDS[id] = centerSpot(); save(); selectBiz(id, true); toast("העסק נוסף – גררו את הסיכה למקום");
+};
+$("#fClear").onclick = () => { selBiz = null; fillForm(null); refresh(); };
+$("#fDelete").onclick = () => {
+  const b = D.BUSINESSES.find(x => x.id === editing); if (!b || !confirm(`למחוק את "${b.name}"?`)) return;
+  D.BUSINESSES = D.BUSINESSES.filter(x => x.id !== b.id); delete D.COORDS[b.id];
+  D.ROUTES.forEach(r => r.stops = r.stops.filter(s => s !== b.id));
+  selBiz = null; save(); fillForm(null); refresh(); toast("נמחק");
+};
+$("#bNew").onclick = () => { selBiz = null; fillForm(null); refresh(); $("#f").name.focus(); };
+
+// ---------- drawing ----------
+let pts = [], tmp = null;
+const kindOptions = type => Object.entries(K[type]).map(([k,v]) => `<option value="${k}">${v.icon ? v.icon+" " : ""}${v.label}</option>`).join("");
+$("#kind").innerHTML = kindOptions("poi");
+document.querySelector(".tools").onclick = e => {
+  const b = e.target.closest("[data-tool]"); if (!b) return;
+  cancelDraw(); endFeatEdit();
+  tool = b.dataset.tool; $("#kind").innerHTML = kindOptions(tool);
+  if (tool === "area") $("#kind").value = "parking";
+  document.querySelectorAll(".tools button").forEach(x => x.classList.toggle("on", x === b));
+  $("#drawbar").classList.toggle("on", tool !== "poi");
+  const h = { poi: "לחצו על המפה במקום הנקודה.", line: "לחצו נקודה אחרי נקודה לאורך הדרך, ואז ✔ סיום.", area: "לחצו על הפינות מסביב לשטח, ואז ✔ סיום." }[tool];
+  $("#drawHint").textContent = h; banner(h); map.doubleClickZoom.disable(); map.getContainer().style.cursor = "crosshair";
+};
+map.on("click", e => {
+  if (!tool) return;
+  const p = [r6(e.latlng.lat), r6(e.latlng.lng)];
+  if (tool === "poi"){ D.FEATURES.push({ type: "poi", kind: $("#kind").value, name: $("#fname").value.trim(), ll: p }); finish(); return; }
+  pts.push(p); drawTmp();
+});
+function drawTmp(){
+  if (tmp) tmp.remove();
+  tmp = L.layerGroup().addTo(map);
+  if (pts.length > 1) (tool === "area" ? L.polygon(pts, {color:"#c8743a", weight:3, dashArray:"6 5", fillOpacity:.2}) : L.polyline(pts, {color:"#c8743a", weight:5})).addTo(tmp);
+  pts.forEach(p => L.circleMarker(p, {radius:6, color:"#fff", weight:2, fillColor:"#c8743a", fillOpacity:1}).addTo(tmp));
+  banner(`${pts.length} נקודות – ${tool === "area" ? "המשיכו לפינה הבאה" : "המשיכו לאורך הדרך"}, ואז ✔ סיום`);
+}
+$("#dUndo").onclick = () => { pts.pop(); drawTmp(); };
+$("#dDone").onclick = () => {
+  const need = tool === "area" ? 3 : 2;
+  if (pts.length < need) return toast(`צריך לפחות ${need} נקודות`);
+  D.FEATURES.push({ type: tool, kind: $("#kind").value, name: $("#fname").value.trim(), lls: pts.slice() }); finish();
+};
+$("#dCancel").onclick = () => cancelDraw();
+function finish(){ save(); $("#fname").value = ""; cancelDraw(); refresh(); toast("הסימון נוסף"); }
+function cancelDraw(){
+  tool = null; pts = []; if (tmp){ tmp.remove(); tmp = null; }
+  document.querySelectorAll(".tools button").forEach(x => x.classList.remove("on"));
+  $("#drawbar").classList.remove("on"); $("#drawHint").textContent = "בחרו כלי, ואז לחצו על המפה.";
+  banner(""); map.doubleClickZoom.enable(); map.getContainer().style.cursor = "";
+}
+const featIcon = f => f.type === "poi" ? (K.poi[f.kind]||K.poi.other).icon : f.type === "line" ? "〰️" : "⬛";
+const featKind = f => (K[f.type][f.kind] || {}).label || f.kind;
+function drawFeatList(){
+  $("#fcnt").textContent = D.FEATURES.length;
+  $("#featList").innerHTML = D.FEATURES.length ? D.FEATURES.map((f,i) => `
+    <div class="item ${selFeat===i?"sel":""}" data-f="${i}"><span class="ic">${featIcon(f)}</span>
+      <span class="nm">${esc(f.name || featKind(f))}<div class="sub">${featKind(f)}</div></span></div>`).join("")
+    : `<p class="note">עוד אין סימונים. כדאי להתחיל בגבול המתחם (⬛ שטח ← גבול המתחם), אחר כך חניונים, כבישים ושבילים.</p>`;
+}
+$("#featList").onclick = e => { const it = e.target.closest("[data-f]"); if (it) selectFeat(+it.dataset.f); };
+function selectFeat(i){
+  showTab("draw"); selFeat = i; const f = D.FEATURES[i];
+  $("#featEdit").hidden = false; $("#eName").value = f.name || "";
+  $("#eKind").innerHTML = kindOptions(f.type); $("#eKind").value = f.kind;
+  $("#eHint").textContent = f.type === "poi" ? "אפשר לגרור את הנקודה על המפה." : "גררו את העיגולים הלבנים כדי לתקן את הצורה.";
+  drawFeatList(); drawVertices();
+  map.panTo(f.type === "poi" ? f.ll : L.latLngBounds(f.lls).getCenter());
+}
+function drawVertices(){
+  vtxLayer.clearLayers(); if (selFeat == null) return;
+  const f = D.FEATURES[selFeat]; if (!f || f.type === "poi") return;
+  f.lls.forEach((p, j) => {
+    const m = L.marker(p, { draggable: true, zIndexOffset: 3000, icon: L.divIcon({className:"", html:'<div class="vtx"></div>', iconSize:[16,16], iconAnchor:[8,8]}) }).addTo(vtxLayer);
+    m.on("dragend", () => { const q = m.getLatLng(); f.lls[j] = [r6(q.lat), r6(q.lng)]; save(); drawFeat(); });
+  });
+}
+function endFeatEdit(){ selFeat = null; vtxLayer.clearLayers(); $("#featEdit").hidden = true; drawFeatList(); }
+$("#eSave").onclick = () => { const f = D.FEATURES[selFeat]; f.name = $("#eName").value.trim(); f.kind = $("#eKind").value; save(); refresh(); toast("נשמר"); };
+$("#eDone").onclick = () => endFeatEdit();
+$("#eDel").onclick = () => { if (!confirm("למחוק את הסימון?")) return; D.FEATURES.splice(selFeat, 1); save(); endFeatEdit(); refresh(); toast("נמחק"); };
+
+// ---------- export ----------
+function exportJs(){
+  const j = o => JSON.stringify(o, (k,v) => v === undefined ? undefined : v, 2);
+  return `// =====================================================================
+//  נתוני אפליקציית אורוות האמנים – נוצר בעורך המפה (editor.html)
+//  hours: 7 ימים (ראשון→שבת), null = סגור; hours: null = שעות לא ידועות
+//  COORDS: מיקום כל עסק [קו רוחב, קו אורך]; FEATURES: הסימונים על המפה
+// =====================================================================
+
+window.SITE = ${j(D.SITE)};
+
+window.CATEGORIES = ${j(D.CATEGORIES)};
+
+window.BUSINESSES = ${j(D.BUSINESSES)};
+
+window.ROUTES = ${j(D.ROUTES)};
+
+window.EVENTS = ${j(D.EVENTS)};
+
+window.COORDS = ${j(D.COORDS)};
+
+window.FEATURES = ${j(D.FEATURES)};
+`;
+}
+$("#bSave").onclick = () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([exportJs()], {type:"text/javascript"}));
+  a.download = "data.js"; document.body.appendChild(a); a.click(); a.remove(); toast("הקובץ data.js ירד");
+};
+$("#bCopy").onclick = async () => { try { await navigator.clipboard.writeText(exportJs()); toast("הקוד הועתק"); } catch { $("#dlgTxt").value = exportJs(); $("#dlg").showModal(); } };
+$("#bReset").onclick = async () => {
+  if (!confirm("לבטל את כל השינויים שלא פורסמו ולחזור לגרסה שבאתר?")) return;
+  localStorage.removeItem(KEY); markDirty();
+  if (gh()){ try { const f = await ghApi(gh(), "GET"); localStorage.setItem(SHAK, f.sha); return loadData(parseData(b64dec(f.content)), "נטענה הגרסה מהאתר"); } catch(e){ toast(e.message, 4000); } }
+  loadData(ORIGINAL, "אופס");
+};
+function loadData(x, msg){ D = clone(x); selBiz = null; endFeatEdit(); fillForm(null); refresh(); map.setView([D.SITE.lat, D.SITE.lng], 18); if (msg) toast(msg); }
+
+// ---------- direct publish (GitHub Pages + GitHub API) ----------
+const GHK = "uravot-gh", SHAK = KEY + "-sha";
+const gh = () => JSON.parse(localStorage.getItem(GHK) || "null");
+function markDirty(){ const b = $("#bPub"); if (b) b.classList.toggle("dirty", !!localStorage.getItem(KEY)); }
+const b64enc = s => { const u = new TextEncoder().encode(s); let t = ""; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+function ghMsg(s, j){
+  if (s === 401) return "הטוקן לא תקין או שפג תוקפו";
+  if (s === 403) return "אין הרשאה – ודאו שלטוקן יש Contents: Read and write למאגר הזה";
+  if (s === 404) return "לא נמצא – בדקו שם משתמש, שם מאגר, ענף ונתיב, ושהטוקן מורשה למאגר הזה";
+  return `שגיאה ${s}: ${(j && j.message) || ""}`;
+}
+async function ghApi(cfg, method, body){
+  const path = cfg.path.split("/").map(encodeURIComponent).join("/");
+  const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}` + (method === "GET" ? `?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}` : "");
+  let r;
+  try {
+    r = await fetch(url, { method, cache: "no-store", headers: { Authorization: `Bearer ${cfg.token}`, Accept: "application/vnd.github+json", ...(body ? {"Content-Type": "application/json"} : {}) }, body: body ? JSON.stringify(body) : undefined });
+  } catch { const e = new Error("אין חיבור לאינטרנט (או ש-GitHub לא זמין)"); e.status = 0; throw e; }
+  const j = await r.json().catch(() => null);
+  if (!r.ok){ const e = new Error(ghMsg(r.status, j)); e.status = r.status; throw e; }
+  return j;
+}
+function parseData(txt){
+  const w = {}; new Function("window", txt)(w);
+  if (!w.SITE || !Array.isArray(w.BUSINESSES)) throw new Error("הקובץ באתר לא נראה כמו data.js");
+  return { SITE: w.SITE, CATEGORIES: w.CATEGORIES || [], BUSINESSES: w.BUSINESSES, ROUTES: w.ROUTES || [], EVENTS: w.EVENTS || [], COORDS: w.COORDS || {}, FEATURES: w.FEATURES || [] };
+}
+// on open: take the live version from GitHub (always newest), and warn if this device's draft is based on an older one
+async function syncLive(){
+  const cfg = gh(); if (!cfg) return;
+  let f; try { f = await ghApi(cfg, "GET"); } catch(e){ toast("לא ניתן לבדוק את הגרסה באתר: " + e.message, 4000); return; }
+  let live; try { live = parseData(b64dec(f.content)); } catch(e){ toast(e.message, 4000); return; }
+  const draft = !!localStorage.getItem(KEY);
+  if (!draft){ localStorage.setItem(SHAK, f.sha); loadData(live); return; }
+  if (localStorage.getItem(SHAK) === f.sha) return;
+  if (confirm("באתר יש גרסה שפורסמה אחרי שהתחלתם את הטיוטה במכשיר הזה (אולי ממכשיר אחר).\n\nאישור = לטעון את הגרסה מהאתר (השינויים שלא פורסמו כאן יימחקו)\nביטול = להמשיך עם הטיוטה שבמכשיר")){
+    localStorage.removeItem(KEY); localStorage.setItem(SHAK, f.sha); markDirty(); loadData(live, "נטענה הגרסה מהאתר");
+  }
+}
+async function publish(){
+  const cfg = gh(); if (!cfg) return openPub();
+  if (!confirm("לפרסם את הנתונים לאפליקציה?\nהמבקרים יראו את השינויים תוך כמה דקות.")) return;
+  const btn = $("#bPub"); btn.disabled = true; btn.textContent = "⏳ מפרסם…";
+  const put = sha => ghApi(cfg, "PUT", { message: "עדכון מהעורך – " + new Date().toLocaleString("he-IL"), content: b64enc(exportJs()), branch: cfg.branch, ...(sha ? {sha} : {}) });
+  try {
+    let res;
+    try { res = await put(localStorage.getItem(SHAK)); }
+    catch(e){
+      if (![409, 422].includes(e.status)) throw e;
+      if (!confirm("מאז שהתחלתם לערוך במכשיר הזה פורסמה גרסה אחרת (אולי ממכשיר אחר).\nלדרוס אותה עם הגרסה שלכם?")) return;
+      let cur; try { cur = (await ghApi(cfg, "GET")).sha; } catch(e2){ if (e2.status !== 404) throw e2; }
+      res = await put(cur);
+    }
+    localStorage.setItem(SHAK, res.content.sha); localStorage.removeItem(KEY); markDirty();
+    toast("✔ פורסם! המבקרים יראו את העדכון תוך כמה דקות", 3500);
+  } catch(e){ alert("הפרסום נכשל: " + e.message); }
+  finally { btn.disabled = false; btn.textContent = "☁️ פרסום"; }
+}
+function openPub(){
+  const c = gh() || {};
+  const h = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
+  $("#gOwner").value = c.owner || h;
+  $("#gRepo").value = c.repo || (h ? (location.pathname.split("/")[1] || "") : "");
+  $("#gBranch").value = c.branch || "main";
+  $("#gPath").value = c.path || "data.js";
+  $("#gToken").value = ""; $("#gToken").placeholder = c.token ? "•••• שמור (השאירו ריק כדי לא לשנות)" : "github_pat_…";
+  $("#gStat").textContent = c.owner ? `מחובר ל-${c.owner}/${c.repo}` : "המכשיר הזה עוד לא מחובר";
+  $("#gOff").style.display = c.token ? "" : "none";
+  $("#pubDlg").showModal();
+}
+$("#bPub").onclick = publish;
+$("#bPubCfg").onclick = openPub;
+$("#gSave").onclick = async () => {
+  const old = gh() || {};
+  const cfg = { owner: $("#gOwner").value.trim(), repo: $("#gRepo").value.trim(), branch: $("#gBranch").value.trim() || "main",
+    path: $("#gPath").value.trim().replace(/^\/+/, "") || "data.js", token: $("#gToken").value.trim() || old.token };
+  if (!cfg.owner || !cfg.repo || !cfg.token) return $("#gStat").textContent = "צריך למלא שם משתמש, מאגר וטוקן";
+  $("#gStat").textContent = "⏳ בודק חיבור…";
+  try { await ghApi(cfg, "GET"); }
+  catch(e){ if (e.status !== 404) return $("#gStat").textContent = "✖ " + e.message;
+    if (!confirm("החיבור למאגר עבד, אבל הקובץ " + cfg.path + " לא נמצא בו. הפרסום הראשון ייצור אותו. להמשיך?")) return $("#gStat").textContent = "✖ " + e.message; }
+  if (old.owner && (old.owner !== cfg.owner || old.repo !== cfg.repo || old.path !== cfg.path || old.branch !== cfg.branch)) localStorage.removeItem(SHAK);
+  localStorage.setItem(GHK, JSON.stringify(cfg));
+  $("#pubDlg").close(); toast("✔ מחובר – אפשר לפרסם"); syncLive();
+};
+$("#gOff").onclick = () => { if (!confirm("לנתק את המכשיר הזה? (הטוקן יימחק מהמכשיר)")) return; localStorage.removeItem(GHK); localStorage.removeItem(SHAK); $("#pubDlg").close(); toast("המכשיר נותק"); };
+
+function refresh(){ drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); }
+fillForm(null); refresh(); markDirty(); syncLive();
+setTimeout(() => map.invalidateSize(), 100);
+</script>
+</body>
+</html>

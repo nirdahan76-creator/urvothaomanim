@@ -1,0 +1,19 @@
+// מטמון לעבודה גם בלי קליטה במתחם
+const CACHE = "uravot-v5";
+const FILES = ["./", "index.html", "data.js", "manifest.json", "icon.svg", "mapcore.js", "vendor/leaflet.js", "vendor/leaflet.css", "vendor/images/layers.png", "vendor/images/layers-2x.png"];
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  self.clients.claim();
+});
+// קודם רשת (כדי לקבל עדכונים), ואם אין – מהמטמון
+self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (url.hostname === "api.github.com" || url.pathname.endsWith("editor.html")) return; // העורך תמיד מהרשת
+  // data.js – תמיד לבדוק מול השרת אם יש גרסה חדשה (העורך מפרסם אותה)
+  const req = url.origin === location.origin && url.pathname.endsWith("/data.js") ? fetch(e.request.url, {cache: "no-cache"}) : fetch(e.request);
+  e.respondWith(req.then(r => {
+    const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r;
+  }).catch(() => caches.match(e.request)));
+});
