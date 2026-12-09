@@ -82,35 +82,32 @@ window.BUSINESSES = [
     "desc": "בית הקפה הראשון באורוות האומנים (נפתח ב-2018), ברחבת הרכיבה הישנה. ארוחות בוקר, בייגלה וסלטים. די-ג׳יי בחצר בימי שישי.",
     "hours": [
       [
-        "09:00",
-        "23:00"
+        "08:00",
+        "16:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "08:00",
+        "16:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "08:00",
+        "17:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "08:00",
+        "17:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "08:00",
+        "17:00"
       ],
       [
-        "09:00",
+        "08:00",
         "15:00"
       ],
-      [
-        "19:00",
-        "23:00"
-      ]
+      null
     ],
-    "phone": "",
+    "phone": "04-659-5222",
     "tags": [
       "חלבי",
       "ללא תעודת כשרות",
@@ -118,7 +115,9 @@ window.BUSINESSES = [
     ],
     "verified": true,
     "source": "2eat.co.il, easy.co.il, srugim.co.il",
-    "hoursGeneral": true
+    "hoursFrom": "google",
+    "link": "https://www.facebook.com/%D7%94%D7%A6%D7%91%D7%99-%D7%91%D7%99%D7%AA-%D7%A7%D7%A4%D7%94-%D7%91%D7%90%D7%95%D7%A8%D7%95%D7%95%D7%AA-%D7%94%D7%90%D7%9E%D7%A0%D7%99%D7%9D-2041314186109248",
+    "googleId": "ChIJq9_kIAkPHRURG2z9qWsdJrI"
   },
   {
     "id": "ananda",
@@ -130,24 +129,24 @@ window.BUSINESSES = [
     "hours": [
       null,
       [
-        "12:00",
-        "21:30"
+        "11:00",
+        "21:00"
       ],
       [
-        "12:00",
-        "21:30"
-      ],
-      [
-        "12:00",
+        "11:00",
         "22:00"
       ],
       [
-        "12:00",
+        "11:00",
+        "22:00"
+      ],
+      [
+        "11:00",
         "23:00"
       ],
       [
-        "12:00",
-        "17:00"
+        "11:00",
+        "16:00"
       ],
       null
     ],
@@ -157,7 +156,10 @@ window.BUSINESSES = [
       "ללא גלוטן"
     ],
     "verified": true,
-    "source": "happycow.net (שעות – לאמת)"
+    "source": "happycow.net (שעות – לאמת)",
+    "hoursFrom": "google",
+    "link": "https://www.facebook.com/anandacurryhouse/",
+    "googleId": "ChIJ65AEcXQPHRURPMhF7Ed-AFA"
   },
   {
     "id": "olika",
@@ -168,41 +170,43 @@ window.BUSINESSES = [
     "desc": "בית קליה לקפה עם קינוחים ובר סלטים בהרכבה.",
     "hours": [
       [
-        "09:00",
+        "10:00",
         "23:00"
       ],
       [
-        "09:00",
+        "10:00",
         "23:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "10:00",
+        "00:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "10:00",
+        "00:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "10:00",
+        "01:00"
       ],
       [
-        "09:00",
-        "15:00"
+        "10:00",
+        "15:30"
       ],
       [
         "19:00",
-        "23:00"
+        "00:00"
       ]
     ],
-    "phone": "",
+    "phone": "054-830-0789",
     "tags": [
       "קפה קלוי במקום"
     ],
     "verified": true,
     "source": "mako.co.il",
-    "hoursGeneral": true
+    "hoursFrom": "google",
+    "link": "https://www.olika.co.il/",
+    "googleId": "ChIJBfmjB_IPHRURq0zn6yERKlA"
   },
   {
     "id": "pakapaka",
@@ -212,40 +216,36 @@ window.BUSINESSES = [
     "short": "לאימות – סוג העסק לא ידוע",
     "desc": "הופיע ברשימת מקומות באורוות האומנים, ללא פרטים נוספים.",
     "hours": [
+      null,
       [
-        "09:00",
+        "11:00",
         "23:00"
       ],
       [
-        "09:00",
+        "11:00",
         "23:00"
       ],
       [
-        "09:00",
+        "11:00",
         "23:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "11:00",
+        "02:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "11:00",
+        "14:00"
       ],
-      [
-        "09:00",
-        "15:00"
-      ],
-      [
-        "19:00",
-        "23:00"
-      ]
+      null
     ],
-    "phone": "",
+    "phone": "054-742-4990",
     "tags": [],
     "verified": false,
     "source": "visit2israel (מקור יחיד)",
-    "hoursGeneral": true
+    "hoursFrom": "google",
+    "link": "http://paka-paka.co.il/",
+    "googleId": "ChIJe1OeGc8PHRURb9DxUsMIUDE"
   },
   {
     "id": "studiobapardes",
@@ -254,14 +254,28 @@ window.BUSINESSES = [
     "name": "סטודיו בפרדס",
     "short": "סטודיו קרמיקה – קורסים וסדנאות",
     "desc": "סטודיו קרמיקה עם עמדות אובניים ועבודת יד. קורסים וסדנאות, שעות לפי תיאום ולוח הסדנאות.",
-    "hours": null,
+    "hours": [
+      [
+        "00:00",
+        "00:00"
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
     "phone": "",
     "tags": [
       "סדנאות",
       "בתיאום מראש"
     ],
     "verified": true,
-    "source": "migdalor-news.co.il"
+    "source": "migdalor-news.co.il",
+    "hoursFrom": "google",
+    "pinFromGoogle": true,
+    "googleId": "ChIJLb-iIpkPHRUROspxtPpNn1M"
   },
   {
     "id": "tzurgems",
@@ -297,28 +311,30 @@ window.BUSINESSES = [
       ],
       [
         "10:00",
-        "18:00"
+        "20:00"
       ],
       [
         "10:00",
-        "18:00"
+        "20:00"
       ],
       [
         "10:00",
-        "18:00"
+        "20:00"
       ],
       [
         "09:00",
-        "15:00"
+        "16:00"
       ],
       null
     ],
-    "phone": "",
+    "phone": "055-977-0927",
     "tags": [],
     "instagram": "https://www.instagram.com/oblomov_book_shop/",
     "verified": false,
     "source": "instagram (עלה בחיפוש על המתחם – לאמת מיקום)",
-    "hoursGeneral": true
+    "hoursFrom": "google",
+    "pinFromGoogle": true,
+    "googleId": "ChIJ3aJuQ1oPHRUR7DiY2fkWXbQ"
   },
   {
     "id": "gorinka",
@@ -342,13 +358,42 @@ window.BUSINESSES = [
     "name": "הלוקאל בר",
     "short": "בר שכונתי",
     "desc": "בר מקומי שכונתי עם אווירה שמחה.",
-    "hours": null,
-    "phone": "",
+    "hours": [
+      [
+        "19:00",
+        "01:00"
+      ],
+      [
+        "19:00",
+        "01:00"
+      ],
+      [
+        "19:00",
+        "01:00"
+      ],
+      [
+        "19:00",
+        "01:00"
+      ],
+      [
+        "19:00",
+        "02:00"
+      ],
+      null,
+      [
+        "20:00",
+        "01:30"
+      ]
+    ],
+    "phone": "055-910-4220",
     "tags": [
       "בר"
     ],
     "verified": false,
-    "source": "tiuli.com (לאמת מיקום)"
+    "source": "tiuli.com (לאמת מיקום)",
+    "hoursFrom": "google",
+    "link": "https://ontopo.com/he/il/page/84288187?source=whatsapp",
+    "googleId": "ChIJo0lCu6oPHRURThaalZzpA6M"
   },
   {
     "id": "traklin",
@@ -357,8 +402,34 @@ window.BUSINESSES = [
     "name": "הטרקלין",
     "short": "מועדון הופעות ואירועים",
     "desc": "מועדון הופעות חיות ואירועים במתחם. דלתות נפתחות בדרך כלל ב-20:00 וההופעה מתחילה ב-21:00 (לפי אירוע). לוח הופעות וכרטיסים בעמודי המועדון.",
-    "hours": null,
-    "phone": "",
+    "hours": [
+      [
+        "18:30",
+        "02:00"
+      ],
+      [
+        "18:30",
+        "02:00"
+      ],
+      [
+        "18:30",
+        "02:00"
+      ],
+      [
+        "18:30",
+        "02:00"
+      ],
+      [
+        "18:30",
+        "02:00"
+      ],
+      [
+        "11:00",
+        "18:00"
+      ],
+      null
+    ],
+    "phone": "058-402-0282",
     "tags": [
       "מוזיקה חיה",
       "כרטיסים מראש"
@@ -367,7 +438,9 @@ window.BUSINESSES = [
     "instagram": "https://www.instagram.com/traklin_pardes_hanna/",
     "link": "https://traklin.emeklive.co.il/",
     "verified": true,
-    "source": "urvothamanim.co.il, facebook, emeklive"
+    "source": "urvothamanim.co.il, facebook, emeklive",
+    "hoursFrom": "google",
+    "googleId": "ChIJd99jZhMPHRURIWwoN3S-u0I"
   },
   {
     "id": "ruti",
@@ -395,7 +468,7 @@ window.BUSINESSES = [
       ],
       [
         "20:00",
-        "02:30"
+        "04:00"
       ],
       null,
       [
@@ -412,7 +485,9 @@ window.BUSINESSES = [
     "instagram": "https://www.instagram.com/ruti_club/",
     "link": "https://www.ruti.club/",
     "verified": true,
-    "source": "ruti.club (שעות מהאתר הרשמי; פרדספדיה מציין סגור גם בשבת – לאמת)"
+    "source": "ruti.club (שעות מהאתר הרשמי; פרדספדיה מציין סגור גם בשבת – לאמת)",
+    "hoursFrom": "google",
+    "googleId": "ChIJ2_w5uAUPHRURcS7_ioLNyPQ"
   },
   {
     "id": "unicorn",
@@ -448,7 +523,9 @@ window.BUSINESSES = [
     "facebook": "https://www.facebook.com/UnicornPardesHanna/",
     "link": "https://theunicorn.co.il/",
     "verified": true,
-    "source": "easy.co.il/en/page/27026182 (שעות – לאמת), theunicorn.co.il, urvothamanim.co.il"
+    "source": "easy.co.il/en/page/27026182 (שעות – לאמת), theunicorn.co.il, urvothamanim.co.il",
+    "hoursFrom": "google",
+    "googleId": "ChIJY05lgt8PHRURTWIRZHNWU6E"
   },
   {
     "id": "yolo",
@@ -457,7 +534,27 @@ window.BUSINESSES = [
     "name": "יולו פיצה",
     "short": "Yolo Pizza – פאב-פיצרייה ואירועים",
     "desc": "פאב-פיצרייה באווירה שמחה, עם ערבי אירועים כמו סטנדאפ.",
-    "hours": null,
+    "hours": [
+      null,
+      null,
+      [
+        "19:00",
+        "01:00"
+      ],
+      [
+        "19:00",
+        "01:00"
+      ],
+      [
+        "19:00",
+        "01:00"
+      ],
+      null,
+      [
+        "20:00",
+        "01:00"
+      ]
+    ],
     "phone": "",
     "tags": [
       "פיצה",
@@ -465,7 +562,9 @@ window.BUSINESSES = [
       "סטנדאפ"
     ],
     "verified": true,
-    "source": "המשתמש (תיקון), restaurantguru, comedybar"
+    "source": "המשתמש (תיקון), restaurantguru, comedybar",
+    "hoursFrom": "google",
+    "googleId": "ChIJ3z0EiLMPHRURLRvOTVKIUn8"
   },
   {
     "id": "thai",
@@ -475,35 +574,37 @@ window.BUSINESSES = [
     "short": "מסעדה תאילנדית – הכנפיים המפורסמות",
     "desc": "מסעדה תאילנדית של יואב ושגית צידון, שהתחילה כבסטה מחתרתית ב-2016. ידועה בכנפיים שלה.",
     "hours": [
+      [
+        "12:00",
+        "22:00"
+      ],
+      [
+        "12:00",
+        "22:00"
+      ],
+      [
+        "12:00",
+        "22:00"
+      ],
+      [
+        "12:00",
+        "22:00"
+      ],
+      [
+        "12:00",
+        "22:00"
+      ],
       null,
-      [
-        "12:00",
-        "21:00"
-      ],
-      [
-        "12:00",
-        "21:00"
-      ],
-      [
-        "12:00",
-        "21:00"
-      ],
-      [
-        "12:00",
-        "21:00"
-      ],
-      [
-        "12:00",
-        "15:00"
-      ],
       null
     ],
-    "phone": "",
+    "phone": "051-202-0590",
     "tags": [
       "תאילנדי"
     ],
     "verified": true,
-    "source": "ynet, globes, roaolam.com, vitrina (שעות ממקור אחד – לאמת; כתובת ההגנה 1 או 5)"
+    "source": "ynet, globes, roaolam.com, vitrina (שעות ממקור אחד – לאמת; כתובת ההגנה 1 או 5)",
+    "hoursFrom": "google",
+    "googleId": "ChIJkT78v08OHRUR2C0ir0S4X3Q"
   },
   {
     "id": "leiblev",
@@ -512,11 +613,42 @@ window.BUSINESSES = [
     "name": "לייבלב",
     "short": "מקום בילוי ערב",
     "desc": "מופיע באתר המתחם ברשימת מקומות הבילוי בערב.",
-    "hours": null,
-    "phone": "",
+    "hours": [
+      [
+        "09:00",
+        "23:55"
+      ],
+      [
+        "09:00",
+        "23:55"
+      ],
+      [
+        "09:00",
+        "23:55"
+      ],
+      [
+        "09:00",
+        "23:55"
+      ],
+      [
+        "09:00",
+        "23:55"
+      ],
+      [
+        "09:00",
+        "15:30"
+      ],
+      [
+        "19:00",
+        "23:30"
+      ]
+    ],
+    "phone": "050-900-0333",
     "tags": [],
     "verified": false,
-    "source": "urvothamanim.co.il (אין עוד פרטים)"
+    "source": "urvothamanim.co.il (אין עוד פרטים)",
+    "hoursFrom": "google",
+    "googleId": "ChIJT2UHsXsPHRUR2OG-3CwJhJg"
   },
   {
     "id": "herschele",
@@ -525,11 +657,42 @@ window.BUSINESSES = [
     "name": "הרשל'ה",
     "short": "מסעדה בצפון המתחם",
     "desc": "מסעדה בצפון המתחם, מעבר לרחוב.",
-    "hours": null,
-    "phone": "",
+    "hours": [
+      [
+        "09:30",
+        "22:00"
+      ],
+      [
+        "09:30",
+        "22:00"
+      ],
+      [
+        "09:30",
+        "22:00"
+      ],
+      [
+        "09:30",
+        "22:00"
+      ],
+      [
+        "09:30",
+        "23:00"
+      ],
+      [
+        "09:30",
+        "14:00"
+      ],
+      [
+        "19:00",
+        "23:00"
+      ]
+    ],
+    "phone": "04-659-6488",
     "tags": [],
     "verified": true,
-    "source": "Google Maps (צילום מסך מהמשתמש) – פרטים לאימות"
+    "source": "Google Maps (צילום מסך מהמשתמש) – פרטים לאימות",
+    "hoursFrom": "google",
+    "googleId": "ChIJe4do8xUPHRUR7KxjiCGClek"
   },
   {
     "id": "cosmic",
@@ -539,9 +702,10 @@ window.BUSINESSES = [
     "short": "חנות קריסטלים ואבנים",
     "desc": "חנות קריסטלים ואבנים בדרום-מערב המתחם, ליד רחוב סיני.",
     "hours": [
+      null,
       [
         "10:00",
-        "18:00"
+        "16:00"
       ],
       [
         "10:00",
@@ -553,26 +717,25 @@ window.BUSINESSES = [
       ],
       [
         "10:00",
-        "18:00"
+        "20:00"
       ],
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "16:00"
       ],
       null
     ],
-    "phone": "",
+    "phone": "053-966-0426",
     "tags": [
       "קריסטלים",
       "אבנים"
     ],
     "verified": true,
     "source": "Google Maps + המשתמש",
-    "hoursGeneral": true
+    "hoursFrom": "google",
+    "link": "https://www.cosmi.co.il/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJaYROr54PHRURBHV6GV4AKG0"
   },
   {
     "id": "bmxfyvao4",
@@ -582,10 +745,11 @@ window.BUSINESSES = [
     "short": "מתחם גלאמפינג",
     "desc": "אוהלים לשינה, מתחם סדנאות, חתונות ואירועים ביער קסום בטבע",
     "tags": [],
-    "phone": "",
+    "phone": "050-237-7577",
     "hours": null,
     "verified": true,
-    "source": "עורך המפה"
+    "source": "עורך המפה",
+    "googleId": "ChIJv3_hDaoPHRURcQ7-uXlg1GQ"
   },
   {
     "id": "bmxfyzbc8",
@@ -595,10 +759,27 @@ window.BUSINESSES = [
     "short": "",
     "desc": "",
     "tags": [],
-    "phone": "",
-    "hours": null,
+    "phone": "054-767-4345",
+    "hours": [
+      null,
+      null,
+      null,
+      null,
+      [
+        "13:30",
+        "22:30"
+      ],
+      null,
+      [
+        "17:00",
+        "22:30"
+      ]
+    ],
     "verified": true,
-    "source": "עורך המפה"
+    "source": "עורך המפה",
+    "hoursFrom": "google",
+    "link": "https://instagram.com/soul_pizza_il",
+    "googleId": "ChIJq6bNy0UOHRURmlQaTy_jaCs"
   },
   {
     "id": "bmxga436b",
@@ -608,10 +789,32 @@ window.BUSINESSES = [
     "short": "פיצה וחנות יד שנייה",
     "desc": "",
     "tags": [],
-    "phone": "",
-    "hours": null,
+    "phone": "054-321-9623",
+    "hours": [
+      [
+        "19:30",
+        "00:00"
+      ],
+      null,
+      null,
+      [
+        "19:30",
+        "00:00"
+      ],
+      [
+        "19:30",
+        "00:00"
+      ],
+      null,
+      [
+        "19:30",
+        "00:00"
+      ]
+    ],
     "verified": true,
-    "source": "עורך המפה"
+    "source": "עורך המפה",
+    "hoursFrom": "google",
+    "googleId": "ChIJnW4wIwAPHRURgWuCqpyyWkM"
   },
   {
     "id": "o1",
@@ -621,10 +824,40 @@ window.BUSINESSES = [
     "short": "מתחם רווחה, טיפולים וסדנאות",
     "desc": "",
     "tags": [],
-    "phone": "",
-    "hours": null,
+    "phone": "052-336-4447",
+    "hours": [
+      [
+        "08:00",
+        "00:00"
+      ],
+      [
+        "08:00",
+        "00:00"
+      ],
+      [
+        "08:00",
+        "00:00"
+      ],
+      [
+        "08:00",
+        "00:00"
+      ],
+      [
+        "08:00",
+        "00:00"
+      ],
+      [
+        "08:00",
+        "15:00"
+      ],
+      null
+    ],
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "http://www.arbaimahot.com/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJSSTbiY8PHRURZAsWCf7uSaw"
   },
   {
     "id": "o2",
@@ -634,10 +867,39 @@ window.BUSINESSES = [
     "short": "מתחם רווחה, טיפולים וסדנאות",
     "desc": "",
     "tags": [],
-    "phone": "",
-    "hours": null,
+    "phone": "055-684-6313",
+    "hours": [
+      [
+        "08:00",
+        "22:00"
+      ],
+      [
+        "08:00",
+        "22:00"
+      ],
+      [
+        "08:00",
+        "22:00"
+      ],
+      [
+        "08:00",
+        "22:00"
+      ],
+      [
+        "08:00",
+        "22:00"
+      ],
+      [
+        "08:00",
+        "16:30"
+      ],
+      null
+    ],
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://www.beingspace.co.il/",
+    "googleId": "ChIJj1Als-0PHRURvydIIghC6Cg"
   },
   {
     "id": "o3",
@@ -713,8 +975,9 @@ window.BUSINESSES = [
     "short": "חנות / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "052-848-8898",
     "hours": [
+      null,
       [
         "10:00",
         "18:00"
@@ -733,17 +996,16 @@ window.BUSINESSES = [
       ],
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
         "15:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://www.shirsol.com/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJg4bGJWoPHRURoVRt286Qr9s"
   },
   {
     "id": "o7",
@@ -833,37 +1095,31 @@ window.BUSINESSES = [
     "short": "סטודיו / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "052-690-0914",
     "hours": [
+      null,
+      null,
+      null,
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "16:00"
       ],
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "16:00"
       ],
       [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "11:00",
+        "16:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://natalylevin.com/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJa9bKpqoPHRURiY-Sx8w-jUU"
   },
   {
     "id": "o10",
@@ -993,37 +1249,34 @@ window.BUSINESSES = [
     "short": "גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "055-687-3989",
     "hours": [
+      null,
+      null,
       [
         "10:00",
-        "18:00"
+        "16:00"
       ],
       [
         "10:00",
-        "18:00"
+        "16:00"
       ],
       [
         "10:00",
-        "18:00"
+        "16:00"
       ],
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
         "15:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "http://www.earthcode.co.il/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJG-blPb0RHBURpFAvwQTbVRE"
   },
   {
     "id": "o14",
@@ -1033,10 +1286,12 @@ window.BUSINESSES = [
     "short": "בית תה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "052-511-1960",
     "hours": [
+      null,
+      null,
       [
-        "10:00",
+        "12:00",
         "18:00"
       ],
       [
@@ -1049,21 +1304,16 @@ window.BUSINESSES = [
       ],
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "16:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "http://www.teahouse.co.il/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJ-QePliUPHRURhI4iR3t3Cds"
   },
   {
     "id": "o15",
@@ -1073,37 +1323,34 @@ window.BUSINESSES = [
     "short": "סטודיו / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "054-392-9290",
     "hours": [
+      null,
+      null,
       [
         "10:00",
-        "18:00"
+        "16:00"
       ],
       [
         "10:00",
-        "18:00"
+        "16:00"
       ],
       [
         "10:00",
-        "18:00"
+        "16:00"
       ],
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "16:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://www.hadasmor.com/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJ3-hX57APHRUREWyOH2tSHMc"
   },
   {
     "id": "o16",
@@ -1193,37 +1440,37 @@ window.BUSINESSES = [
     "short": "חנות / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "052-649-5999",
     "hours": [
+      null,
       [
-        "10:00",
-        "18:00"
+        "12:00",
+        "20:00"
+      ],
+      [
+        "12:00",
+        "20:00"
+      ],
+      [
+        "12:00",
+        "20:00"
+      ],
+      [
+        "11:00",
+        "23:00"
       ],
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "17:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://www.touchfromtheeast.co.il/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJoUvT7z0PHRURrLoJCW9LPOs"
   },
   {
     "id": "o19",
@@ -1233,37 +1480,34 @@ window.BUSINESSES = [
     "short": "חנות / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "050-991-9111",
     "hours": [
+      null,
+      null,
       [
-        "10:00",
+        "11:00",
+        "18:00"
+      ],
+      [
+        "11:00",
+        "18:00"
+      ],
+      [
+        "11:00",
         "18:00"
       ],
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
         "15:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://or-ot.co.il/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJKaj5FZgPHRUR6uCYfXNdMFs"
   },
   {
     "id": "o20",
@@ -1273,37 +1517,33 @@ window.BUSINESSES = [
     "short": "חנות יד שנייה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "052-379-4494",
     "hours": [
+      null,
+      null,
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "17:00"
       ],
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "17:00"
       ],
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "20:00"
       ],
       [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "11:00",
+        "16:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://www.stylist-it.com/zoheret",
+    "googleId": "ChIJgYTXEVsFHRURIHmaKBpiw0o"
   },
   {
     "id": "o21",
@@ -1313,37 +1553,34 @@ window.BUSINESSES = [
     "short": "חנות / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "052-861-7615",
     "hours": [
+      null,
+      null,
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "16:00"
       ],
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "19:00"
       ],
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "21:00"
       ],
       [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "11:00",
+        "15:30"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://ahavastones.co.il/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJUbzIXgUPHRURi-I_oE6wE8I"
   },
   {
     "id": "o22",
@@ -1353,37 +1590,37 @@ window.BUSINESSES = [
     "short": "עתיקות",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "052-450-0045",
     "hours": [
+      null,
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "17:00"
+      ],
+      [
+        "11:00",
+        "17:00"
+      ],
+      [
+        "11:00",
+        "17:00"
+      ],
+      [
+        "11:00",
+        "17:00"
       ],
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "14:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "http://erelantiques.net/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJucGUZxMVHRURMW2YzArmoTo"
   },
   {
     "id": "o23",
@@ -1393,37 +1630,26 @@ window.BUSINESSES = [
     "short": "חנות / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "050-466-0617",
     "hours": [
+      null,
+      null,
       [
         "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
         "15:00"
+      ],
+      null,
+      null,
+      [
+        "10:00",
+        "13:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "googleId": "ChIJpc5I4_0PHRURUbKuEttzXR0"
   },
   {
     "id": "o24",
@@ -1433,7 +1659,7 @@ window.BUSINESSES = [
     "short": "חנות / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "052-551-1612",
     "hours": [
       [
         "10:00",
@@ -1463,7 +1689,10 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "link": "http://www.taanugshop.co.il/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJXXJkLD8PHRURYSfccZlkHQY"
   },
   {
     "id": "o25",
@@ -1473,37 +1702,40 @@ window.BUSINESSES = [
     "short": "עבודות עץ",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "054-447-5967",
     "hours": [
       [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
+        "09:00",
+        "17:00"
       ],
       [
         "09:00",
+        "17:00"
+      ],
+      [
+        "09:00",
+        "17:00"
+      ],
+      [
+        "09:00",
+        "17:00"
+      ],
+      [
+        "09:00",
+        "17:00"
+      ],
+      [
+        "10:00",
         "15:00"
       ],
       null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "http://thewoodpriest.co.il/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJiQNXVIYPHRURHminTkwTgog"
   },
   {
     "id": "o26",
@@ -1513,37 +1745,43 @@ window.BUSINESSES = [
     "short": "חנות / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "050-345-5507",
     "hours": [
       [
-        "10:00",
-        "18:00"
+        "11:00",
+        "16:00"
       ],
       [
         "10:00",
-        "18:00"
+        "19:00"
       ],
       [
         "10:00",
-        "18:00"
+        "19:00"
       ],
       [
         "10:00",
-        "18:00"
+        "20:00"
       ],
       [
         "10:00",
-        "18:00"
+        "17:00"
       ],
       [
-        "09:00",
-        "15:00"
+        "10:00",
+        "16:00"
       ],
-      null
+      [
+        "11:00",
+        "16:00"
+      ]
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "http://mey-art.com/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJ4xqCunUPHRURRi_dLowVMZE"
   },
   {
     "id": "o27",
@@ -1593,7 +1831,7 @@ window.BUSINESSES = [
     "short": "חנות / גלריה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "050-913-0467",
     "hours": [
       [
         "10:00",
@@ -1623,7 +1861,10 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "link": "https://tobejewelry.com/",
+    "pinFromGoogle": true,
+    "googleId": "ChIJpbjAxmXXAhURKhzBK7s67i0"
   },
   {
     "id": "o29",
@@ -1863,7 +2104,9 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "pinFromGoogle": true,
+    "googleId": "ChIJDe-oeisPHRURnqd7irbJvGE"
   },
   {
     "id": "o35",
@@ -1899,10 +2142,32 @@ window.BUSINESSES = [
     "short": "בר / אירועים",
     "desc": "",
     "tags": [],
-    "phone": "",
-    "hours": null,
+    "phone": "052-290-9932",
+    "hours": [
+      null,
+      [
+        "10:00",
+        "14:00"
+      ],
+      [
+        "10:00",
+        "14:00"
+      ],
+      null,
+      [
+        "20:00",
+        "00:00"
+      ],
+      null,
+      [
+        "20:00",
+        "00:00"
+      ]
+    ],
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "googleId": "ChIJTT3oT2cPHRURBBecKD-GaxI"
   },
   {
     "id": "o38",
@@ -1912,10 +2177,40 @@ window.BUSINESSES = [
     "short": "בר קוקטלים",
     "desc": "",
     "tags": [],
-    "phone": "",
-    "hours": null,
+    "phone": "055-997-5369",
+    "hours": [
+      [
+        "19:00",
+        "00:00"
+      ],
+      [
+        "19:00",
+        "00:00"
+      ],
+      [
+        "19:00",
+        "00:00"
+      ],
+      [
+        "19:00",
+        "00:00"
+      ],
+      [
+        "19:00",
+        "01:00"
+      ],
+      null,
+      [
+        "19:00",
+        "01:00"
+      ]
+    ],
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "http://ontopo.com/65896962?source=google",
+    "pinFromGoogle": true,
+    "googleId": "ChIJ93xAHwAPHRURArzjToe306Q"
   },
   {
     "id": "o39",
@@ -1925,40 +2220,36 @@ window.BUSINESSES = [
     "short": "חומוסייה",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "054-496-9007",
     "hours": [
+      null,
       [
-        "09:00",
-        "23:00"
+        "11:00",
+        "16:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "11:00",
+        "16:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "11:00",
+        "16:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "10:30",
+        "16:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "11:00",
+        "16:00"
       ],
-      [
-        "09:00",
-        "15:00"
-      ],
-      [
-        "19:00",
-        "23:00"
-      ]
+      null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "link": "https://hummusargentina.co.il/",
+    "googleId": "ChIJNYx6r9wPHRURf_iAVLYiGD8"
   },
   {
     "id": "o41",
@@ -2013,38 +2304,36 @@ window.BUSINESSES = [
     "tags": [],
     "phone": "",
     "hours": [
+      null,
       [
-        "09:00",
-        "23:00"
-      ],
-      [
-        "09:00",
-        "23:00"
-      ],
-      [
-        "09:00",
-        "23:00"
-      ],
-      [
-        "09:00",
-        "23:00"
-      ],
-      [
-        "09:00",
-        "23:00"
-      ],
-      [
-        "09:00",
-        "15:00"
+        "20:00",
+        "00:00"
       ],
       [
         "19:00",
-        "23:00"
+        "00:00"
+      ],
+      [
+        "19:00",
+        "00:00"
+      ],
+      [
+        "19:00",
+        "00:00"
+      ],
+      [
+        "11:00",
+        "16:30"
+      ],
+      [
+        "20:00",
+        "00:00"
       ]
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "googleId": "ChIJH6Bq2RYPHRURCcAdFcjtlV4"
   },
   {
     "id": "o43",
@@ -2054,40 +2343,35 @@ window.BUSINESSES = [
     "short": "אוכל דרוזי",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "054-837-7809",
     "hours": [
+      null,
       [
         "09:00",
-        "23:00"
+        "17:00"
       ],
       [
         "09:00",
-        "23:00"
+        "17:00"
       ],
       [
         "09:00",
-        "23:00"
+        "17:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "16:00",
+        "00:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "06:00",
+        "17:00"
       ],
-      [
-        "09:00",
-        "15:00"
-      ],
-      [
-        "19:00",
-        "23:00"
-      ]
+      null
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "googleId": "ChIJe1fY72wPHRUR3NzQOgSjjls"
   },
   {
     "id": "o44",
@@ -2100,37 +2384,38 @@ window.BUSINESSES = [
     "phone": "",
     "hours": [
       [
-        "09:00",
-        "23:00"
+        "10:00",
+        "01:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "10:00",
+        "01:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "10:00",
+        "01:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "10:00",
+        "01:00"
       ],
       [
-        "09:00",
-        "23:00"
+        "10:00",
+        "03:00"
       ],
       [
-        "09:00",
-        "15:00"
+        "10:00",
+        "19:00"
       ],
       [
         "19:00",
-        "23:00"
+        "01:00"
       ]
     ],
-    "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
+    "googleId": "ChIJ42_um7QPHRURyh-u8D5pkTI"
   },
   {
     "id": "o46",
@@ -2392,6 +2677,82 @@ window.COORDS = {
   "o23": [
     32.473917,
     34.982867
+  ],
+  "studiobapardes": [
+    32.473185,
+    34.982018
+  ],
+  "oblomov": [
+    32.472513,
+    34.981453
+  ],
+  "cosmic": [
+    32.471868,
+    34.981435
+  ],
+  "o1": [
+    32.47245,
+    34.98171
+  ],
+  "o6": [
+    32.471884,
+    34.981281
+  ],
+  "o9": [
+    32.472839,
+    34.981538
+  ],
+  "o13": [
+    32.472755,
+    34.981917
+  ],
+  "o14": [
+    32.471934,
+    34.981453
+  ],
+  "o15": [
+    32.472422,
+    34.981303
+  ],
+  "o18": [
+    32.471983,
+    34.981581
+  ],
+  "o19": [
+    32.472979,
+    34.981334
+  ],
+  "o21": [
+    32.472524,
+    34.981559
+  ],
+  "o22": [
+    32.472407,
+    34.982568
+  ],
+  "o24": [
+    32.472569,
+    34.981657
+  ],
+  "o25": [
+    32.472665,
+    34.982455
+  ],
+  "o28": [
+    32.471921,
+    34.981408
+  ],
+  "o34": [
+    32.473172,
+    34.980687
+  ],
+  "o38": [
+    32.472597,
+    34.981564
+  ],
+  "o26": [
+    32.472296,
+    34.980251
   ]
 };
 
