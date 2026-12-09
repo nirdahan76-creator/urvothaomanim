@@ -28,16 +28,17 @@ window.MapCore = (() => {
     },
   };
 
-  // מקורות לוויין חינמיים (Esri) – עד זום 19 אמיתי, הגדלה דיגיטלית עד 21
+  // מקורות לוויין חינמיים (Esri). באזור המתחם יש תמונה אמיתית עד זום 18 (מעל זה Esri מחזיר "Map data not yet available"),
+  // לכן native = 18 ומשם הגדלה דיגיטלית של אותה תמונה עד זום 22
   const SOURCES = {
     esri:    { label: "לוויין (Esri)",
                url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-               attribution: "Imagery © Esri, Maxar, Earthstar Geographics" },
+               attribution: "Imagery © Esri, Maxar, Earthstar Geographics", native: 18 },
     clarity: { label: "לוויין חד (Esri Clarity)",
                url: "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-               attribution: "Imagery © Esri Clarity" },
+               attribution: "Imagery © Esri Clarity", native: 17 },
   };
-  const tiles = key => L.tileLayer(SOURCES[key].url, { maxZoom: 21, maxNativeZoom: 19, attribution: SOURCES[key].attribution });
+  const tiles = key => L.tileLayer(SOURCES[key].url, { maxZoom: 22, maxNativeZoom: SOURCES[key].native, attribution: SOURCES[key].attribution });
 
   const pinIcon = (txt, cls = "") => L.divIcon({ className: "", iconSize: [28, 28], iconAnchor: [14, 28], tooltipAnchor: [0, -25],
     html: `<div class="mc-pin ${cls}"><span>${txt}</span></div>` });

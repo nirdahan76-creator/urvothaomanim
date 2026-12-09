@@ -345,7 +345,7 @@ const COORDS = window.COORDS || {}, FEATURES = window.FEATURES || [];
 let lmap = null, bizLayer = null, meMarker = null, satLayer = null, satOn = true, hlId = null;
 function initMap(){
   if (lmap){ setTimeout(() => lmap.invalidateSize(), 50); return; }
-  lmap = L.map("lmap", { maxZoom: 21 }).setView([S.lat, S.lng], 18);
+  lmap = L.map("lmap", { maxZoom: 22 }).setView([S.lat, S.lng], 18);
   satLayer = MapCore.tiles("esri");
   let ok = 0, bad = 0;
   satLayer.on("tileload", () => { ok++; $("#satMsg").hidden = true; });

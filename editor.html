@@ -208,7 +208,7 @@ const save = () => { localStorage.setItem(KEY, JSON.stringify(D)); markDirty(); 
 const banner = t => { $("#banner").textContent = t || ""; $("#banner").classList.toggle("on", !!t); };
 
 // ---------- map ----------
-const map = L.map("map", { zoomControl: true, maxZoom: 21 }).setView([D.SITE.lat, D.SITE.lng], 18);
+const map = L.map("map", { zoomControl: true, maxZoom: 22 }).setView([D.SITE.lat, D.SITE.lng], 18);
 const bases = { esri: MapCore.tiles("esri"), clarity: MapCore.tiles("clarity") };
 $("#base").innerHTML = Object.entries(MapCore.SOURCES).map(([k,s]) => `<option value="${k}">${s.label}</option>`).join("") + `<option value="none">ללא רקע (רק הסימונים)</option>`;
 let curBase = null;
