@@ -54,12 +54,12 @@ window.MapCore = (() => {
       if (f.type === "area") {
         const k = KINDS.area[f.kind] || KINDS.area.plaza;
         lyr = L.polygon(f.lls, { color: k.color, weight: k.weight, dashArray: k.dash, fillColor: k.fill, fillOpacity: k.fillOpacity });
-        if (f.name) lyr.bindTooltip(f.name, { permanent: true, direction: "center", className: "mc-lbl mc-area-lbl" });
+        if (f.name) lyr.bindTooltip(f.name, { permanent: true, direction: "center", className: "mc-lbl mc-area-lbl mc-perm" });
       } else if (f.type === "line") {
         const k = KINDS.line[f.kind] || KINDS.line.road;
         L.polyline(f.lls, { color: k.casing, weight: k.casingWeight, lineCap: "round", lineJoin: "round", interactive: false }).addTo(g);
         lyr = L.polyline(f.lls, { color: k.color, weight: k.weight, dashArray: k.dash, lineCap: "round", lineJoin: "round" });
-        if (f.name) lyr.bindTooltip(f.name, { permanent: true, direction: "center", className: "mc-lbl" });
+        if (f.name) lyr.bindTooltip(f.name, { permanent: true, direction: "center", className: "mc-lbl mc-perm" });
       } else {
         const k = KINDS.poi[f.kind] || KINDS.poi.other;
         lyr = L.marker(f.ll, { icon: poiIcon(k.icon), draggable: !!opts.draggablePoi });
@@ -83,6 +83,7 @@ window.MapCore = (() => {
     .leaflet-tooltip.mc-lbl{direction:rtl;font-family:inherit;font-weight:700;font-size:12px;padding:1px 6px;
       background:rgba(255,255,255,.88);border:0;box-shadow:0 1px 3px #0003;color:#2b1d14}
     .leaflet-tooltip.mc-lbl::before{display:none}
+    .mc-farlbl .leaflet-tooltip.mc-perm{display:none}
     .leaflet-tooltip.mc-area-lbl{background:transparent;box-shadow:none;color:#5a2a12;text-shadow:0 0 3px #fff,0 0 3px #fff}
     .mc-nosat{background:#efe8dc!important}`;
   const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);

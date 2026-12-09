@@ -361,6 +361,9 @@ function initMap(){
   if (lmap){ setTimeout(() => lmap.invalidateSize(), 50); return; }
   lmap = L.map("lmap", { maxZoom: 22 }).setView([S.lat, S.lng], 18);
   MapCore.safariPinch(lmap);
+  // שמות הכניסות והכבישים מופיעים רק בהגדלה (זום 19 ומעלה), כדי לא להסתיר סיכות
+  const lblZoom = () => lmap.getContainer().classList.toggle("mc-farlbl", lmap.getZoom() < 19);
+  lmap.on("zoomend", lblZoom); lblZoom();
   satLayer = MapCore.tiles("esri");
   let ok = 0, bad = 0;
   satLayer.on("tileload", () => { ok++; $("#satMsg").hidden = true; });
