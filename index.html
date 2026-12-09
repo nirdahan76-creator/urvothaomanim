@@ -87,7 +87,7 @@
   .seg{display:flex;background:#efe3d2;border-radius:12px;padding:4px;margin-bottom:10px}
   .seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--muted)}
   .seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px #0002}
-  #lmap{height:62vh;min-height:360px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);direction:ltr}
+  #lmap{position:relative;z-index:0;isolation:isolate;height:62vh;min-height:360px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);direction:ltr}
   #sat{height:62vh;min-height:360px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);direction:ltr}
   .pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
     background:var(--brand);border:2px solid #fff;box-shadow:0 2px 6px #0006}
@@ -118,10 +118,12 @@
   .evt{display:flex;gap:12px}
   .evt .d{flex:none;width:92px;font-size:13px;color:var(--brand);font-weight:600}
   /* sheet */
-  .sheet-bg{position:fixed;inset:0;background:rgba(30,15,5,.45);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+  .sheet-bg{position:fixed;inset:0;background:rgba(30,15,5,.45);opacity:0;pointer-events:none;transition:.2s;z-index:3000}
   .sheet-bg.on{opacity:1;pointer-events:auto}
   .sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;
-    padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;z-index:50;max-height:88vh;overflow:auto}
+    padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;z-index:3001;max-height:85vh;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .sheet .x{position:sticky;top:0;float:left;margin:-2px -8px 0 0;width:36px;height:36px;border-radius:50%;border:0;background:#eadfce;color:var(--ink);font-size:18px;cursor:pointer;z-index:1}
+  body.lock{overflow:hidden}
   .sheet.on{transform:none}
   .sheet .grab{width:44px;height:5px;background:#d7c6b0;border-radius:3px;margin:0 auto 14px}
   .sheet h3{margin:0;font-size:24px}
@@ -260,7 +262,7 @@
 </nav>
 
 <div class="sheet-bg" id="sheetBg"></div>
-<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="sheet" id="sheet"><button class="x" id="sheetX" aria-label="סגירה">✕</button><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script src="data.js"></script>
 <script src="mapcore.js"></script>
@@ -415,9 +417,10 @@ function openBiz(id){
     </div>
     ${b.link?`<a class="btn alt" href="${esc(b.link)}" target="_blank" rel="noopener">🎟️ אתר / לוח אירועים</a>`:""}
     <button class="btn alt" data-fav="${b.id}">${favs.has(b.id)?"❤️ הסר ממועדפים":"🤍 הוסף למועדפים"}</button>`;
-  $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on");
+  $("#sheet").scrollTop = 0;
+  $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
 }
-function closeSheet(){ $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); }
+function closeSheet(){ $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); document.body.classList.remove("lock"); }
 
 // ---- tabs ----
 function go(tab){
@@ -438,7 +441,7 @@ document.addEventListener("click", e => {
   if (t.dataset.tab){ go(t.dataset.tab); return; }
   if (t.dataset.cat){ cat = t.dataset.cat; renderChips(); renderList(); }
 });
-$("#sheetBg").onclick = closeSheet;
+$("#sheetBg").onclick = closeSheet; $("#sheetX").onclick = closeSheet;
 $("#q").addEventListener("input", renderList);
 
 // ---- static text ----
