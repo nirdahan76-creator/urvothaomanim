@@ -10,6 +10,7 @@
 <style>
   :root{--bg:#f7f1e8;--card:#fffaf3;--ink:#2b1d14;--muted:#7b6a5c;--brand:#7a3e1d;--brand2:#c8743a;--line:#e8dccb;--ok:#2f7d4a;--bad:#a33a2a}
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{margin:0;height:100%}
   body{background:var(--bg);color:var(--ink);font-family:"Rubik","Assistant","Segoe UI",system-ui,Arial,sans-serif;font-size:15px;display:flex;flex-direction:column}
   header{background:var(--brand);color:#fff;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -104,6 +105,7 @@
           <div class="chk"><input type="checkbox" name="verified" id="verified" checked><label for="verified" style="margin:0;color:var(--ink)">המידע מאומת</label></div>
           <button class="btn" type="submit">שמירת העסק</button>
           <button class="btn alt" type="button" id="fClear">ניקוי הטופס</button>
+          <button class="btn alt" type="button" id="fUnplace" hidden>📍 הסרה מהמפה</button>
           <button class="btn red" type="button" id="fDelete" hidden>🗑️ מחיקת העסק</button>
         </form>
       </div>
@@ -209,6 +211,7 @@ const banner = t => { $("#banner").textContent = t || ""; $("#banner").classList
 
 // ---------- map ----------
 const map = L.map("map", { zoomControl: true, maxZoom: 22 }).setView([D.SITE.lat, D.SITE.lng], 18);
+MapCore.safariPinch(map);
 const bases = { esri: MapCore.tiles("esri"), clarity: MapCore.tiles("clarity") };
 $("#base").innerHTML = Object.entries(MapCore.SOURCES).map(([k,s]) => `<option value="${k}">${s.label}</option>`).join("") + `<option value="none">ללא רקע (רק הסימונים)</option>`;
 let curBase = null;
@@ -268,7 +271,7 @@ function drawBizList(){
   $("#bizList").innerHTML = [...D.BUSINESSES].sort((a,b) => placed(a) - placed(b)).map(b => `
     <div class="item ${selBiz===b.id?"sel":""}" data-id="${b.id}">
       <span class="ic">${catOf(b.cat).icon}</span><span class="nm">${esc(b.name)}</span>
-      ${placed(b) ? `<span class="st on">📍 במפה</span><button class="sm red" data-unplace="${b.id}" title="הסרה מהמפה">✕</button>`
+      ${placed(b) ? `<span class="st on">📍 במפה</span><button class="sm red" data-unplace="${b.id}" title="הסרה מהמפה">✕ הסרה</button>`
                   : `<button class="sm" data-place="${b.id}">הוספה למפה</button>`}
     </div>`).join("");
 }
@@ -280,9 +283,14 @@ function centerSpot(){
 $("#bizList").onclick = e => {
   const pl = e.target.closest("[data-place]"), un = e.target.closest("[data-unplace]"), it = e.target.closest(".item");
   if (pl){ D.COORDS[pl.dataset.place] = centerSpot(); save(); selectBiz(pl.dataset.place, true); toast("הסיכה במרכז המפה – גררו אותה למקום"); return; }
-  if (un){ delete D.COORDS[un.dataset.unplace]; save(); refresh(); return; }
+  if (un){ unplace(un.dataset.unplace); return; }
   if (it) selectBiz(it.dataset.id, true);
 };
+function unplace(id){
+  const b = D.BUSINESSES.find(x => x.id === id); if (!b || !D.COORDS[id]) return;
+  delete D.COORDS[id]; delete b.pinFromGoogle; save(); refresh(); toast(`${b.name} הוסר מהמפה (העסק נשאר ברשימה)`);
+}
+$("#fUnplace").onclick = () => { if (editing) unplace(editing); };
 function selectBiz(id, fill){
   selBiz = id; refresh();
   const ll = D.COORDS[id]; if (ll) map.panTo(ll);
@@ -294,7 +302,7 @@ $("#noHours").onchange = () => $("#hoursBox").hidden = $("#noHours").checked;
 let editing = null;
 function fillForm(b){
   const f = $("#f"); editing = b ? b.id : null;
-  $("#fTitle").textContent = b ? `עריכה: ${b.name}` : "עסק חדש"; $("#fDelete").hidden = !b;
+  $("#fTitle").textContent = b ? `עריכה: ${b.name}` : "עסק חדש"; $("#fDelete").hidden = !b; $("#fUnplace").hidden = !(b && D.COORDS[b.id]);
   f.name.value = b?.name || ""; f.cat.value = b?.cat || D.CATEGORIES[0].id; f.short.value = b?.short || ""; f.desc.value = b?.desc || "";
   f.tags.value = (b?.tags || []).join(", "); f.phone.value = b?.phone || "";
   f.instagram.value = b?.instagram || ""; f.facebook.value = b?.facebook || ""; f.link.value = b?.link || "";
@@ -532,7 +540,7 @@ $("#gSave").onclick = async () => {
 };
 $("#gOff").onclick = () => { if (!confirm("לנתק את המכשיר הזה? (הטוקן יימחק מהמכשיר)")) return; localStorage.removeItem(GHK); localStorage.removeItem(SHAK); $("#pubDlg").close(); toast("המכשיר נותק"); };
 
-function refresh(){ drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); }
+function refresh(){ drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
 fillForm(null); refresh(); markDirty(); syncLive();
 setTimeout(() => map.invalidateSize(), 100);
 </script>

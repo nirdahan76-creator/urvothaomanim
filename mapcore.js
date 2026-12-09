@@ -87,5 +87,14 @@ window.MapCore = (() => {
     .mc-nosat{background:#efe8dc!important}`;
   const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
-  return { KINDS, SOURCES, tiles, pinIcon, poiIcon, drawFeatures };
+  // ספארי במק: צביטה במשטח המגע שולחת gesture events (ולא wheel) – בלי זה הדף כולו מתקרב במקום המפה
+  function safariPinch(map){
+    const el = map.getContainer(); let z0 = null;
+    el.addEventListener("gesturestart", e => { e.preventDefault(); z0 = map.getZoom(); }, {passive:false});
+    el.addEventListener("gesturechange", e => { e.preventDefault(); if (z0 === null) return;
+      const z = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), Math.round(z0 + Math.log2(e.scale))));
+      if (z !== map.getZoom()) map.setZoomAround(map.mouseEventToContainerPoint(e), z, {animate:false}); }, {passive:false});
+    el.addEventListener("gestureend", e => { e.preventDefault(); z0 = null; }, {passive:false});
+  }
+  return { KINDS, SOURCES, tiles, pinIcon, poiIcon, drawFeatures, safariPinch };
 })();
