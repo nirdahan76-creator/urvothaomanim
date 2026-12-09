@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>עורך המפה והעסקים · אורוות האמנים</title>
+<title>עורך המפה והעסקים · אורוות האומנים</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <script src="vendor/leaflet.js"></script>
@@ -68,7 +68,7 @@
 </head>
 <body>
 <header>
-  <h1>✏️ עורך המפה · אורוות האמנים</h1>
+  <h1>✏️ עורך המפה · אורוות האומנים</h1>
   <select id="base" title="רקע המפה"></select>
   <button id="bPub">☁️ פרסום</button>
   <button class="ghost" id="bPubCfg" title="הגדרות פרסום">⚙️</button>
@@ -406,7 +406,7 @@ $("#eDel").onclick = () => { if (!confirm("למחוק את הסימון?")) retu
 function exportJs(){
   const j = o => JSON.stringify(o, (k,v) => v === undefined ? undefined : v, 2);
   return `// =====================================================================
-//  נתוני אפליקציית אורוות האמנים – נוצר בעורך המפה (editor.html)
+//  נתוני אפליקציית אורוות האומנים – נוצר בעורך המפה (editor.html)
 //  hours: 7 ימים (ראשון→שבת), null = סגור; hours: null = שעות לא ידועות
 //  COORDS: מיקום כל עסק [קו רוחב, קו אורך]; FEATURES: הסימונים על המפה
 // =====================================================================

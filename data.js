@@ -1,17 +1,17 @@
 // =====================================================================
-//  נתוני אפליקציית אורוות האמנים – נוצר בעורך המפה (editor.html)
+//  נתוני אפליקציית אורוות האומנים – נוצר בעורך המפה (editor.html)
 //  hours: 7 ימים (ראשון→שבת), null = סגור; hours: null = שעות לא ידועות
 //  COORDS: מיקום כל עסק [קו רוחב, קו אורך]; FEATURES: הסימונים על המפה
 // =====================================================================
 
 window.SITE = {
-  "name": "אורוות האמנים",
+  "name": "אורוות האומנים",
   "subtitle": "פרדס חנה-כרכור",
   "tagline": "אמנות, אוכל ועיצוב באורוות ההיסטוריות",
   "lat": 32.473252,
   "lng": 34.980587,
   "address": "רח׳ היוגב, פרדס חנה-כרכור",
-  "navQuery": "אורוות האמנים פרדס חנה-כרכור",
+  "navQuery": "אורוות האומנים פרדס חנה-כרכור",
   "phone": "",
   "instagram": "https://www.instagram.com/urvotamanim/",
   "website": "https://urvothamanim.co.il/",
@@ -79,7 +79,7 @@ window.BUSINESSES = [
     "cat": "coffee",
     "name": "קפה הצבי",
     "short": "בית קפה חלבי ים-תיכוני בחצר האורוות",
-    "desc": "בית הקפה הראשון באורוות האמנים (נפתח ב-2018), ברחבת הרכיבה הישנה. ארוחות בוקר, בייגלה וסלטים. די-ג׳יי בחצר בימי שישי.",
+    "desc": "בית הקפה הראשון באורוות האומנים (נפתח ב-2018), ברחבת הרכיבה הישנה. ארוחות בוקר, בייגלה וסלטים. די-ג׳יי בחצר בימי שישי.",
     "hours": [
       [
         "09:00",
@@ -210,7 +210,7 @@ window.BUSINESSES = [
     "cat": "food",
     "name": "פאקה פאקה",
     "short": "לאימות – סוג העסק לא ידוע",
-    "desc": "הופיע ברשימת מקומות באורוות האמנים, ללא פרטים נוספים.",
+    "desc": "הופיע ברשימת מקומות באורוות האומנים, ללא פרטים נוספים.",
     "hours": [
       [
         "09:00",
@@ -624,7 +624,7 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o2",
@@ -637,7 +637,7 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o3",
@@ -650,7 +650,7 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o4",
@@ -663,7 +663,7 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o5",
@@ -703,7 +703,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o6",
@@ -743,7 +743,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o7",
@@ -783,7 +783,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o8",
@@ -823,7 +823,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o9",
@@ -863,7 +863,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o10",
@@ -903,7 +903,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o11",
@@ -943,7 +943,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o12",
@@ -983,7 +983,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o13",
@@ -1023,7 +1023,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o14",
@@ -1063,7 +1063,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o15",
@@ -1103,7 +1103,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o16",
@@ -1143,7 +1143,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o17",
@@ -1183,7 +1183,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o18",
@@ -1223,7 +1223,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o19",
@@ -1263,7 +1263,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o20",
@@ -1303,7 +1303,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o21",
@@ -1343,7 +1343,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o22",
@@ -1383,7 +1383,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o23",
@@ -1423,7 +1423,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o24",
@@ -1463,7 +1463,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o25",
@@ -1503,7 +1503,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o26",
@@ -1543,7 +1543,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o27",
@@ -1583,7 +1583,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o28",
@@ -1623,7 +1623,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o29",
@@ -1663,7 +1663,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o30",
@@ -1703,7 +1703,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o31",
@@ -1743,7 +1743,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o32",
@@ -1783,7 +1783,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o33",
@@ -1823,7 +1823,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o34",
@@ -1863,7 +1863,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o35",
@@ -1876,7 +1876,7 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o36",
@@ -1889,7 +1889,7 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o37",
@@ -1902,7 +1902,7 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o38",
@@ -1915,7 +1915,7 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o39",
@@ -1958,7 +1958,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o41",
@@ -2001,7 +2001,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o42",
@@ -2044,7 +2044,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o43",
@@ -2087,7 +2087,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o44",
@@ -2130,7 +2130,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o45",
@@ -2173,7 +2173,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o46",
@@ -2216,7 +2216,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   },
   {
     "id": "o47",
@@ -2259,7 +2259,7 @@ window.BUSINESSES = [
     ],
     "hoursGeneral": true,
     "verified": false,
-    "source": "אתר אורוות האמנים – העסקים שלנו (urvothamanim.co.il)"
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
   }
 ];
 

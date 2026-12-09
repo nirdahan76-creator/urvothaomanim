@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>אורוות האמנים · פרדס חנה-כרכור</title>
+<title>אורוות האומנים · פרדס חנה-כרכור</title>
 <meta name="theme-color" content="#7a3e1d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <script src="vendor/leaflet.js"></script>
-<meta name="apple-mobile-web-app-title" content="אורוות האמנים">
+<meta name="apple-mobile-web-app-title" content="אורוות האומנים">
 <style>
   :root{
     --bg:#f7f1e8; --card:#fffaf3; --ink:#2b1d14; --muted:#7b6a5c;
@@ -398,7 +398,7 @@ function openBiz(id){
     <p>${esc(b.desc)}</p>
     ${b.tags?.length?`<div class="tags">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
     ${b.hours?`<b>שעות פתיחה</b>
-    <table class="hrs">${b.hours.map((h,i)=>`<tr class="${i===d?"today":""}"><td>${DAYS[i]}</td><td style="text-align:left" dir="ltr">${h?`${h[0]}–${h[1]}`:"סגור"}</td></tr>`).join("")}</table>${b.hoursGeneral?'<p style="color:var(--muted);font-size:13px;margin-top:4px">אלה השעות הכלליות של המתחם (לפי אתר אורוות האמנים) – בעסק עצמו ייתכנו שינויים.</p>':""}`:`<p style="color:var(--muted);font-size:14px">שעות הפתיחה עדיין לא עודכנו. שעות כלליות במתחם: ${esc(S.generalHours)}</p>`}
+    <table class="hrs">${b.hours.map((h,i)=>`<tr class="${i===d?"today":""}"><td>${DAYS[i]}</td><td style="text-align:left" dir="ltr">${h?`${h[0]}–${h[1]}`:"סגור"}</td></tr>`).join("")}</table>${b.hoursGeneral?'<p style="color:var(--muted);font-size:13px;margin-top:4px">אלה השעות הכלליות של המתחם (לפי אתר אורוות האומנים) – בעסק עצמו ייתכנו שינויים.</p>':""}`:`<p style="color:var(--muted);font-size:14px">שעות הפתיחה עדיין לא עודכנו. שעות כלליות במתחם: ${esc(S.generalHours)}</p>`}
     <div class="row">
       ${COORDS[b.id]?`<button class="btn" data-showmap="${b.id}">🗺️ הצג במפה</button>`:""}
       ${b.phone?`<a class="btn alt" href="tel:${esc(b.phone)}">📞 התקשרו</a>`:""}${b.instagram?`<a class="btn alt" href="${esc(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}${b.facebook?`<a class="btn alt" href="${esc(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`:""}
