@@ -20,6 +20,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <script src="vendor/leaflet.js"></script>
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<script src="vendor/leaflet.markercluster.js"></script>
 <meta name="apple-mobile-web-app-title" content="אורוות האומנים">
 <style>
   :root{
@@ -87,6 +89,7 @@
   .seg{display:flex;background:#efe3d2;border-radius:12px;padding:4px;margin-bottom:10px}
   .seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--muted)}
   .seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px #0002}
+  .mc-cl{width:38px;height:38px;border-radius:50%;background:#7a3e1d;color:#fff;border:3px solid #fff;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 2px 6px #0006;font-family:inherit}
   #lmap{position:relative;z-index:0;isolation:isolate;height:62vh;min-height:360px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);direction:ltr}
   #sat{height:62vh;min-height:360px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);direction:ltr}
   .pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
@@ -353,7 +356,7 @@ function renderAll(){
 
 // ---- map (Leaflet + MapCore): satellite or plain map, with the markings from the editor ----
 const COORDS = window.COORDS || {}, FEATURES = window.FEATURES || [];
-let lmap = null, bizLayer = null, meMarker = null, satLayer = null, satOn = true, hlId = null;
+let bizMarkers = {}, lmap = null, bizLayer = null, meMarker = null, satLayer = null, satOn = true, hlId = null;
 function initMap(){
   if (lmap){ setTimeout(() => lmap.invalidateSize(), 50); return; }
   lmap = L.map("lmap", { maxZoom: 22 }).setView([S.lat, S.lng], 18);
@@ -363,7 +366,9 @@ function initMap(){
   satLayer.on("tileload", () => { ok++; $("#satMsg").hidden = true; });
   satLayer.on("tileerror", () => { if (++bad >= 4 && !ok && satOn){ setSat(false); $("#satMsg").hidden = false; } });
   MapCore.drawFeatures(lmap, FEATURES);
-  bizLayer = L.layerGroup().addTo(lmap);
+  // קיבוץ סיכות: סיכות קרובות מתאחדות לעיגול עם מספר; לחיצה מגדילה, ובזום מקסימלי הן נפרסות
+  bizLayer = L.markerClusterGroup({ maxClusterRadius: 42, showCoverageOnHover: false, spiderfyOnMaxZoom: true, spiderfyDistanceMultiplier: 1.4,
+    iconCreateFunction: c => L.divIcon({ html: `<div class="mc-cl">${c.getChildCount()}</div>`, className: "", iconSize: [38, 38] }) }).addTo(lmap);
   L.marker([S.lat, S.lng], { icon: MapCore.pinIcon("🐎", "site"), zIndexOffset: 2000 }).addTo(lmap)
     .bindTooltip(S.name, { className: "mc-lbl", direction: "top" });
   drawBizPins(); setSat(satOn);
@@ -372,13 +377,15 @@ function initMap(){
   setTimeout(() => lmap.invalidateSize(), 50);
 }
 function drawBizPins(){
-  bizLayer.clearLayers();
+  bizLayer.clearLayers(); bizMarkers = {};
   for (const b of B){
     const ll = COORDS[b.id]; if (!ll) continue;
-    L.marker(ll, { icon: MapCore.pinIcon(catOf(b.cat).icon, hlId === b.id ? "hl" : ""), zIndexOffset: hlId === b.id ? 1000 : 0 })
+    const m = L.marker(ll, { icon: MapCore.pinIcon(catOf(b.cat).icon, hlId === b.id ? "hl" : ""), zIndexOffset: hlId === b.id ? 1000 : 0 })
       .bindTooltip(b.name, { className: "mc-lbl", direction: "top", permanent: hlId === b.id })
-      .on("click", () => openBiz(b.id)).addTo(bizLayer);
+      .on("click", () => openBiz(b.id));
+    bizMarkers[b.id] = m;
   }
+  bizLayer.addLayers(Object.values(bizMarkers));
 }
 function setSat(on){
   satOn = on;
@@ -386,7 +393,8 @@ function setSat(on){
   $("#lmap").classList.toggle("mc-nosat", !on);
   document.querySelectorAll("#mapMode button").forEach(b => b.classList.toggle("on", (b.dataset.mode === "sat") === on));
 }
-function focusBiz(id){ hlId = id; initMap(); drawBizPins(); if (COORDS[id]) lmap.setView(COORDS[id], 19); }
+function focusBiz(id){ hlId = id; initMap(); drawBizPins(); const m = bizMarkers[id]; if (!m) return;
+  lmap.setView(COORDS[id], 19); bizLayer.zoomToShowLayer(m, () => m.openTooltip()); }
 $("#mapMode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b){ initMap(); setSat(b.dataset.mode === "sat"); } });
 $("#btnCenter").onclick = () => lmap && lmap.setView([S.lat, S.lng], 18);
 $("#btnMe").onclick = () => {
