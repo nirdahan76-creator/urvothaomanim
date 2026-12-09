@@ -2,11 +2,34 @@
   "name": "אורוות האומנים · פרדס חנה-כרכור",
   "short_name": "אורוות האומנים",
   "description": "עסקים, מפה, הוראות הגעה והמלצות במתחם אורוות האומנים",
-  "lang": "he", "dir": "rtl",
-  "start_url": "./index.html", "scope": "./",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f1e8", "theme_color": "#7a3e1d",
+  "background_color": "#f7f1e8",
+  "theme_color": "#7a3e1d",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }
