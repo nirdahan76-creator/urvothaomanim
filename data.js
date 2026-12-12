@@ -2904,6 +2904,85 @@ window.BUSINESSES = [
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
+  },
+  {
+    "id": "bmxk9cnq2",
+    "unit": 93,
+    "name": "השוק באורוות",
+    "cat": "food",
+    "short": "",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": [
+      null,
+      null,
+      null,
+      null,
+      [
+        "18:00",
+        "23:30"
+      ],
+      [
+        "10:00",
+        "16:00"
+      ],
+      null
+    ],
+    "verified": true,
+    "source": "עורך המפה"
+  },
+  {
+    "id": "bmxk9fiih",
+    "unit": 94,
+    "name": "עץ עד",
+    "cat": "art",
+    "short": "",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
+  },
+  {
+    "id": "bmxk9hvjb",
+    "unit": 95,
+    "name": "ע.מ. שיווק והפצה",
+    "cat": "food",
+    "short": "",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
+  },
+  {
+    "id": "bmxk9kdhf",
+    "unit": 96,
+    "name": "עולם הקרח",
+    "cat": "food",
+    "short": "",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
+  },
+  {
+    "id": "bmxk9n61d",
+    "unit": 97,
+    "name": "הגן של שלומי",
+    "cat": "food",
+    "short": "",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
   }
 ];
 
@@ -3017,8 +3096,8 @@ window.COORDS = {
     34.980976
   ],
   "yolo": [
-    32.473024,
-    34.98178
+    32.473005,
+    34.981771
   ],
   "thai": [
     32.473396,
@@ -3105,8 +3184,8 @@ window.COORDS = {
     34.982528
   ],
   "o34": [
-    32.473014,
-    34.980785
+    32.473042,
+    34.980761
   ],
   "g2": [
     32.472946,
@@ -3247,6 +3326,34 @@ window.COORDS = {
   "bmxk94h8v": [
     32.472573,
     34.981772
+  ],
+  "bmxk9cnq2": [
+    32.472613,
+    34.980888
+  ],
+  "bmxk9fiih": [
+    32.472576,
+    34.980635
+  ],
+  "bmxk9hvjb": [
+    32.47286,
+    34.980651
+  ],
+  "g1": [
+    32.473184,
+    34.980684
+  ],
+  "bmxk9kdhf": [
+    32.473375,
+    34.981311
+  ],
+  "studiobapardes": [
+    32.473385,
+    34.981984
+  ],
+  "bmxk9n61d": [
+    32.473305,
+    34.981952
   ]
 };
 
