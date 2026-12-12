@@ -64,6 +64,9 @@
   #pubDlg input{direction:ltr;text-align:left}
   .steps{padding-inline-start:20px;margin:6px 0} .steps li{margin-bottom:6px}
   code{background:#efe3d2;padding:0 4px;border-radius:4px;direction:ltr;unicode-bidi:embed;font-size:13px}
+  .gpsbtn{width:34px;height:34px;display:grid;place-items:center;font-size:18px;background:#fff;cursor:pointer;border-radius:4px}
+  .gpsbtn.on{background:#1a73e8;color:#fff} .gpsbtn.on.free{background:#fff;box-shadow:inset 0 0 0 3px #1a73e8}
+  .sm.here{background:#1a73e8}
   .satfail{position:absolute;inset:auto 10px 10px 10px;z-index:900;background:#fff7e6;border:1.5px solid var(--brand2);border-radius:10px;padding:10px;direction:rtl;font-size:13.5px}
 </style>
 </head>
@@ -86,6 +89,8 @@
     <section id="t-biz">
       <div class="card">
         <h2>העסקים (<span id="cnt"></span>) <button class="sm" id="bNew" style="float:left">➕ עסק חדש</button></h2>
+        <div id="walkBar" class="note" hidden style="background:#e8f0fe;border-radius:9px;padding:7px 9px;margin-bottom:6px;color:#1a3d7c"></div>
+        <input id="bizQ" type="search" placeholder="🔎 חיפוש עסק…" style="margin-bottom:6px">
         <div id="bizList"></div>
       </div>
       <div class="card">
@@ -105,6 +110,7 @@
           <div class="chk"><input type="checkbox" name="verified" id="verified" checked><label for="verified" style="margin:0;color:var(--ink)">המידע מאומת</label></div>
           <button class="btn" type="submit">שמירת העסק</button>
           <button class="btn alt" type="button" id="fClear">ניקוי הטופס</button>
+          <button class="btn" type="button" id="fHere" hidden>📍 מקם כאן – במיקום שלי</button>
           <button class="btn alt" type="button" id="fUnplace" hidden>📍 הסרה מהמפה</button>
           <button class="btn red" type="button" id="fDelete" hidden>🗑️ מחיקת העסק</button>
         </form>
@@ -152,6 +158,7 @@
         <b>נקודה:</b> חניה, כניסה, שירותים וכו׳ – לחיצה אחת על המפה.<br>
         <b>כביש / שביל:</b> לוחצים נקודה אחרי נקודה לאורך הדרך, ואז "✔ סיום".<br>
         <b>שטח:</b> חניון, מבנה, רחבה או גבול המתחם – לוחצים על הפינות מסביב, ואז "✔ סיום".<br><br>
+        <b>🚶 מצב סיור (בטלפון, בתוך המתחם):</b> לוחצים על 📍 בפינת המפה ומאשרים גישה למיקום. הנקודה הכחולה היא אתם, והעיגול סביבה – הדיוק. עומדים מול הכניסה לחנות, מחפשים אותה ברשימה ולוחצים "📍 כאן". אפשר לגרור את הסיכה אחר כך לתיקון. לחיצה נוספת על 📍 מכבה (אחרי הזזת המפה – מחזירה אליכם).<br><br>
         <b>תיקון צורה:</b> בוחרים סימון ברשימה, וגוררים את העיגולים הלבנים בפינות.<br><br>
         <b>שמירה:</b> הכל נשמר אוטומטית בדפדפן הזה כטיוטה (נקודה כתומה על "☁️ פרסום" = יש שינויים שלא פורסמו).<br>
         <b>☁️ פרסום:</b> שולח את השינויים ישר לאפליקציה – המבקרים רואים אותם תוך כמה דקות.<br>
@@ -268,9 +275,12 @@ document.querySelector(".tabs").onclick = e => { const b = e.target.closest("[da
 function drawBizList(){
   $("#cnt").textContent = D.BUSINESSES.length;
   const placed = b => !!D.COORDS[b.id];
-  $("#bizList").innerHTML = [...D.BUSINESSES].sort((a,b) => placed(a) - placed(b)).map(b => `
+  const q = ($("#bizQ").value || "").trim().toLowerCase();
+  const list = D.BUSINESSES.filter(b => !q || b.name.toLowerCase().includes(q) || (b.short || "").toLowerCase().includes(q));
+  $("#bizList").innerHTML = (list.length ? "" : `<p class="note">לא נמצא עסק בשם הזה</p>`) + [...list].sort((a,b) => placed(a) - placed(b)).map(b => `
     <div class="item ${selBiz===b.id?"sel":""}" data-id="${b.id}">
       <span class="ic">${catOf(b.cat).icon}</span><span class="nm">${esc(b.name)}</span>
+      ${gps.on ? `<button class="sm here" data-here="${b.id}">📍 כאן</button>` : ""}
       ${placed(b) ? `<span class="st on">📍 במפה</span><button class="sm red" data-unplace="${b.id}" title="הסרה מהמפה">✕ הסרה</button>`
                   : `<button class="sm" data-place="${b.id}">הוספה למפה</button>`}
     </div>`).join("");
@@ -284,6 +294,7 @@ $("#bizList").onclick = e => {
   const pl = e.target.closest("[data-place]"), un = e.target.closest("[data-unplace]"), it = e.target.closest(".item");
   if (pl){ D.COORDS[pl.dataset.place] = centerSpot(); save(); selectBiz(pl.dataset.place, true); toast("הסיכה במרכז המפה – גררו אותה למקום"); return; }
   if (un){ unplace(un.dataset.unplace); return; }
+  const hr = e.target.closest("[data-here]"); if (hr){ placeHere(hr.dataset.here); return; }
   if (it) selectBiz(it.dataset.id, true);
 };
 function unplace(id){
@@ -291,6 +302,48 @@ function unplace(id){
   delete D.COORDS[id]; delete b.pinFromGoogle; save(); refresh(); toast(`${b.name} הוסר מהמפה (העסק נשאר ברשימה)`);
 }
 $("#fUnplace").onclick = () => { if (editing) unplace(editing); };
+$("#fHere").onclick = () => { if (editing) placeHere(editing); };
+$("#bizQ").oninput = () => drawBizList();
+
+// ---------- walk mode: live GPS position, place a business where you stand ----------
+const gps = { on: false, follow: true, watch: null, fix: null, dot: null, ring: null };
+const GpsCtl = L.Control.extend({ options: { position: "topleft" },
+  onAdd(){ const d = L.DomUtil.create("div", "leaflet-bar"); d.innerHTML = `<a class="gpsbtn" id="gpsBtn" href="#" title="מצב סיור – המיקום שלי">📍</a>`;
+    L.DomEvent.disableClickPropagation(d); L.DomEvent.on(d, "click", e => { L.DomEvent.preventDefault(e); gpsToggle(); }); return d; } });
+map.addControl(new GpsCtl());
+map.on("dragstart", () => { if (gps.on){ gps.follow = false; gpsUi(); } });
+function gpsUi(){
+  const b = $("#gpsBtn"); b.classList.toggle("on", gps.on); b.classList.toggle("free", gps.on && !gps.follow);
+  const bar = $("#walkBar"); bar.hidden = !gps.on;
+  if (gps.on) bar.innerHTML = gps.fix ? `🚶 <b>מצב סיור</b> · דיוק ±${Math.round(gps.fix.acc)} מ׳ · עמדו מול החנות ולחצו "📍 כאן" ליד שמה` : "🚶 <b>מצב סיור</b> · מחפש מיקום GPS…";
+  $("#fHere").hidden = !(gps.on && editing);
+}
+function gpsToggle(){
+  if (gps.on && !gps.follow && gps.fix){ gps.follow = true; map.setView([gps.fix.lat, gps.fix.lng], Math.max(map.getZoom(), 19)); gpsUi(); return; }
+  if (gps.on){ navigator.geolocation.clearWatch(gps.watch); gps.dot?.remove(); gps.ring?.remove(); Object.assign(gps, { on: false, fix: null, dot: null, ring: null }); gpsUi(); drawBizList(); toast("מצב סיור כבוי"); return; }
+  if (!navigator.geolocation) return alert("המכשיר לא תומך באיתור מיקום");
+  Object.assign(gps, { on: true, follow: true }); gpsUi(); drawBizList();
+  gps.watch = navigator.geolocation.watchPosition(p => {
+    const first = !gps.fix; gps.fix = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy };
+    const ll = [gps.fix.lat, gps.fix.lng];
+    if (!gps.dot){ gps.ring = L.circle(ll, { radius: gps.fix.acc, color: "#1a73e8", weight: 1, fillOpacity: .12, interactive: false }).addTo(map);
+      gps.dot = L.circleMarker(ll, { radius: 8, color: "#fff", weight: 3, fillColor: "#1a73e8", fillOpacity: 1, interactive: false }).addTo(map); }
+    else { gps.dot.setLatLng(ll); gps.ring.setLatLng(ll).setRadius(gps.fix.acc); }
+    if (gps.follow) first ? map.setView(ll, Math.max(map.getZoom(), 19)) : map.panTo(ll);
+    gpsUi();
+  }, err => {
+    if (err.code === 1){ alert("אין הרשאת מיקום. באייפון: הגדרות ← פרטיות ואבטחה ← שירותי מיקום ← Safari: 'בזמן השימוש באפליקציה' + 'מיקום מדויק'."); gpsToggle(); return; }
+    if (!gps.fix) toast("מחפש מיקום GPS… עדיף לעמוד בשטח פתוח", 3000);   // הפסקה רגעית ב-GPS בזמן הליכה – בלי הודעות קופצות
+  },
+  { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+}
+function placeHere(id){
+  const b = D.BUSINESSES.find(x => x.id === id); if (!b) return;
+  if (!gps.fix) return toast("עוד אין מיקום GPS – חכו כמה שניות");
+  if (gps.fix.acc > 20 && !confirm(`הדיוק כרגע ±${Math.round(gps.fix.acc)} מטר – לא מדויק. למקם בכל זאת?\n(עדיף לחכות כמה שניות בשטח פתוח עד שהדיוק יורד מתחת ל-15 מ׳)`)) return;
+  D.COORDS[id] = [r6(gps.fix.lat), r6(gps.fix.lng)]; delete b.pinFromGoogle; save(); selBiz = id; refresh();
+  toast(`📍 ${b.name} מוקם כאן (±${Math.round(gps.fix.acc)} מ׳) – אפשר לגרור לתיקון`);
+}
 function selectBiz(id, fill){
   selBiz = id; refresh();
   const ll = D.COORDS[id]; if (ll) map.panTo(ll);
@@ -302,7 +355,7 @@ $("#noHours").onchange = () => $("#hoursBox").hidden = $("#noHours").checked;
 let editing = null;
 function fillForm(b){
   const f = $("#f"); editing = b ? b.id : null;
-  $("#fTitle").textContent = b ? `עריכה: ${b.name}` : "עסק חדש"; $("#fDelete").hidden = !b; $("#fUnplace").hidden = !(b && D.COORDS[b.id]);
+  $("#fTitle").textContent = b ? `עריכה: ${b.name}` : "עסק חדש"; $("#fDelete").hidden = !b; $("#fUnplace").hidden = !(b && D.COORDS[b.id]); $("#fHere").hidden = !(b && gps.on);
   f.name.value = b?.name || ""; f.cat.value = b?.cat || D.CATEGORIES[0].id; f.short.value = b?.short || ""; f.desc.value = b?.desc || "";
   f.tags.value = (b?.tags || []).join(", "); f.phone.value = b?.phone || "";
   f.instagram.value = b?.instagram || ""; f.facebook.value = b?.facebook || ""; f.link.value = b?.link || "";
