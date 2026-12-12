@@ -123,6 +123,7 @@
           <label>טלפון</label><input name="phone" inputmode="tel">
           <label>אינסטגרם</label><input name="instagram" dir="ltr">
           <label>פייסבוק</label><input name="facebook" dir="ltr">
+          <label>טיקטוק</label><input name="tiktok" dir="ltr">
           <label>אתר / לוח אירועים</label><input name="link" dir="ltr">
           <div class="chk"><input type="checkbox" name="noHours" id="noHours"><label for="noHours" style="margin:0;color:var(--ink)">שעות הפתיחה לא ידועות</label></div>
           <div id="hoursBox"><label>שעות – למשל 10:00-18:00. ריק = סגור</label><div class="hours" id="hours"></div></div>
@@ -444,7 +445,7 @@ function fillForm(b){
   $("#fTitle").textContent = b ? `עריכה: ${b.name}` : "עסק חדש"; $("#fDelete").hidden = !b; $("#fUnplace").hidden = !(b && D.COORDS[b.id]); $("#fHere").hidden = !(b && gps.on);
   f.name.value = b?.name || ""; f.cat.value = b?.cat || D.CATEGORIES[0].id; f.short.value = b?.short || ""; f.desc.value = b?.desc || "";
   f.tags.value = (b?.tags || []).join(", "); f.phone.value = b?.phone || "";
-  f.instagram.value = b?.instagram || ""; f.facebook.value = b?.facebook || ""; f.link.value = b?.link || "";
+  f.instagram.value = b?.instagram || ""; f.facebook.value = b?.facebook || ""; f.tiktok.value = b?.tiktok || ""; f.link.value = b?.link || "";
   f.noHours.checked = b ? !b.hours : false; $("#hoursBox").hidden = f.noHours.checked;
   document.querySelectorAll("#hours input").forEach((inp,i) => inp.value = b?.hours?.[i] ? b.hours[i].join("-") : "");
   f.verified.checked = b ? b.verified !== false : true;
@@ -491,7 +492,7 @@ $("#f").onsubmit = e => {
     if (hours.every(h => !h)) hours = null; }  // nothing filled in = hours unknown
   const data = { name, cat: f.cat.value, short: f.short.value.trim(), desc: f.desc.value.trim(),
     tags: f.tags.value.split(",").map(s => s.trim()).filter(Boolean), phone: f.phone.value.trim(),
-    instagram: f.instagram.value.trim() || undefined, facebook: f.facebook.value.trim() || undefined, link: f.link.value.trim() || undefined,
+    instagram: f.instagram.value.trim() || undefined, facebook: f.facebook.value.trim() || undefined, tiktok: f.tiktok.value.trim() || undefined, link: f.link.value.trim() || undefined,
     hours, verified: f.verified.checked,
     featured: f.featured.checked || undefined, featuredUntil: f.featured.checked && f.featuredUntil.value || undefined,
     whatsapp: f.whatsapp.value.trim() || undefined, photos: formPhotos.length ? [...formPhotos] : undefined,
@@ -853,7 +854,7 @@ document.addEventListener("click", e => { if (e.target.closest("[data-place],[da
 setMapSize(localStorage.getItem(MAPK) || "big");
 fillForm(null); refresh(); markDirty(); syncLive();
 // אם העורך פתוח מזמן (למשל מסך הבית באייפון) – לבדוק אם יש גרסה חדשה של העורך עצמו
-const EDITOR_VER = "2026-12-13c";
+const EDITOR_VER = "2026-12-13d";
 async function checkEditorVer(){
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
