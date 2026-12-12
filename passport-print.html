@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ברקודים לדרכון האורוות</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f7f1e8;color:#2b1d14}
+  .bar{padding:12px 16px;background:#7a3e1d;color:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .bar button{border:0;border-radius:9px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:#7a3e1d;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;max-width:210mm;margin:12px auto;background:#fff}
+  .c{border:1px dashed #bbb;padding:7mm 6mm;text-align:center;break-inside:avoid;height:134mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+  .t{font-size:13pt;color:#7a3e1d;font-weight:800}
+  .n{font-size:19pt;font-weight:800;margin:1mm 0}
+  .q{width:58mm;height:58mm} .q svg{width:100%;height:100%}
+  .code{font:800 22pt/1 ui-monospace,Menlo,monospace;letter-spacing:3px;direction:ltr;border:2px solid #2b1d14;border-radius:8px;padding:2mm 4mm}
+  .h{font-size:10.5pt;color:#555;line-height:1.45}
+  .empty{padding:30px;text-align:center}
+  @media screen and (max-width:700px){ .grid{grid-template-columns:1fr;max-width:none;margin:8px} .c{height:auto;gap:10px} }
+  @media print{ .bar{display:none} body{background:#fff} .grid{margin:0;max-width:none} @page{size:A4;margin:8mm} }
+</style>
+</head>
+<body>
+<div class="bar"><b>🐎 ברקודים לדרכון האורוות</b><span id="info"></span><button onclick="print()">🖨️ הדפסה</button></div>
+<div class="grid" id="grid"></div>
+<script src="data.js"></script>
+<script src="qrcode.js"></script>
+<script>
+// עדיפות לטיוטה מהעורך במכשיר הזה (אם יש), אחרת הגרסה המפורסמת
+const draft = JSON.parse(localStorage.getItem("uravot-editor-v2") || "null");
+const SITE = draft ? draft.SITE : window.SITE, BIZ = draft ? draft.BUSINESSES : window.BUSINESSES;
+const P = SITE.passport || { codes: {} }, app = new URL("./", location.href).href;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list = BIZ.filter(b => P.codes && P.codes[b.id]).sort((a,b) => a.name.localeCompare(b.name, "he"));
+document.getElementById("info").textContent = `${list.length} עסקים · תקופה מ-${P.period || ""}` + (draft ? " · מהטיוטה בעורך – ודאו שפרסמתם" : "");
+document.getElementById("grid").innerHTML = list.length ? list.map(b => {
+  const q = qrcode(0, "M"); q.addData(`${app}?stamp=${P.codes[b.id]}`); q.make();
+  return `<div class="c"><div class="t">🐎 דרכון האורוות</div><div class="n">${esc(b.name)}</div>
+    <div class="q">${q.createSvgTag({ cellSize: 6, margin: 0, scalable: true })}</div>
+    <div class="code">${P.codes[b.id]}</div>
+    <div class="h">פתחו את אפליקציית ${esc(SITE.name)} ← דרכון האורוות ← 📷 סריקה<br>(או הקלידו את הקוד). ${P.goal || 5} חותמות = ${esc(P.prize || "פרס")}</div></div>`;
+}).join("") : `<div class="empty" style="grid-column:1/-1">אין עדיין עסקים משתתפים – סמנו אותם בעורך, בלשונית 🎟️ מועדון.</div>`;
+</script>
+</body>
+</html>

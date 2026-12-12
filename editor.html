@@ -99,7 +99,7 @@
 <div class="main">
   <div id="map" style="position:relative"><div class="banner" id="banner"></div></div>
   <aside>
-    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="evt">🎉 אירועים</button><button data-tab="help">❓ עזרה</button></div>
+    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="evt">🎉 אירועים</button><button data-tab="club">🎟️ מועדון</button><button data-tab="help">❓ עזרה</button></div>
 
     <!-- ===== BUSINESSES ===== -->
     <section id="t-biz">
@@ -124,6 +124,13 @@
           <div class="chk"><input type="checkbox" name="noHours" id="noHours"><label for="noHours" style="margin:0;color:var(--ink)">שעות הפתיחה לא ידועות</label></div>
           <div id="hoursBox"><label>שעות – למשל 10:00-18:00. ריק = סגור</label><div class="hours" id="hours"></div></div>
           <div class="chk"><input type="checkbox" name="verified" id="verified" checked><label for="verified" style="margin:0;color:var(--ink)">המידע מאומת</label></div>
+          <details class="featbox" id="cpBox" style="border-color:#c8743a;background:#fff8ef"><summary style="color:var(--brand)">🎟️ קופון / הטבה ודרכון</summary>
+            <label>ההטבה (ריק = אין קופון)</label><input name="cpTitle" placeholder="למשל: 10% הנחה / קפה מתנה">
+            <label>תנאים</label><input name="cpTerms" placeholder="למשל: בקנייה מעל 50 ₪, לא כולל אלכוהול">
+            <label>בתוקף עד (ריק = בלי תאריך סיום)</label><input type="date" name="cpUntil" style="direction:ltr">
+            <div class="chk"><input type="checkbox" name="ppIn" id="ppIn"><label for="ppIn" style="margin:0;color:var(--ink)">🐎 משתתף בדרכון האורוות (מקבל קוד חותמת)</label></div>
+            <p class="note">המבקר לוחץ "למימוש בקופה" ומציג מסך עם שעון חי; הקופה לוחצת "אושר" וההטבה נחסמת במכשיר הזה. שינוי בנוסח ההטבה = הטבה חדשה שאפשר לממש שוב.</p>
+          </details>
           <details class="featbox" id="featBox"><summary>⭐ עסק מוביל (בתשלום)</summary>
             <div class="chk"><input type="checkbox" name="featured" id="featured"><label for="featured" style="margin:0;color:var(--ink)">עסק מוביל פעיל</label></div>
             <label>בתוקף עד (ריק = בלי תאריך סיום)</label><input type="date" name="featuredUntil" style="direction:ltr">
@@ -194,6 +201,30 @@
         <div id="evList"></div>
         <button class="btn alt" type="button" id="vPurge" hidden></button>
         <p class="note">אירוע חד-פעמי נעלם מהאפליקציה לבד אחרי התאריך. אירוע קבוע מוצג תמיד.</p>
+      </div>
+    </section>
+
+    <!-- ===== CLUB ===== -->
+    <section id="t-club" hidden>
+      <div class="card">
+        <h2>🐎 דרכון האורוות</h2>
+        <p class="note">מבקרים אוספים חותמות: בכל עסק משתתף יש ברקוד (וקוד קצר) שסורקים באפליקציה. אחרי מספר חותמות – פרס. החותמות נשמרות בטלפון של המבקר.</p>
+        <div class="chk"><input type="checkbox" id="ppActive"><label for="ppActive" style="margin:0;color:var(--ink)">הדרכון פעיל באפליקציה</label></div>
+        <label>כמה חותמות צריך לפרס</label><input type="number" id="ppGoal" min="2" max="30" inputmode="numeric">
+        <label>הפרס</label><input id="ppPrize" placeholder="למשל: קינוח מתנה / השתתפות בהגרלה החודשית">
+        <label>איפה מממשים את הפרס</label><input id="ppWhere" placeholder="למשל: בקפה הצבי, מול הקופה">
+        <p class="note" id="ppInfo"></p>
+        <label>עסקים משתתפים (סמנו – לכל אחד נוצר קוד)</label>
+        <input id="ppQ" type="search" placeholder="🔎 חיפוש…" style="margin-bottom:4px">
+        <div id="ppList" style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:4px 8px;background:#fff"></div>
+        <button class="btn" type="button" id="ppPrint">🖨️ הדפסת ברקודים לעסקים</button>
+        <button class="btn alt" type="button" id="ppNew">🔄 תקופה חדשה – קודים חדשים, החותמות מתאפסות</button>
+        <p class="note">מומלץ לפתוח תקופה חדשה כל חודש (ולהדפיס מחדש) – כך קודים שצולמו לא יעבדו מהבית. אחרי כל שינוי: ☁️ פרסום.</p>
+      </div>
+      <div class="card">
+        <h2>🎟️ הקופונים (<span id="cpCnt"></span>)</h2>
+        <div id="cpList"></div>
+        <p class="note">מוסיפים קופון בטופס העסק (לשונית 🛍️ עסקים) ← "🎟️ קופון / הטבה ודרכון".</p>
       </div>
     </section>
 
@@ -319,7 +350,7 @@ function drawBiz(){
 // ---------- tabs ----------
 function showTab(t){
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["biz","draw","evt","help"].forEach(x => $("#t-"+x).hidden = x !== t);
+  ["biz","draw","evt","club","help"].forEach(x => $("#t-"+x).hidden = x !== t);
 }
 document.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); };
 
@@ -416,6 +447,8 @@ function fillForm(b){
   f.verified.checked = b ? b.verified !== false : true;
   f.featured.checked = !!b?.featured; f.featuredUntil.value = b?.featuredUntil || ""; f.whatsapp.value = b?.whatsapp || "";
   formPhotos = [...(b?.photos || [])]; drawPhotos(); $("#featBox").open = !!b?.featured;
+  f.cpTitle.value = b?.coupon?.title || ""; f.cpTerms.value = b?.coupon?.terms || ""; f.cpUntil.value = b?.coupon?.until || "";
+  f.ppIn.checked = !!(b && pp().codes[b.id]); $("#cpBox").open = !!(b?.coupon || f.ppIn.checked);
 }
 // ---- תמונות לעסק מוביל: מוקטנות במכשיר ועולות לתיקייה img במאגר ----
 let formPhotos = [], phUp = 0; const phCache = {};
@@ -458,10 +491,12 @@ $("#f").onsubmit = e => {
     instagram: f.instagram.value.trim() || undefined, facebook: f.facebook.value.trim() || undefined, link: f.link.value.trim() || undefined,
     hours, verified: f.verified.checked,
     featured: f.featured.checked || undefined, featuredUntil: f.featured.checked && f.featuredUntil.value || undefined,
-    whatsapp: f.whatsapp.value.trim() || undefined, photos: formPhotos.length ? [...formPhotos] : undefined };
+    whatsapp: f.whatsapp.value.trim() || undefined, photos: formPhotos.length ? [...formPhotos] : undefined,
+    coupon: f.cpTitle.value.trim() ? { title: f.cpTitle.value.trim(), terms: f.cpTerms.value.trim() || undefined, until: f.cpUntil.value || undefined } : undefined };
+  const ppWant = f.ppIn.checked;
   const b = editing && D.BUSINESSES.find(x => x.id === editing);
-  if (b){ if (JSON.stringify(b.hours) !== JSON.stringify(hours)) { delete b.hoursGeneral; delete b.hoursFrom; } Object.assign(b, data); save(); refresh(); toast("העסק עודכן"); return; }
-  const id = "b" + Date.now().toString(36);
+  if (b){ if (JSON.stringify(b.hours) !== JSON.stringify(hours)) { delete b.hoursGeneral; delete b.hoursFrom; } Object.assign(b, data); ppSet(b.id, ppWant); save(); refresh(); toast("העסק עודכן"); return; }
+  const id = "b" + Date.now().toString(36); ppSet(id, ppWant);
   D.BUSINESSES.push({ id, unit: Math.max(0, ...D.BUSINESSES.map(x => x.unit || 0)) + 1, ...data, source: "עורך המפה" });
   D.COORDS[id] = centerSpot(); save(); selectBiz(id, true); toast("העסק נוסף – גררו את הסיכה למקום");
 };
@@ -772,10 +807,38 @@ $("#pAdd").onclick = () => {
   save(); cands = []; $("#pRev").hidden = true; $("#pTxt").value = ""; drawEvents();
   toast(`נוספו ${n} אירועים – לחצו ☁️ פרסום כדי שיופיעו באפליקציה`, 3500);
 };
-function refresh(){ fillPasteBiz(); drawEvents(); drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
+
+// ---------- club: passport + coupons ----------
+const CODE_CH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function pp(){ if (!D.SITE.passport) D.SITE.passport = { active: false, goal: 5, prize: "", where: "", period: EVC.ymd(new Date()), codes: {} }; if (!D.SITE.passport.codes) D.SITE.passport.codes = {}; return D.SITE.passport; }
+function newCode(){ const used = new Set(Object.values(pp().codes)); let c; do { c = Array.from({length: 5}, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join(""); } while (used.has(c)); return c; }
+function ppSet(id, on){ const c = pp().codes; if (on && !c[id]) c[id] = newCode(); if (!on) delete c[id]; }
+function drawClub(){
+  const P = pp(), q = ($("#ppQ").value || "").trim();
+  $("#ppActive").checked = !!P.active; $("#ppGoal").value = P.goal || 5; $("#ppPrize").value = P.prize || ""; $("#ppWhere").value = P.where || "";
+  const n = Object.keys(P.codes).filter(id => D.BUSINESSES.some(b => b.id === id)).length;
+  $("#ppInfo").textContent = `${n} עסקים משתתפים · התקופה התחילה ב-${P.period}` + (n && n < (+P.goal || 5) ? ` · שימו לב: צריך לפחות ${P.goal} משתתפים (אחרת הפרס יינתן אחרי ${n})` : "");
+  $("#ppList").innerHTML = [...D.BUSINESSES].sort((a,b) => a.name.localeCompare(b.name, "he")).filter(b => !q || b.name.includes(q))
+    .map(b => `<label class="chk" style="margin:3px 0"><input type="checkbox" data-pp="${b.id}" ${P.codes[b.id] ? "checked" : ""}><span style="flex:1">${catOf(b.cat).icon} ${esc(b.name)}</span>${P.codes[b.id] ? `<code dir="ltr">${P.codes[b.id]}</code>` : ""}</label>`).join("");
+  const cp = D.BUSINESSES.filter(b => b.coupon), today = EVC.ymd(new Date());
+  $("#cpCnt").textContent = cp.length;
+  $("#cpList").innerHTML = cp.length ? cp.map(b => { const old = b.coupon.until && b.coupon.until < today;
+    return `<div class="item" data-cpb="${b.id}" style="${old ? "opacity:.5" : ""}"><span class="ic">🎟️</span><span class="nm"><b>${esc(b.name)}</b> – ${esc(b.coupon.title)}${b.coupon.until ? ` <span class="note">(עד ${b.coupon.until}${old ? ", פג" : ""})</span>` : ""}</span></div>`; }).join("") : `<p class="note">עדיין אין קופונים</p>`;
+}
+$("#ppList").onchange = e => { const c = e.target.closest("[data-pp]"); if (!c) return; ppSet(c.dataset.pp, c.checked); save(); drawClub(); };
+$("#ppQ").oninput = drawClub;
+["ppActive","ppGoal","ppPrize","ppWhere"].forEach(id => $("#" + id).onchange = () => {
+  const P = pp(); P.active = $("#ppActive").checked; P.goal = Math.max(2, +$("#ppGoal").value || 5); P.prize = $("#ppPrize").value.trim(); P.where = $("#ppWhere").value.trim(); save(); drawClub(); });
+$("#ppNew").onclick = () => {
+  if (!confirm("לפתוח תקופה חדשה? כל העסקים יקבלו קודים חדשים (צריך להדפיס מחדש), והחותמות של כל המבקרים יתאפסו.")) return;
+  const P = pp(); P.period = EVC.ymd(new Date()); const ids = Object.keys(P.codes); P.codes = {}; ids.forEach(id => ppSet(id, true)); save(); drawClub(); toast("נפתחה תקופה חדשה – פרסמו והדפיסו מחדש", 3500);
+};
+$("#ppPrint").onclick = () => window.open("passport-print.html", "_blank");
+$("#cpList").onclick = e => { const it = e.target.closest("[data-cpb]"); if (!it) return; showTab("biz"); selectBiz(it.dataset.cpb, true); $("#cpBox").open = true; $("#cpBox").scrollIntoView({ block: "center" }); };
+function refresh(){ fillPasteBiz(); drawEvents(); drawClub(); drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
 fillForm(null); refresh(); markDirty(); syncLive();
 // אם העורך פתוח מזמן (למשל מסך הבית באייפון) – לבדוק אם יש גרסה חדשה של העורך עצמו
-const EDITOR_VER = "2026-12-13a";
+const EDITOR_VER = "2026-12-13b";
 async function checkEditorVer(){
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();

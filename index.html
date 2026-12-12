@@ -72,6 +72,31 @@
   .gal img{flex:none;width:78%;max-width:340px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:#eee}
   .gal img:only-child{width:100%;max-width:none}
   .btn.wa{background:#1f9e55;color:#fff}
+  /* קופונים */
+  .cpn{border:2px dashed #c8743a;background:#fff8ef;position:relative}
+  .cpn-t{font-weight:800;font-size:17px;color:var(--brand)} .cpn-b{font-size:14px;margin-top:2px}
+  .cpn-s{font-size:13px;color:var(--muted);margin-top:3px} .cpn-used{margin-top:8px;color:var(--ok);font-weight:700}
+  .lnk{border:0;background:none;color:var(--brand);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0 0}
+  /* מסך מלא: מימוש קופון / פרס / סורק */
+  #ovl{position:fixed;inset:0;z-index:6000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;
+    background:linear-gradient(135deg,#7a3e1d,#c8743a,#d9a441,#7a3e1d);background-size:300% 300%;animation:ovlbg 6s ease infinite;overflow:auto}
+  #ovl[hidden]{display:none}
+  @keyframes ovlbg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+  #ovl .x{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;width:42px;height:42px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:20px;cursor:pointer}
+  .rd-biz{font-size:18px;opacity:.9} .rd-t{font-size:30px;font-weight:800;margin:8px 0;line-height:1.2} .rd-s{opacity:.9;font-size:15px}
+  .rd-clock{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;margin:18px 0 4px;letter-spacing:1px}
+  .rd-date{opacity:.9;margin-bottom:10px}
+  .rd-pulse{font-size:54px;animation:pulse 1s ease-in-out infinite} @keyframes pulse{50%{transform:scale(1.25) rotate(-8deg)}}
+  #ovl .btn{max-width:360px;margin-top:16px} #ovl .btn.light{background:#fff;color:var(--brand)}
+  #ovl .small{font-size:13px;opacity:.85;max-width:340px}
+  #ovl video{width:100%;max-width:380px;aspect-ratio:1;object-fit:cover;border-radius:18px;border:3px solid #fff;background:#000}
+  #ovl input{font:inherit;font-size:26px;text-align:center;letter-spacing:4px;text-transform:uppercase;width:220px;padding:10px;border-radius:12px;border:0;direction:ltr}
+  /* דרכון */
+  .pp-bar{height:12px;border-radius:99px;background:#eadfce;overflow:hidden;margin:8px 0} .pp-bar i{display:block;height:100%;background:linear-gradient(90deg,#c8743a,#d9a441)}
+  .pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+  .pp-grid button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px;font:inherit;font-size:13px;cursor:pointer;text-align:center}
+  .pp-grid button.on{border-color:#d9a441;background:#fff6e0;font-weight:700}
+  .pp-card{background:linear-gradient(135deg,#fff6e0,#fffaf3);border:1.5px solid #d9a441}
   #ptr{position:fixed;top:-46px;left:50%;transform:translate(-50%,0);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--muted);
     box-shadow:0 2px 10px #0003;display:grid;place-items:center;font-size:20px;z-index:5000;transition:transform .2s;pointer-events:none}
   #ptr.go{color:var(--brand)} #ptr.spin span{animation:ptrspin .7s linear infinite;display:block}
@@ -194,6 +219,8 @@
 
       <a class="btn wa" id="shareWa" target="_blank" rel="noopener" data-t="שיתוף האפליקציה" style="margin-top:12px">💬 שתפו את האפליקציה בווטסאפ</a>
 
+      <div id="clubHome"></div>
+
       <div id="featBox" hidden><h2>⭐ עסקים מובילים</h2><div id="featList"></div><p class="featnote">עסקים מובילים מקודמים באפליקציה בשיתוף פעולה עם העסק</p></div>
 
       <h2>פתוח עכשיו</h2>
@@ -269,6 +296,7 @@
   <!-- ===== RECS ===== -->
   <section id="tab-recs" hidden>
     <main>
+      <div id="cpnBox" hidden><h2 style="margin-top:6px">🎟️ הטבות וקופונים</h2><div id="coupons"></div></div>
       <h2 style="margin-top:6px">מסלולים מומלצים</h2>
       <div id="routes"></div>
       <h2>אירועים</h2>
@@ -288,6 +316,7 @@
 </nav>
 
 <div class="sheet-bg" id="sheetBg"></div>
+<div id="ovl" hidden><button class="x" id="ovlX" aria-label="סגירה">✕</button><div id="ovlBody"></div></div>
 <div class="sheet" id="sheet"><button class="x" id="sheetX" aria-label="סגירה">✕</button><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script src="data.js"></script>
@@ -396,6 +425,7 @@ const bizEvents = id => { const up = EV.upcoming((window.EVENTS || []).filter(e 
 function renderAll(){
   renderChips(); renderList(); renderLegend();
   const fe = B.filter(isFeat).sort(byFeat);
+  renderClub();
   $("#featBox").hidden = !fe.length; $("#featList").innerHTML = fe.map(bizRow).join("");
   const open = B.filter(b => openState(b).open===true);
   $("#openNow").innerHTML = !B.some(b=>b.hours) ? "" : open.length ? open.slice(0,5).map(bizRow).join("") +
@@ -510,6 +540,8 @@ function openBiz(id){
     ${f && b.photos?.length ? `<div class="gal">${b.photos.map(p => `<img src="${esc(p)}" alt="${esc(b.name)}" loading="lazy">`).join("")}</div>` : ""}
     <p>${f?'<span class="badge feat">⭐ עסק מוביל</span> ':""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span></p>
     <p>${esc(b.desc)}</p>
+    ${cpnValid(b) ? cpnCard(b, true) : ""}
+    ${ppOn() && PP.codes[b.id] ? `<p style="font-size:14px">🐎 משתתף ב<a href="#" data-pp="1">דרכון האורוות</a> – ${ppState().stamps[b.id] ? "✓ יש לכם חותמת מכאן" : "בקשו בקופה לסרוק את קוד החותמת"}</p>` : ""}
     ${(ev => ev.length ? `<b>🎉 אירועים קרובים</b>${ev.map(e => evtCard(e,{noBiz:1})).join("")}` : "")(bizEvents(b.id))}
     ${b.tags?.length?`<div class="tags">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
     ${b.hours?`<b>שעות פתיחה</b>
@@ -525,6 +557,149 @@ function openBiz(id){
   $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
 }
 function closeSheet(){ $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); document.body.classList.remove("lock"); }
+
+
+// =====================================================================
+//  מועדון: קופונים (b.coupon) ודרכון חותמות (SITE.passport). בלי שרת – הכל נשמר במכשיר.
+// =====================================================================
+const fmtD = y => { const [yy, m, d] = y.split("-"); return `${+d}.${+m}.${yy.slice(2)}`; };
+const LS = (k, v) => v === undefined ? JSON.parse(localStorage.getItem(k) || "null") : localStorage.setItem(k, JSON.stringify(v));
+let ovlTimer = null, camStream = null;
+function ovl(html){ clearInterval(ovlTimer); stopCam(); $("#ovlBody").innerHTML = html; $("#ovl").hidden = false; document.body.classList.add("lock"); }
+function ovlClose(){ clearInterval(ovlTimer); stopCam(); $("#ovl").hidden = true; if (!$("#sheet").classList.contains("on")) document.body.classList.remove("lock"); }
+$("#ovlX").onclick = ovlClose;
+// שעון חי – מראה לקופאי שזה מסך אמיתי ולא צילום מסך
+function liveClock(){
+  const t = () => { const n = new Date(), p = x => String(x).padStart(2, "0"), c = $("#rdClock"); if (!c) return;
+    c.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`; $("#rdDate").textContent = n.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }); };
+  t(); ovlTimer = setInterval(t, 1000);
+}
+
+// ---- קופונים ----
+const cpnValid = b => !!(b && b.coupon && b.coupon.title && (!b.coupon.until || b.coupon.until >= todayYmd()));
+const cpnKey = b => [b.id, b.coupon.title, b.coupon.until || ""].join("|");
+const usedAt = b => (LS("uravot-used") || {})[cpnKey(b)];
+function cpnCard(b, inSheet){
+  const u = usedAt(b), c = b.coupon;
+  return `<div class="card cpn"><div class="cpn-t">🎟️ ${esc(c.title)}</div>${inSheet ? "" : `<div class="cpn-b">${catOf(b.cat).icon} ${esc(b.name)}</div>`}
+    ${c.terms ? `<div class="cpn-s">${esc(c.terms)}</div>` : ""}${c.until ? `<div class="cpn-s">בתוקף עד ${fmtD(c.until)}</div>` : ""}
+    ${u ? `<div class="cpn-used">✓ מימשתם ב-${fmtD(u)}</div>` : `<button class="btn" data-cpn="${b.id}">למימוש בקופה</button>`}
+    ${inSheet ? "" : `<button class="lnk" data-biz="${b.id}">לדף העסק ←</button>`}</div>`;
+}
+function showRedeem(b){
+  if (!cpnValid(b) || usedAt(b)) return;
+  track("הצגת קופון", b);
+  ovl(`<div class="rd-biz">${catOf(b.cat).icon} ${esc(b.name)}</div><div class="rd-t">${esc(b.coupon.title)}</div>
+    ${b.coupon.terms ? `<div class="rd-s">${esc(b.coupon.terms)}</div>` : ""}
+    <div class="rd-clock" id="rdClock"></div><div class="rd-date" id="rdDate"></div><div class="rd-pulse">🐎</div>
+    <p class="small">הציגו את המסך בקופה. השעון החי מראה שזה לא צילום מסך.</p>
+    <button class="btn light" id="rdOk">✓ הקופה אישרה – סמנו כמומש</button>
+    <p class="small">לוחצים רק בקופה, אחרי קבלת ההטבה. כל הטבה – פעם אחת.</p>`);
+  liveClock();
+  $("#rdOk").onclick = () => {
+    if (!confirm("לסמן את ההטבה כמומשה? אי אפשר לבטל.")) return;
+    const u = LS("uravot-used") || {}; u[cpnKey(b)] = todayYmd(); LS("uravot-used", u);
+    track("מימוש קופון", b); ovlClose(); renderAll(); if ($("#sheet").classList.contains("on")) openBiz(b.id);
+  };
+}
+
+// ---- דרכון האורוות ----
+const PP = S.passport || {};
+const ppOn = () => !!(PP.active && PP.codes && Object.keys(PP.codes).some(id => byId(id)));
+const ppBiz = () => B.filter(b => PP.codes && PP.codes[b.id]);
+function ppState(){ let s = LS("uravot-passport"); if (!s || s.period !== PP.period) s = { period: PP.period, stamps: {} }; return s; }
+const ppCount = s => Object.keys(s.stamps).filter(id => PP.codes[id]).length;
+const ppGoal = () => Math.min(+PP.goal || 5, ppBiz().length);
+function ppStamp(raw){
+  let v = String(raw || "").trim();
+  try { const u = new URL(v); v = u.searchParams.get("stamp") || ""; } catch {}
+  v = v.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const id = Object.keys(PP.codes || {}).find(k => PP.codes[k] === v), b = id && byId(id);
+  if (!ppOn()) return ovl(`<div class="rd-t">הדרכון לא פעיל כרגע</div>`);
+  if (!b) return ovl(`<div class="rd-pulse">🤔</div><div class="rd-t">הקוד לא מוכר</div><p class="small">ייתכן שהקוד ישן (הקודים מתחלפים בכל תקופה) או שהוקלד לא נכון.</p><button class="btn light" data-ppcode="1">⌨️ ניסיון נוסף</button>`);
+  const s = ppState();
+  if (s.stamps[id]) return ovl(`<div class="rd-pulse">🐎</div><div class="rd-t">כבר יש לכם חותמת מ${esc(b.name)}</div><p class="small">${ppCount(s)} מתוך ${ppGoal()} חותמות</p><button class="btn light" data-pp="1">לדרכון שלי</button>`);
+  s.stamps[id] = todayYmd(); LS("uravot-passport", s); track("חותמת בדרכון", b);
+  const n = ppCount(s), g = ppGoal(), win = n >= g && !s.claimed;
+  ovl(`<div class="rd-pulse">${win ? "🎉" : "✅"}</div><div class="rd-t">חותמת מ${esc(b.name)}!</div>
+    <div class="rd-s">${n} מתוך ${g} חותמות</div>
+    ${win ? `<p style="font-size:20px;font-weight:700">זכיתם: ${esc(PP.prize || "פרס")}</p><button class="btn light" data-ppclaim="1">🎁 למימוש הפרס</button>` : `<p class="small">עוד ${g - n} עסקים והפרס שלכם: ${esc(PP.prize || "")}</p>`}
+    <button class="btn" data-pp="1" style="background:#fff3">לדרכון שלי</button>`);
+  renderAll();
+}
+function openPassport(){
+  if (!ppOn()) return;
+  const s = ppState(), n = ppCount(s), g = ppGoal();
+  track("פתיחת הדרכון");
+  $("#sheetBody").innerHTML = `<h3>🐎 דרכון האורוות</h3>
+    <p style="margin:4px 0">אספו חותמות ב-${g} עסקים שונים במתחם וקבלו: <b>${esc(PP.prize || "פרס")}</b></p>
+    ${PP.where ? `<p style="font-size:14px;color:var(--muted);margin:0">מימוש הפרס: ${esc(PP.where)}</p>` : ""}
+    <div class="pp-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><b>${n} מתוך ${g} חותמות</b>
+    ${s.claimed ? `<p style="color:var(--ok);font-weight:700">✓ הפרס מומש ב-${fmtD(s.claimed)}. דרכון חדש יתחיל בתקופה הבאה.</p>`
+      : n >= g ? `<button class="btn" data-ppclaim="1">🎁 זכיתם! למימוש הפרס</button>` : ""}
+    <div class="row"><button class="btn" data-scan="1">📷 סריקת קוד חותמת</button><button class="btn alt" data-ppcode="1">⌨️ הקלדת קוד</button></div>
+    <p style="font-size:13px;color:var(--muted)">בכל עסק משתתף יש קוד חותמת – בקשו אותו בקופה.</p>
+    <div class="pp-grid">${ppBiz().map(b => `<button class="${s.stamps[b.id] ? "on" : ""}" data-biz="${b.id}">${s.stamps[b.id] ? "✅" : catOf(b.cat).icon}<br>${esc(b.name)}</button>`).join("")}</div>`;
+  delete $("#sheet").dataset.cur; $("#sheet").scrollTop = 0;
+  $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
+}
+function showPrize(){
+  const s = ppState(); if (s.claimed || ppCount(s) < ppGoal()) return;
+  track("הצגת פרס הדרכון");
+  ovl(`<div class="rd-biz">🐎 דרכון האורוות · ${ppCount(s)} חותמות</div><div class="rd-t">${esc(PP.prize || "פרס")}</div>
+    ${PP.where ? `<div class="rd-s">מימוש: ${esc(PP.where)}</div>` : ""}
+    <div class="rd-clock" id="rdClock"></div><div class="rd-date" id="rdDate"></div><div class="rd-pulse">🎁</div>
+    <button class="btn light" id="rdOk">✓ הפרס נמסר – סמנו כמומש</button><p class="small">לוחצים רק במקום המימוש, אחרי קבלת הפרס.</p>`);
+  liveClock();
+  $("#rdOk").onclick = () => { if (!confirm("לסמן את הפרס כמומש?")) return; s.claimed = todayYmd(); LS("uravot-passport", s); track("מימוש פרס הדרכון"); ovlClose(); openPassport(); renderAll(); };
+}
+function openCodeEntry(){
+  ovl(`<div class="rd-t">⌨️ קוד חותמת</div><p class="small">הקלידו את הקוד שמופיע מתחת לברקוד בקופה</p>
+    <input id="ppIn" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn light" id="ppGo">קבלת חותמת</button>`);
+  const i = $("#ppIn"); setTimeout(() => i.focus(), 100);
+  $("#ppGo").onclick = () => i.value.trim() && ppStamp(i.value);
+  i.onkeydown = e => { if (e.key === "Enter") $("#ppGo").click(); };
+}
+function stopCam(){ if (camStream){ camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
+function loadJsQR(){ return window.jsQR ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "vendor/jsQR.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
+async function openScanner(){
+  ovl(`<div class="rd-t">📷 סריקת קוד חותמת</div><video id="cam" playsinline muted autoplay></video>
+    <p class="small" id="camMsg">מכוונים את המצלמה לברקוד שבקופה</p><button class="btn" data-ppcode="1" style="background:#fff3">⌨️ הקלדת הקוד במקום</button>`);
+  try {
+    await loadJsQR();
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    const v = $("#cam"); if (!v){ stopCam(); return; }
+    v.srcObject = camStream; await v.play();
+    const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+    const scan = () => {
+      if (!camStream || !$("#cam")) return;
+      if (v.videoWidth){
+        const k = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)); cv.width = v.videoWidth * k; cv.height = v.videoHeight * k;
+        cx.drawImage(v, 0, 0, cv.width, cv.height);
+        const r = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: "dontInvert" });
+        if (r && r.data){ stopCam(); if (navigator.vibrate) navigator.vibrate(80); return ppStamp(r.data); }
+      }
+      requestAnimationFrame(scan);
+    };
+    scan();
+  } catch(e){
+    stopCam(); const m = $("#camMsg");
+    if (m) m.textContent = "אין גישה למצלמה. אפשר לאשר בהגדרות הטלפון, או להקליד את הקוד שמתחת לברקוד.";
+  }
+}
+function renderClub(){
+  const cps = B.filter(cpnValid);
+  $("#cpnBox").hidden = !cps.length; $("#coupons").innerHTML = cps.map(b => cpnCard(b)).join("");
+  let h = "";
+  if (ppOn()){ const s = ppState(), n = ppCount(s), g = ppGoal();
+    h += `<div class="card pp-card" data-pp="1" style="cursor:pointer;margin-top:12px"><b>🐎 דרכון האורוות</b> · ${n} מתוך ${g} חותמות
+      <div class="pp-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><div style="font-size:14px">${s.claimed ? "✓ הפרס מומש" : n >= g ? "🎉 זכיתם! לחצו למימוש" : `אספו חותמות וקבלו: ${esc(PP.prize || "")}`}</div></div>`; }
+  if (cps.length) h += `<button class="btn alt" data-go="recs" style="margin-top:10px">🎟️ ${cps.length} הטבות וקופונים במתחם</button>`;
+  $("#clubHome").innerHTML = h;
+}
+// קוד חותמת שהגיע בקישור (סריקה במצלמה הרגילה של הטלפון)
+{ const st = new URLSearchParams(location.search).get("stamp");
+  if (st){ history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => ppStamp(st), 300); } }
 
 // ---- משיכה למטה לרענון – באפליקציה המותקנת (בספארי/כרום הרגילים יש לדפדפן רענון משלו) ----
 (() => {
@@ -568,6 +743,14 @@ document.addEventListener("click", e => {
   track(a.dataset.t, id && byId(id));
 }, true);
 document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cpn],[data-pp],[data-scan],[data-ppcode],[data-ppclaim]");
+  if (c){ e.preventDefault();
+    if (c.dataset.cpn) return showRedeem(byId(c.dataset.cpn));
+    if (c.dataset.pp) return openPassport();
+    if (c.dataset.scan) return openScanner();
+    if (c.dataset.ppcode) return openCodeEntry();
+    if (c.dataset.ppclaim) return showPrize();
+  }
   const t = e.target.closest("[data-fav],[data-showmap],[data-biz],[data-go],[data-tab],[data-cat]");
   if (!t) return;
   if (t.dataset.fav){ e.stopPropagation(); toggleFav(t.dataset.fav); if ($("#sheet").classList.contains("on")) openBiz(t.dataset.fav); return; }
