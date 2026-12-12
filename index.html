@@ -192,6 +192,8 @@
         <button class="tile" data-go="recs"><span class="ic">⭐</span><b>המלצות</b><span>מסלולים ואירועים</span></button>
       </div>
 
+      <a class="btn wa" id="shareWa" target="_blank" rel="noopener" data-t="שיתוף האפליקציה" style="margin-top:12px">💬 שתפו את האפליקציה בווטסאפ</a>
+
       <div id="featBox" hidden><h2>⭐ עסקים מובילים</h2><div id="featList"></div><p class="featnote">עסקים מובילים מקודמים באפליקציה בשיתוף פעולה עם העסק</p></div>
 
       <h2>פתוח עכשיו</h2>
@@ -540,6 +542,9 @@ function closeSheet(){ $("#sheet").classList.remove("on"); $("#sheetBg").classLi
     else { ind.style.transform = ""; ind.classList.remove("go"); }
   });
 })();
+
+// ---- שיתוף האפליקציה בווטסאפ (הקישור נבנה מהכתובת הנוכחית, כך שיעבוד גם אחרי מעבר לדומיין אחר) ----
+$("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(`${S.name} 🐎 – כל העסקים, מפה, שעות פתיחה ואירועים במתחם:\n${new URL("./", location.href).href}`);
 
 // ---- tabs ----
 function go(tab){
