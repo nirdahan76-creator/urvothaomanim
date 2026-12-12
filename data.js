@@ -2169,7 +2169,8 @@ window.BUSINESSES = [
     "hoursFrom": "google",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo"
+    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo",
+    "featured": true
   },
   {
     "id": "bmxk7ot5y",
