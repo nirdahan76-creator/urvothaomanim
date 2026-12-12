@@ -1,7 +1,7 @@
 {
   "name": "אורוות האומנים · פרדס חנה-כרכור",
   "short_name": "אורוות האומנים",
-  "description": "עסקים, מפה, הוראות הגעה והמלצות במתחם אורוות האומנים",
+  "description": "המדריך למבקרים במתחם אורוות האומנים בפרדס חנה-כרכור: עסקים, שעות פתיחה, מפת לוויין, הוראות הגעה ואירועים.",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -21,15 +21,95 @@
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "orientation": "portrait",
+  "categories": [
+    "travel",
+    "lifestyle",
+    "shopping",
+    "food"
+  ],
+  "shortcuts": [
+    {
+      "name": "מפת המתחם",
+      "short_name": "מפה",
+      "url": "./index.html#map",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "העסקים במתחם",
+      "short_name": "עסקים",
+      "url": "./index.html#shops",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "אירועים והמלצות",
+      "short_name": "אירועים",
+      "url": "./index.html#recs",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "store/screen-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "דף הבית"
+    },
+    {
+      "src": "store/screen-2.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "העסקים במתחם"
+    },
+    {
+      "src": "store/screen-3.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "מפת לוויין"
+    },
+    {
+      "src": "store/screen-4.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "דף עסק"
+    },
+    {
+      "src": "store/screen-5.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "אירועים והמלצות"
     }
   ]
 }
