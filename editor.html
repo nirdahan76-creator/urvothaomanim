@@ -728,6 +728,17 @@ $("#pAdd").onclick = () => {
 };
 function refresh(){ fillPasteBiz(); drawEvents(); drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
 fillForm(null); refresh(); markDirty(); syncLive();
+// אם העורך פתוח מזמן (למשל מסך הבית באייפון) – לבדוק אם יש גרסה חדשה של העורך עצמו
+const EDITOR_VER = "2026-12-12b";
+async function checkEditorVer(){
+  try {
+    const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
+    const v = (t.match(/const EDITOR_VER = "([^"]+)"/) || [])[1];
+    if (v && v !== EDITOR_VER && confirm("יש גרסה חדשה של העורך. לטעון אותה עכשיו? (הטיוטה שלכם נשמרת)")) location.reload();
+  } catch {}
+}
+checkEditorVer();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkEditorVer(); });
 setTimeout(() => map.invalidateSize(), 100);
 </script>
 </body>
