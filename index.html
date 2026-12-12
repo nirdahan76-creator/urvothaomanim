@@ -72,6 +72,10 @@
   .gal img{flex:none;width:78%;max-width:340px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:#eee}
   .gal img:only-child{width:100%;max-width:none}
   .btn.wa{background:#1f9e55;color:#fff}
+  #ptr{position:fixed;top:-46px;left:50%;transform:translate(-50%,0);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--muted);
+    box-shadow:0 2px 10px #0003;display:grid;place-items:center;font-size:20px;z-index:5000;transition:transform .2s;pointer-events:none}
+  #ptr.go{color:var(--brand)} #ptr.spin span{animation:ptrspin .7s linear infinite;display:block}
+  @keyframes ptrspin{to{transform:rotate(360deg)}}
   .featnote{font-size:12px;color:var(--muted);margin:-4px 2px 10px}
   .badge.unk{background:#eee6da;color:var(--muted)} .badge.open{background:#e3f1e6;color:var(--open)} .badge.closed{background:#f6e2de;color:var(--closed)}
   .unitno{font-size:12px;color:var(--muted)}
@@ -514,6 +518,28 @@ function openBiz(id){
   $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
 }
 function closeSheet(){ $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); document.body.classList.remove("lock"); }
+
+// ---- משיכה למטה לרענון – באפליקציה המותקנת (בספארי/כרום הרגילים יש לדפדפן רענון משלו) ----
+(() => {
+  if (!(navigator.standalone || matchMedia("(display-mode: standalone)").matches)) return;
+  const ind = document.createElement("div"); ind.id = "ptr"; ind.innerHTML = "<span>↻</span>"; document.body.appendChild(ind);
+  const LIMIT = 80; let y0 = null, dy = 0;
+  addEventListener("touchstart", e => {
+    y0 = null;
+    if (scrollY > 2 || document.body.classList.contains("lock") || e.touches.length > 1 || e.target.closest("#lmap,.sheet,input,textarea,select")) return;
+    y0 = e.touches[0].clientY; dy = 0; ind.style.transition = "none";
+  }, { passive: true });
+  addEventListener("touchmove", e => {
+    if (y0 == null) return;
+    dy = e.touches[0].clientY - y0; const p = Math.max(0, Math.min(dy * .6, 100));
+    ind.style.transform = `translate(-50%, ${p}px) rotate(${p * 3}deg)`; ind.classList.toggle("go", dy > LIMIT);
+  }, { passive: true });
+  addEventListener("touchend", () => {
+    if (y0 == null) return; y0 = null; ind.style.transition = "";
+    if (dy > LIMIT){ ind.style.transform = "translate(-50%, 70px)"; ind.classList.add("spin"); setTimeout(() => location.reload(), 150); }
+    else { ind.style.transform = ""; ind.classList.remove("go"); }
+  });
+})();
 
 // ---- tabs ----
 function go(tab){
