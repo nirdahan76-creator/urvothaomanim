@@ -2669,7 +2669,7 @@ window.EVENTS = [
   {
     "id": "emxkda89o086",
     "biz": "ruti",
-    "title": "הערב ממש כמו כל יום ראשון. שחר אריאל!",
+    "title": "שחר אריאל ברותי",
     "text": "",
     "weekly": [
       0
