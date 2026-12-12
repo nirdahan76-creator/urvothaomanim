@@ -134,7 +134,7 @@
     }
     return best && best.id;
   }
-  const clean = s => s.replace(/[*_~]{1,2}(\S[^*_~\n]*?)[*_~]{1,2}/g, "$1").replace(/‎|‏/g, "");
+  const clean = s => s.replace(/[*_~]{1,2}(\S[^*_~\n]*?)[*_~]{1,2}/g, "$1").replace(/[\u200b-\u200f\u2060\ufeff]/g, "");
   const PHONE = /(?:\+?972[-\s]?|0)(?:[23489]|5\d|7\d)[-\s]?\d{3}[-\s]?\d{4}/g;
 
   // מחזיר מועמדים לאישור: { title, text, link, biz, day|weekly, time, end, warn }
@@ -158,7 +158,7 @@
                       .replace(/(?:בשעה|משעה)\s*\d{1,2}(?![\d:.])/g, "").replace(/(?:ב-?|ה-?)?\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?/g, "").replace(/\s{2,}/g, " ").replace(/[\s,·\-–]+([!?.]*)$/, "$1").trim();
       if (t2.length >= 6) title = t2;
       if (title.length > 70) title = title.slice(0, 67).replace(/\s\S*$/, "") + "…";
-      let rest = lines.slice(1).join(" · ");
+      let rest = lines.slice(1).filter(l => l !== lines[0] && l !== title).join(" · ");
       if (rest.length > 240) rest = rest.slice(0, 237).replace(/\s\S*$/, "") + "…";
       const ev = { title, text: rest, link, biz: opt.biz || findBiz(raw, opt.businesses) || "", ...(when || {}), ...findTime(raw) };
       ev.warn = [!when && "לא זוהה תאריך", !ev.biz && "לא זוהה עסק"].filter(Boolean).join(" · ");
