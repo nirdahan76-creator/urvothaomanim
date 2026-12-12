@@ -100,6 +100,8 @@
   .leaflet-tooltip.lbl{direction:rtl;font-family:inherit;font-weight:600;font-size:12px;padding:2px 6px}
   .maptools{display:flex;gap:8px;margin-top:8px}
   .maptools button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;cursor:pointer;font-size:14px}
+  .maptools button.live{background:#1a73e8;color:#fff;border-color:#1a73e8}
+  .me-dot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px #1a73e855,0 1px 4px #0006;box-sizing:border-box}
   .satnote{font-size:13px;color:var(--muted);margin:8px 2px 0}
   .editbox{background:#fff7e6;border:1.5px dashed var(--brand2);border-radius:var(--r);padding:12px;margin-top:10px;font-size:14px}
   .editbox select,.editbox textarea{width:100%;font:inherit;font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);margin:6px 0}
@@ -211,6 +213,7 @@
         <button id="btnMe">📍 איפה אני?</button>
         <button id="btnCenter">🏠 למרכז המתחם</button>
       </div>
+      <p class="satnote" id="meMsg" hidden>נראה שאתם רחוקים מהמתחם – לניווט אליו: לשונית "הגעה".</p>
       <p class="satnote" id="satMsg" hidden>תצלום הלוויין לא נטען כאן (תצוגה מקדימה או בלי אינטרנט) – מוצגת המפה בלבד.</p>
       <div class="legend" id="legend"></div>
     </main>
@@ -373,7 +376,7 @@ function renderAll(){
 
 // ---- map (Leaflet + MapCore): satellite or plain map, with the markings from the editor ----
 const COORDS = window.COORDS || {}, FEATURES = window.FEATURES || [];
-let bizMarkers = {}, lmap = null, bizLayer = null, meMarker = null, satLayer = null, satOn = true, hlId = null;
+let bizMarkers = {}, lmap = null, bizLayer = null, satLayer = null, streetLayer = null, satOn = true, hlId = null;
 function initMap(){
   if (lmap){ setTimeout(() => lmap.invalidateSize(), 50); return; }
   lmap = L.map("lmap", { maxZoom: 22 }).setView([S.lat, S.lng], 18);
@@ -381,7 +384,8 @@ function initMap(){
   // שמות הכניסות והכבישים מופיעים רק בהגדלה (זום 19 ומעלה), כדי לא להסתיר סיכות
   const lblZoom = () => lmap.getContainer().classList.toggle("mc-farlbl", lmap.getZoom() < 19);
   lmap.on("zoomend", lblZoom); lblZoom();
-  satLayer = MapCore.tiles("esri");
+  satLayer = MapCore.tiles("esri"); streetLayer = MapCore.tiles("street");
+  lmap.on("dragstart", () => { if (me.follow){ me.follow = false; meBtn(); } });
   let ok = 0, bad = 0;
   satLayer.on("tileload", () => { ok++; $("#satMsg").hidden = true; });
   satLayer.on("tileerror", () => { if (++bad >= 4 && !ok && satOn){ setSat(false); $("#satMsg").hidden = false; } });
@@ -409,7 +413,8 @@ function drawBizPins(){
 }
 function setSat(on){
   satOn = on;
-  if (on) satLayer.addTo(lmap).bringToBack(); else lmap.removeLayer(satLayer);
+  // לוויין, או מפת רחובות (עם הסימונים של המתחם מעליה)
+  if (on){ lmap.removeLayer(streetLayer); satLayer.addTo(lmap).bringToBack(); } else { lmap.removeLayer(satLayer); streetLayer.addTo(lmap).bringToBack(); }
   $("#lmap").classList.toggle("mc-nosat", !on);
   document.querySelectorAll("#mapMode button").forEach(b => b.classList.toggle("on", (b.dataset.mode === "sat") === on));
 }
@@ -417,15 +422,41 @@ function focusBiz(id){ hlId = id; initMap(); drawBizPins(); const m = bizMarkers
   lmap.setView(COORDS[id], 19); bizLayer.zoomToShowLayer(m, () => m.openTooltip()); }
 $("#mapMode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b){ initMap(); setSat(b.dataset.mode === "sat"); } });
 $("#btnCenter").onclick = () => lmap && lmap.setView([S.lat, S.lng], 18);
-$("#btnMe").onclick = () => {
+// מיקום חי: הנקודה הכחולה זזה איתכם. המפה עוקבת אחריכם עד שמזיזים אותה ביד;
+// לחיצה נוספת מחזירה אליכם, ולחיצה בזמן מעקב מכבה. המעקב נעצר כשיוצאים מהמפה או מהאפליקציה (חיסכון בסוללה)
+const me = { on: false, follow: false, watch: null, dot: null, ring: null, fix: null };
+function meBtn(){ const b = $("#btnMe"); b.classList.toggle("live", me.on);
+  b.textContent = !me.on ? "📍 איפה אני?" : me.follow ? "📍 עוקב אחריכם · כיבוי" : "📍 חזרה למיקום שלי"; }
+function meStart(){
   if (!navigator.geolocation) return alert("המכשיר לא תומך באיתור מיקום");
-  navigator.geolocation.getCurrentPosition(p => {
-    const ll = [p.coords.latitude, p.coords.longitude];
-    if (meMarker) meMarker.remove();
-    meMarker = L.circleMarker(ll, { radius: 9, color: "#fff", weight: 3, fillColor: "#1a73e8", fillOpacity: 1 }).addTo(lmap).bindTooltip("אתם כאן", { className: "mc-lbl" });
-    lmap.setView(ll, 18);
-  }, () => alert("לא הצלחנו לקבל מיקום. בדקו שהרשאת המיקום פעילה."), { enableHighAccuracy: true, timeout: 10000 });
+  if (me.watch != null) return;
+  me.watch = navigator.geolocation.watchPosition(p => {
+    const ll = [p.coords.latitude, p.coords.longitude], acc = p.coords.accuracy || 0, first = !me.fix;
+    me.fix = ll;
+    if (!me.dot){
+      me.ring = L.circle(ll, { radius: acc, color: "#1a73e8", weight: 1, fillColor: "#1a73e8", fillOpacity: .12, interactive: false }).addTo(lmap);
+      me.dot = L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="me-dot"></div>', iconSize: [18, 18] }), zIndexOffset: 3000, interactive: false }).addTo(lmap);
+    } else { me.dot.setLatLng(ll); me.ring.setLatLng(ll).setRadius(acc); }
+    if (first){
+      const far = lmap.distance(ll, [S.lat, S.lng]) > 3000;
+      $("#meMsg").hidden = !far;
+      lmap.setView(ll, Math.max(lmap.getZoom(), 18));
+    } else if (me.follow) lmap.panTo(ll, { animate: true });
+  }, err => {
+    if (err.code === 1){ meStop(); alert("אין הרשאת מיקום. אפשר להפעיל אותה בהגדרות הטלפון ← ספארי/כרום ← מיקום."); }
+    else if (!me.fix) $("#btnMe").textContent = "📍 מחפש מיקום…";
+  }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+}
+function mePause(){ if (me.watch != null){ navigator.geolocation.clearWatch(me.watch); me.watch = null; } }
+function meStop(){ mePause(); $("#meMsg").hidden = true; me.on = me.follow = false; me.fix = null;
+  if (me.dot){ me.dot.remove(); me.ring.remove(); me.dot = me.ring = null; } meBtn(); }
+$("#btnMe").onclick = () => {
+  initMap();
+  if (!me.on){ me.on = me.follow = true; meBtn(); meStart(); return; }
+  if (!me.follow){ me.follow = true; meBtn(); if (me.fix) lmap.setView(me.fix, Math.max(lmap.getZoom(), 18)); return; }
+  meStop();
 };
+document.addEventListener("visibilitychange", () => { if (!me.on) return; document.hidden ? mePause() : (!$("#tab-map").hidden && meStart()); });
 
 // ---- detail sheet ----
 function openBiz(id){
@@ -456,7 +487,8 @@ function go(tab){
   document.querySelectorAll("section[id^=tab-]").forEach(s => s.hidden = s.id !== "tab-"+tab);
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab===tab));
   scrollTo(0,0); history.replaceState(null,"",location.search+"#"+tab);
-  if (tab === "map") initMap();
+  if (tab === "map"){ initMap(); if (typeof me !== "undefined" && me.on) meStart(); }
+  else if (typeof me !== "undefined") mePause();
 }
 
 // ---- events ----

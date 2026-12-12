@@ -37,6 +37,9 @@ window.MapCore = (() => {
     clarity: { label: "לוויין חד (Esri Clarity)",
                url: "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
                attribution: "Imagery © Esri Clarity", native: 17 },
+    street:  { label: "מפת רחובות (Esri)",
+               url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+               attribution: "Map © Esri, HERE, Garmin, OpenStreetMap contributors", native: 19 },
   };
   const tiles = key => L.tileLayer(SOURCES[key].url, { maxZoom: 22, maxNativeZoom: SOURCES[key].native, attribution: SOURCES[key].attribution });
 
