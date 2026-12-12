@@ -43,8 +43,8 @@ window.MapCore = (() => {
   };
   const tiles = key => L.tileLayer(SOURCES[key].url, { maxZoom: 22, maxNativeZoom: SOURCES[key].native, attribution: SOURCES[key].attribution });
 
-  const pinIcon = (txt, cls = "") => L.divIcon({ className: "", iconSize: [28, 28], iconAnchor: [14, 28], tooltipAnchor: [0, -25],
-    html: `<div class="mc-pin ${cls}"><span>${txt}</span></div>` });
+  const pinIcon = (txt, cls = "", sz = 28) => L.divIcon({ className: "", iconSize: [sz, sz], iconAnchor: [sz / 2, sz], tooltipAnchor: [0, -sz + 3],
+    html: `<div class="mc-pin ${cls}" style="width:${sz}px;height:${sz}px"><span style="font-size:${Math.round(sz * .46)}px">${txt}</span></div>` });
   const poiIcon = txt => L.divIcon({ className: "", iconSize: [24, 24], iconAnchor: [12, 12], tooltipAnchor: [0, -12],
     html: `<div class="mc-poi">${txt}</div>` });
 
@@ -81,7 +81,7 @@ window.MapCore = (() => {
     .mc-pin span{transform:rotate(45deg);font-size:13px;line-height:1}
     .mc-pin.hl{background:#c8743a;transform:rotate(-45deg) scale(1.25)}
     .mc-pin.site{background:#6b7a3a}
-    .mc-pin.feat{background:#d9a441;transform:rotate(-45deg) scale(1.18);border-color:#fff7e0}
+    .mc-pin.feat{background:#d9a441;border:3px solid #fff7e0;box-shadow:0 0 0 2px #d9a441,0 3px 8px #0007}
     .leaflet-tooltip.mc-featlbl{background:#fff6e0;border-color:#d9a441;color:#6b4708}
     .mc-pin.unsaved{background:#a33a2a}
     .mc-poi{width:24px;height:24px;border-radius:7px;background:#fff;display:grid;place-items:center;font-size:14px;box-shadow:0 1px 5px #0006}
@@ -89,6 +89,7 @@ window.MapCore = (() => {
       background:rgba(255,255,255,.88);border:0;box-shadow:0 1px 3px #0003;color:#2b1d14}
     .leaflet-tooltip.mc-lbl::before{display:none}
     .mc-farlbl .leaflet-tooltip.mc-perm{display:none}
+    .mc-nobizlbl .leaflet-tooltip.mc-bizlbl{display:none}
     .leaflet-tooltip.mc-area-lbl{background:transparent;box-shadow:none;color:#5a2a12;text-shadow:0 0 3px #fff,0 0 3px #fff}
     .mc-nosat{background:#efe8dc!important}`;
   const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);

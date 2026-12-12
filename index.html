@@ -407,7 +407,8 @@ function initMap(){
   lmap = L.map("lmap", { maxZoom: 22 }).setView([S.lat, S.lng], 18);
   MapCore.safariPinch(lmap);
   // שמות הכניסות והכבישים מופיעים רק בהגדלה (זום 19 ומעלה), כדי לא להסתיר סיכות
-  const lblZoom = () => lmap.getContainer().classList.toggle("mc-farlbl", lmap.getZoom() < 19);
+  // שמות העסקים מזום 18 (כשהסיכות כבר לא מקובצות); שמות הכבישים והכניסות מזום 19. מובילים – תמיד
+  const lblZoom = () => { const c = lmap.getContainer(); c.classList.toggle("mc-farlbl", lmap.getZoom() < 19); c.classList.toggle("mc-nobizlbl", lmap.getZoom() < 18); };
   lmap.on("zoomend", lblZoom); lblZoom();
   satLayer = MapCore.tiles("esri"); streetLayer = MapCore.tiles("street");
   lmap.on("dragstart", () => { if (me.follow){ me.follow = false; meBtn(); } });
@@ -416,7 +417,7 @@ function initMap(){
   satLayer.on("tileerror", () => { if (++bad >= 4 && !ok && satOn){ setSat(false); $("#satMsg").hidden = false; } });
   MapCore.drawFeatures(lmap, FEATURES);
   // קיבוץ סיכות: סיכות קרובות מתאחדות לעיגול עם מספר; לחיצה מגדילה, ובזום מקסימלי הן נפרסות
-  bizLayer = L.markerClusterGroup({ maxClusterRadius: 42, showCoverageOnHover: false, spiderfyOnMaxZoom: true, spiderfyDistanceMultiplier: 1.4,
+  bizLayer = L.markerClusterGroup({ maxClusterRadius: z => z >= 20 ? 14 : z >= 19 ? 26 : 42, showCoverageOnHover: false, spiderfyOnMaxZoom: true, spiderfyDistanceMultiplier: 1.4,
     iconCreateFunction: c => L.divIcon({ html: `<div class="mc-cl">${c.getChildCount()}</div>`, className: "", iconSize: [38, 38] }) }).addTo(lmap);
   L.marker([S.lat, S.lng], { icon: MapCore.pinIcon("🐎", "site"), zIndexOffset: 2000 }).addTo(lmap)
     .bindTooltip(S.name, { className: "mc-lbl", direction: "top" });
@@ -431,8 +432,8 @@ function drawBizPins(){
   for (const b of B){
     const ll = COORDS[b.id]; if (!ll) continue;
     const f = isFeat(b);
-    const m = L.marker(ll, { icon: MapCore.pinIcon(catOf(b.cat).icon, hlId === b.id ? "hl" : f ? "feat" : ""), zIndexOffset: hlId === b.id ? 1000 : f ? 600 : 0 })
-      .bindTooltip((f ? "⭐ " : "") + b.name, { className: "mc-lbl" + (f ? " mc-featlbl" : ""), direction: "top", permanent: hlId === b.id || f })
+    const m = L.marker(ll, { icon: MapCore.pinIcon(catOf(b.cat).icon, hlId === b.id ? "hl" : f ? "feat" : "", f ? 42 : 28), zIndexOffset: hlId === b.id ? 1000 : f ? 600 : 0 })
+      .bindTooltip((f ? "⭐ " : "") + b.name, { className: "mc-lbl" + (f ? " mc-featlbl" : hlId === b.id ? "" : " mc-bizlbl"), direction: "top", permanent: true })
       .on("click", () => openBiz(b.id));
     bizMarkers[b.id] = m;
     if (f) featLayer.addLayer(m);          // מובילים: תמיד גלויים, לא נבלעים בקיבוץ
