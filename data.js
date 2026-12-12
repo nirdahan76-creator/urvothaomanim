@@ -7,7 +7,7 @@
 
 window.SITE = {
   "stats": {
-    "umami": ""
+    "umami": "527cbcf9-b2a7-4495-b209-9e43a1c69fc4"
   },
   "name": "אורוות האומנים",
   "subtitle": "פרדס חנה-כרכור",
