@@ -329,7 +329,7 @@ function drawBizList(){
   const placed = b => !!D.COORDS[b.id];
   const q = ($("#bizQ").value || "").trim().toLowerCase();
   const list = D.BUSINESSES.filter(b => !q || b.name.toLowerCase().includes(q) || (b.short || "").toLowerCase().includes(q));
-  $("#bizList").innerHTML = (list.length ? "" : `<p class="note">לא נמצא עסק בשם הזה</p>`) + [...list].sort((a,b) => placed(a) - placed(b)).map(b => `
+  $("#bizList").innerHTML = (list.length ? "" : `<p class="note">לא נמצא עסק בשם הזה</p>`) + [...list].sort((a,b) => a.name.localeCompare(b.name, "he", { sensitivity: "base", numeric: true })).map(b => `
     <div class="item ${selBiz===b.id?"sel":""}" data-id="${b.id}">
       <span class="ic">${catOf(b.cat).icon}</span><span class="nm">${b.featured ? "⭐ " : ""}${esc(b.name)}</span>
       ${gps.on ? `<button class="sm here" data-here="${b.id}">📍 כאן</button>` : ""}

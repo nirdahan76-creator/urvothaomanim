@@ -1,5 +1,5 @@
 // מטמון לעבודה גם בלי קליטה במתחם
-const CACHE = "uravot-v13";
+const CACHE = "uravot-v14";
 const FILES = ["./", "index.html", "data.js", "manifest.json", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "mapcore.js", "events.js", "vendor/leaflet.js", "vendor/leaflet.css", "vendor/leaflet.markercluster.js", "vendor/MarkerCluster.css", "vendor/images/layers.png", "vendor/images/layers-2x.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

@@ -299,6 +299,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const catOf = id => C.find(c => c.id === id) || {icon:"🏷️",label:""};
 const byId = id => B.find(b => b.id === id);
+const byName = (a, b) => a.name.localeCompare(b.name, "he", { sensitivity: "base", numeric: true });
+B.sort(byName);   // כל הרשימות באפליקציה לפי א-ב
 const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 
 // ---- open/closed ----
@@ -352,7 +354,7 @@ function renderList(){
   const q = $("#q").value.trim();
   const items = B.filter(b => (cat==="all" || cat==="fav" ? true : b.cat===cat) && (cat!=="fav" || favs.has(b.id)))
     .filter(b => !q || [b.name,b.short,b.desc,catOf(b.cat).label,...(b.tags||[])].join(" ").includes(q))
-    .sort((a,b) => isFeat(b) - isFeat(a) || (openState(b).open===true) - (openState(a).open===true));
+    .sort((a,b) => isFeat(b) - isFeat(a) || byName(a, b));   // מובילים קודם, והשאר לפי א-ב
   $("#list").innerHTML = items.length ? items.map(bizRow).join("") : `<div class="empty">לא נמצאו עסקים</div>`;
 }
 function renderChips(){
@@ -362,7 +364,7 @@ function renderChips(){
 
 function renderLegend(){
   const C2 = window.COORDS || {};
-  $("#legend").innerHTML = [...B].sort((a,b) => !!C2[b.id] - !!C2[a.id]).map(b =>
+  $("#legend").innerHTML = B.map(b =>
     `<div data-biz="${b.id}"><b>${catOf(b.cat).icon}</b>${esc(b.name)}${C2[b.id]?" 📍":""}</div>`).join("") +
     `<div style="grid-column:1/-1;color:var(--muted);font-size:12px;margin-top:4px">📍 = מסומן על המפה</div>`;
 }
@@ -390,7 +392,7 @@ const bizEvents = id => { const up = EV.upcoming((window.EVENTS || []).filter(e 
 
 function renderAll(){
   renderChips(); renderList(); renderLegend();
-  const fe = B.filter(isFeat).sort(() => Math.random() - .5);   // סדר מתחלף – הוגן לכל המובילים
+  const fe = B.filter(isFeat);
   $("#featBox").hidden = !fe.length; $("#featList").innerHTML = fe.map(bizRow).join("");
   const open = B.filter(b => openState(b).open===true);
   $("#openNow").innerHTML = !B.some(b=>b.hours) ? "" : open.length ? open.slice(0,5).map(bizRow).join("") +
