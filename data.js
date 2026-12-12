@@ -168,7 +168,8 @@ window.BUSINESSES = [
     "source": "happycow.net (שעות – לאמת)",
     "hoursFrom": "google",
     "link": "https://www.facebook.com/anandacurryhouse/",
-    "googleId": "ChIJ65AEcXQPHRURPMhF7Ed-AFA"
+    "googleId": "ChIJ65AEcXQPHRURPMhF7Ed-AFA",
+    "featured": true
   },
   {
     "id": "olika",
@@ -729,7 +730,8 @@ window.BUSINESSES = [
     "verified": true,
     "source": "עורך המפה",
     "googleId": "ChIJv3_hDaoPHRURcQ7-uXlg1GQ",
-    "link": "https://mekomot-eruim.co.il/businesses/hayaar-pardeshana"
+    "link": "https://mekomot-eruim.co.il/businesses/hayaar-pardeshana",
+    "featured": true
   },
   {
     "id": "bmxfyzbc8",
@@ -2169,8 +2171,7 @@ window.BUSINESSES = [
     "hoursFrom": "google",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo",
-    "featured": true
+    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo"
   },
   {
     "id": "bmxk7ot5y",
@@ -2506,7 +2507,8 @@ window.BUSINESSES = [
     "verified": true,
     "source": "עורך המפה",
     "googleId": "ChIJ2yOxYrYPHRURbJKdnmm3_I4",
-    "link": "https://hashukbaorvot.com/"
+    "link": "https://hashukbaorvot.com/",
+    "featured": true
   },
   {
     "id": "bmxk9fiih",
