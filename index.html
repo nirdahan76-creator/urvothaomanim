@@ -323,6 +323,9 @@ function openState(b, now = new Date()){
 // ---- עסקים מובילים (מקודמים בתשלום): featured + תאריך סיום אופציונלי ----
 const todayYmd = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const isFeat = b => !!b.featured && (!b.featuredUntil || b.featuredUntil >= todayYmd());
+// סדר אקראי למובילים – מוגרל פעם אחת בכל פתיחה (לא קופץ כל דקה), הוגן לכל המובילים
+const featRank = Object.fromEntries(B.map(b => [b.id, Math.random()]));
+const byFeat = (a, b) => featRank[a.id] - featRank[b.id];
 
 // ---- סטטיסטיקה אנונימית (Umami, בלי עוגיות ובלי מידע אישי). לא נספר: מכשיר שפתח את העורך, תצוגה מקומית ----
 if (/[?&]nostats=1/.test(location.search)) localStorage.setItem("uravot-nostats", "1");   // לבעלים: לא לספור את המכשיר הזה
@@ -354,7 +357,7 @@ function renderList(){
   const q = $("#q").value.trim();
   const items = B.filter(b => (cat==="all" || cat==="fav" ? true : b.cat===cat) && (cat!=="fav" || favs.has(b.id)))
     .filter(b => !q || [b.name,b.short,b.desc,catOf(b.cat).label,...(b.tags||[])].join(" ").includes(q))
-    .sort((a,b) => isFeat(b) - isFeat(a) || byName(a, b));   // מובילים קודם, והשאר לפי א-ב
+    .sort((a,b) => isFeat(b) - isFeat(a) || (isFeat(a) ? byFeat(a, b) : byName(a, b)));   // מובילים קודם (אקראי), והשאר לפי א-ב
   $("#list").innerHTML = items.length ? items.map(bizRow).join("") : `<div class="empty">לא נמצאו עסקים</div>`;
 }
 function renderChips(){
@@ -392,7 +395,7 @@ const bizEvents = id => { const up = EV.upcoming((window.EVENTS || []).filter(e 
 
 function renderAll(){
   renderChips(); renderList(); renderLegend();
-  const fe = B.filter(isFeat);
+  const fe = B.filter(isFeat).sort(byFeat);
   $("#featBox").hidden = !fe.length; $("#featList").innerHTML = fe.map(bizRow).join("");
   const open = B.filter(b => openState(b).open===true);
   $("#openNow").innerHTML = !B.some(b=>b.hours) ? "" : open.length ? open.slice(0,5).map(bizRow).join("") +
