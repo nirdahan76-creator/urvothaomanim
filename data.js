@@ -717,13 +717,14 @@ window.BUSINESSES = [
     "name": "היער",
     "cat": "stay",
     "short": "מתחם גלאמפינג",
-    "desc": "אוהלים לשינה, מתחם סדנאות, חתונות ואירועים ביער קסום בטבע",
+    "desc": "מתחם גלמפינג ואירועים בטבע: אוהלי לינה זוגיים ממוזגים, אוהלים גדולים לסדנאות, ריטריטים וימי גיבוש, וחתונות ואירועים עד 250 איש. בתיאום מראש.",
     "tags": [],
     "phone": "050-237-7577",
     "hours": null,
     "verified": true,
     "source": "עורך המפה",
-    "googleId": "ChIJv3_hDaoPHRURcQ7-uXlg1GQ"
+    "googleId": "ChIJv3_hDaoPHRURcQ7-uXlg1GQ",
+    "link": "https://mekomot-eruim.co.il/businesses/hayaar-pardeshana"
   },
   {
     "id": "bmxfyzbc8",
@@ -2290,13 +2291,37 @@ window.BUSINESSES = [
     "unit": 84,
     "name": "תכשיטי מרפא",
     "cat": "art",
-    "short": "",
-    "desc": "",
-    "tags": [],
-    "phone": "",
-    "hours": null,
+    "short": "תכשיטי מרפא ואבני חן",
+    "desc": "החנות של נתלי לוין וברברה רז: תכשיטי אלכימיה בעבודת יד עם אבני חן וקריסטלים, ותכשיטי אורגונייט.",
+    "tags": [
+      "תכשיטים",
+      "אבני חן",
+      "עבודת יד"
+    ],
+    "phone": "052-690-0914",
+    "hours": [
+      null,
+      null,
+      null,
+      [
+        "11:00",
+        "16:00"
+      ],
+      [
+        "11:00",
+        "16:00"
+      ],
+      [
+        "11:00",
+        "16:00"
+      ],
+      null
+    ],
     "verified": true,
-    "source": "עורך המפה"
+    "source": "עורך המפה",
+    "link": "https://natalylevin.com/",
+    "hoursFrom": "google",
+    "googleId": "ChIJa9bKpqoPHRURiY-Sx8w-jUU"
   },
   {
     "id": "bmxk82gju",
@@ -2358,9 +2383,13 @@ window.BUSINESSES = [
     "unit": 88,
     "name": "לגעת בחומר",
     "cat": "art",
-    "short": "",
-    "desc": "",
-    "tags": [],
+    "short": "סטודיו לקרמיקה וסדנאות",
+    "desc": "סטודיו לקרמיקה: כלים מאוירים, אריחים מעוצבים ושילובי קרמיקה ועץ. מתקיימות גם סדנאות קרמיקה וקדרות לילדים ולמבוגרים.",
+    "tags": [
+      "קרמיקה",
+      "סדנאות",
+      "מתאים לילדים"
+    ],
     "phone": "",
     "hours": null,
     "verified": true,
@@ -2478,9 +2507,13 @@ window.BUSINESSES = [
     "unit": 94,
     "name": "עץ עד",
     "cat": "art",
-    "short": "",
-    "desc": "",
-    "tags": [],
+    "short": "סטודיו לעיצוב ורהיטים מעץ",
+    "desc": "סטודיו וגלריה של אב ובנו לרהיטים ופרטי עיצוב מעץ איכותי, חלקם בשילוב אפוקסי, וגם עבודות בהזמנה אישית.",
+    "tags": [
+      "עץ",
+      "רהיטים",
+      "עבודה בהזמנה"
+    ],
     "phone": "",
     "hours": null,
     "verified": true,
