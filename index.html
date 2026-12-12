@@ -120,6 +120,10 @@
   .route .stops button{border:0;background:#f1e3d0;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
   .evt{display:flex;gap:12px}
   .evt .d{flex:none;width:92px;font-size:13px;color:var(--brand);font-weight:600}
+  .evt.now .d{color:#b4471f}
+  .evt .eb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .evt .eb button,.evt .eb a{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font:inherit;font-size:13px;color:var(--brand);text-decoration:none;cursor:pointer}
+  .subh{font-size:14px;color:var(--muted);margin:12px 2px 6px}
   /* sheet */
   .sheet-bg{position:fixed;inset:0;background:rgba(30,15,5,.45);opacity:0;pointer-events:none;transition:.2s;z-index:3000}
   .sheet-bg.on{opacity:1;pointer-events:auto}
@@ -177,7 +181,7 @@
       <h2>פתוח עכשיו</h2>
       <div id="openNow"></div>
 
-      <h2>מה קורה במתחם</h2>
+      <h2 id="homeEvtH">מה קורה במתחם</h2>
       <div id="homeEvents"></div>
 
       <p class="demo-note">המידע נאסף ממקורות ציבוריים ועשוי להשתנות</p>
@@ -268,6 +272,7 @@
 <div class="sheet" id="sheet"><button class="x" id="sheetX" aria-label="סגירה">✕</button><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script src="data.js"></script>
+<script src="events.js"></script>
 <script src="mapcore.js"></script>
 <script>
 const S = window.SITE, B = window.BUSINESSES, C = window.CATEGORIES;
@@ -336,7 +341,20 @@ function routeCard(r){
     <p style="margin:8px 0 0">${esc(r.text)}</p>
     <div class="stops">${r.stops.map((id,i)=>{const b=byId(id);return b?`<button data-biz="${id}">${i+1}. ${esc(b.name)}</button>`:""}).join("")}</div></div>`;
 }
-const evtCard = e => `<div class="card evt"><div class="d">${esc(e.date)}</div><div><b>${esc(e.title)}</b><div style="font-size:14px">${esc(e.text)}</div></div></div>`;
+// אירועים: חד-פעמיים נעלמים לבד אחרי התאריך (EventsCore ב-events.js)
+const EV = window.EventsCore;
+const evtCard = (e, opt = {}) => { const b = e.biz && byId(e.biz);
+  return `<div class="card evt ${opt.now?"now":""}"><div class="d">${esc(e.date || EV.whenText({...e, time:""}))}${e.time && !e.date ? `<div dir="ltr" style="text-align:right">${esc(e.time + (e.end ? "–" + e.end : ""))}</div>` : ""}</div><div style="min-width:0"><b>${esc(e.title)}</b>${e.text?`<div style="font-size:14px">${esc(e.text)}</div>`:""}
+    ${b || e.link ? `<div class="eb">${b && !opt.noBiz ? `<button data-biz="${b.id}">${catOf(b.cat).icon} ${esc(b.name)}</button>` : ""}${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">🎟️ פרטים וכרטיסים</a>` : ""}</div>` : ""}</div></div>`; };
+function renderEvents(){
+  const all = window.EVENTS || [], up = EV.upcoming(all), td = EV.today(all);
+  $("#events").innerHTML = (up.one.length ? up.one.map(e => evtCard(e)).join("") : "") +
+    (up.rec.length ? (up.one.length ? `<div class="subh">קבוע במתחם</div>` : "") + up.rec.map(e => evtCard(e)).join("") : "") ||
+    `<div class="card empty">אין כרגע אירועים מתוכננים</div>`;
+  if (td.length){ $("#homeEvtH").textContent = "🎉 היום במתחם"; $("#homeEvents").innerHTML = td.slice(0,4).map(e => evtCard(e,{now:1})).join("") + (td.length>4?`<button class="btn alt" data-go="recs">לכל ${td.length} האירועים היום</button>`:""); }
+  else { const nx = [...up.one, ...up.rec].slice(0,3); $("#homeEvtH").textContent = "מה קורה במתחם"; $("#homeEvents").innerHTML = nx.map(e => evtCard(e)).join("") || `<div class="card empty">אין כרגע אירועים מתוכננים</div>`; }
+}
+const bizEvents = id => { const up = EV.upcoming((window.EVENTS || []).filter(e => e.biz === id)); return [...up.one, ...up.rec].slice(0,3); };
 
 function renderAll(){
   renderChips(); renderList(); renderLegend();
@@ -347,8 +365,7 @@ function renderAll(){
   $("#h-open").textContent = open.length ? `🟢 ${open.length} עסקים פתוחים עכשיו` : "🔴 המתחם סגור כרגע";
   $("#cnt").textContent = `${B.length} עסקים · ${C.length} קטגוריות`;
   $("#routes").innerHTML = ROUTES.map(routeCard).join("");
-  $("#events").innerHTML = EVENTS.map(evtCard).join("");
-  $("#homeEvents").innerHTML = EVENTS.slice(0,2).map(evtCard).join("");
+  renderEvents();
   const f = B.filter(b => favs.has(b.id));
   $("#favs").innerHTML = f.length ? f.map(bizRow).join("") : `<div class="card empty">לחצו על 🤍 ליד עסק כדי לשמור אותו כאן</div>`;
 }
@@ -419,6 +436,7 @@ function openBiz(id){
       <div><h3>${esc(b.name)}</h3><div style="color:var(--muted);font-size:14px">${c.label} · יחידה ${b.unit}</div></div></div>
     <p><span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span></p>
     <p>${esc(b.desc)}</p>
+    ${(ev => ev.length ? `<b>🎉 אירועים קרובים</b>${ev.map(e => evtCard(e,{noBiz:1})).join("")}` : "")(bizEvents(b.id))}
     ${b.tags?.length?`<div class="tags">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
     ${b.hours?`<b>שעות פתיחה</b>
     <table class="hrs">${b.hours.map((h,i)=>`<tr class="${i===d?"today":""}"><td>${DAYS[i]}</td><td style="text-align:left" dir="ltr">${h?`${h[0]}–${h[1]}`:"סגור"}</td></tr>`).join("")}</table>${b.hoursFrom==="google"?'<p style="color:var(--muted);font-size:13px;margin-top:4px">שעות הפתיחה: מידע מ-Google</p>':""}${b.hoursGeneral?'<p style="color:var(--muted);font-size:13px;margin-top:4px">אלה השעות הכלליות של המתחם (לפי אתר אורוות האומנים) – בעסק עצמו ייתכנו שינויים.</p>':""}`:`<p style="color:var(--muted);font-size:14px">שעות הפתיחה עדיין לא עודכנו. שעות כלליות במתחם: ${esc(S.generalHours)}</p>`}

@@ -62,6 +62,16 @@
   #bPub.dirty::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand2);margin-inline-start:6px;vertical-align:middle}
   #bPub[disabled]{opacity:.6}
   #pubDlg input{direction:ltr;text-align:left}
+  .ev{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#fff}
+  .ev.off{opacity:.55} .ev.past{opacity:.5}
+  .ev .hd{display:flex;gap:6px;align-items:flex-start}
+  .ev .hd b{flex:1;font-size:14px} .ev .w{font-size:12.5px;color:var(--brand2);font-weight:700}
+  .ev .warn{font-size:12.5px;color:var(--bad);margin-top:3px}
+  .ev .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ev label{font-size:12.5px;margin-top:5px}
+  .ev input,.ev select,.ev textarea{padding:5px;font-size:14px}
+  .ev .days{display:flex;gap:3px;flex-wrap:wrap} .ev .days label{display:flex;gap:2px;align-items:center;margin:0;font-size:13px;color:var(--ink)} .ev .days input{width:auto}
+  .ev input[type=time],.ev input[type=date]{direction:ltr}
   .steps{padding-inline-start:20px;margin:6px 0} .steps li{margin-bottom:6px}
   code{background:#efe3d2;padding:0 4px;border-radius:4px;direction:ltr;unicode-bidi:embed;font-size:13px}
   .gpsbtn{width:34px;height:34px;display:grid;place-items:center;font-size:18px;background:#fff;cursor:pointer;border-radius:4px}
@@ -83,7 +93,7 @@
 <div class="main">
   <div id="map" style="position:relative"><div class="banner" id="banner"></div></div>
   <aside>
-    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="help">❓ עזרה</button></div>
+    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="evt">🎉 אירועים</button><button data-tab="help">❓ עזרה</button></div>
 
     <!-- ===== BUSINESSES ===== -->
     <section id="t-biz">
@@ -148,6 +158,31 @@
       </div>
     </section>
 
+    <!-- ===== EVENTS ===== -->
+    <section id="t-evt" hidden>
+      <div class="card">
+        <h2>📋 הדבקה מווטסאפ</h2>
+        <p class="note">בקבוצה של העסק: לחיצה ארוכה על ההודעה → <b>העתקה</b>, ואז מדביקים כאן. אפשר כמה הודעות יחד, או קובץ ייצוא צ'אט.</p>
+        <label>מאיזה עסק ההודעה?</label><select id="pBiz"></select>
+        <textarea id="pTxt" style="min-height:130px;margin-top:6px" placeholder="הדביקו כאן את ההודעה…&#10;למשל: הערב ביוניקורן! ערב אקוסטי, הופעה 21:30"></textarea>
+        <button class="btn" type="button" id="pGo">🔍 זיהוי האירוע</button>
+        <label class="btn alt" style="text-align:center">📂 קובץ ייצוא צ'אט (txt / zip)<input type="file" id="pFile" accept=".txt,.zip,text/plain,application/zip" hidden></label>
+        <p class="note">שם השולח ומספרי טלפון לא נשמרים – רק פרטי האירוע.</p>
+      </div>
+      <div class="card" id="pRev" hidden>
+        <h2 id="pHead"></h2>
+        <div id="pList"></div>
+        <button class="btn" type="button" id="pAdd">➕ הוספת המסומנים לאפליקציה</button>
+        <button class="btn alt" type="button" id="pCancel">ביטול</button>
+      </div>
+      <div class="card">
+        <h2>האירועים (<span id="ecnt"></span>) <button class="sm" id="vNew" style="float:left">➕ אירוע ידני</button></h2>
+        <div id="evList"></div>
+        <button class="btn alt" type="button" id="vPurge" hidden></button>
+        <p class="note">אירוע חד-פעמי נעלם מהאפליקציה לבד אחרי התאריך. אירוע קבוע מוצג תמיד.</p>
+      </div>
+    </section>
+
     <!-- ===== HELP ===== -->
     <section id="t-help" hidden>
       <div class="card note" style="font-size:14px;color:var(--ink)">
@@ -159,6 +194,7 @@
         <b>כביש / שביל:</b> לוחצים נקודה אחרי נקודה לאורך הדרך, ואז "✔ סיום".<br>
         <b>שטח:</b> חניון, מבנה, רחבה או גבול המתחם – לוחצים על הפינות מסביב, ואז "✔ סיום".<br><br>
         <b>🚶 מצב סיור (בטלפון, בתוך המתחם):</b> לוחצים על 📍 בפינת המפה ומאשרים גישה למיקום. הנקודה הכחולה היא אתם, והעיגול סביבה – הדיוק. עומדים מול הכניסה לחנות, מחפשים אותה ברשימה ולוחצים "📍 כאן". אפשר לגרור את הסיכה אחר כך לתיקון. לחיצה נוספת על 📍 מכבה (אחרי הזזת המפה – מחזירה אליכם).<br><br>
+        <b>🎉 אירועים מווטסאפ:</b> בקבוצה של העסק – לחיצה ארוכה על ההודעה → העתקה. בלשונית "🎉 אירועים" בוחרים את העסק, מדביקים ולוחצים "זיהוי". העורך מזהה תאריך ("הערב", "מחר", "בחמישי", "24.12", "כל מוצ״ש"), שעה וקישור. בודקים, מתקנים אם צריך, "הוספה" ואז ☁️ פרסום. אפשר גם לטעון קובץ ייצוא צ'אט (בווטסאפ: פרטי הקבוצה → ייצוא צ'אט → בלי מדיה) – יוצגו רק ההודעות שנראות כמו אירועים עתידיים. אירוע שתאריכו עבר נעלם מהאפליקציה לבד.<br><br>
         <b>תיקון צורה:</b> בוחרים סימון ברשימה, וגוררים את העיגולים הלבנים בפינות.<br><br>
         <b>שמירה:</b> הכל נשמר אוטומטית בדפדפן הזה כטיוטה (נקודה כתומה על "☁️ פרסום" = יש שינויים שלא פורסמו).<br>
         <b>☁️ פרסום:</b> שולח את השינויים ישר לאפליקציה – המבקרים רואים אותם תוך כמה דקות.<br>
@@ -201,6 +237,7 @@
 
 <script src="data.js"></script>
 <script src="mapcore.js"></script>
+<script src="events.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -267,7 +304,7 @@ function drawBiz(){
 // ---------- tabs ----------
 function showTab(t){
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["biz","draw","help"].forEach(x => $("#t-"+x).hidden = x !== t);
+  ["biz","draw","evt","help"].forEach(x => $("#t-"+x).hidden = x !== t);
 }
 document.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); };
 
@@ -470,6 +507,7 @@ function exportJs(){
 //  נתוני אפליקציית אורוות האומנים – נוצר בעורך המפה (editor.html)
 //  hours: 7 ימים (ראשון→שבת), null = סגור; hours: null = שעות לא ידועות
 //  COORDS: מיקום כל עסק [קו רוחב, קו אורך]; FEATURES: הסימונים על המפה
+//  EVENTS: אירועים – day (תאריך) או weekly (ימים קבועים, 0=ראשון) או label, ועוד time, biz, link
 // =====================================================================
 
 window.SITE = ${j(D.SITE)};
@@ -593,7 +631,102 @@ $("#gSave").onclick = async () => {
 };
 $("#gOff").onclick = () => { if (!confirm("לנתק את המכשיר הזה? (הטוקן יימחק מהמכשיר)")) return; localStorage.removeItem(GHK); localStorage.removeItem(SHAK); $("#pubDlg").close(); toast("המכשיר נותק"); };
 
-function refresh(){ drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
+
+// ---------- events (WhatsApp paste) ----------
+const EVC = window.EventsCore;
+let cands = [], evOpen = null;
+const evId = () => "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const bizOpts = (sel, none) => `<option value="">${none}</option>` + [...D.BUSINESSES].sort((a,b) => a.name.localeCompare(b.name, "he")).map(b => `<option value="${b.id}" ${b.id===sel?"selected":""}>${esc(b.name)}</option>`).join("");
+const evKind = e => e.day ? "day" : e.weekly && e.weekly.length ? "weekly" : "label";
+function evFields(e){
+  const k = evKind(e), ws = e.weekly || [];
+  return `<label>עסק</label><select data-f="biz">${bizOpts(e.biz, "— כללי / כל המתחם —")}</select>
+    <label>כותרת *</label><input data-f="title" value="${esc(e.title)}">
+    <label>פרטים</label><textarea data-f="text" style="min-height:44px">${esc(e.text)}</textarea>
+    <label>מתי</label><select data-f="kind"><option value="day" ${k==="day"?"selected":""}>תאריך מסוים</option><option value="weekly" ${k==="weekly"?"selected":""}>קבוע כל שבוע</option><option value="label" ${k==="label"?"selected":""}>טקסט חופשי (למשל "לפי לוח")</option></select>
+    <div data-k="day" ${k!=="day"?"hidden":""}><input type="date" data-f="day" value="${esc(e.day || EVC.ymd(new Date()))}"></div>
+    <div data-k="weekly" class="days" ${k!=="weekly"?"hidden":""}>${EVC.DN.map((n,i) => `<label><input type="checkbox" data-w="${i}" ${ws.includes(i)?"checked":""}>${n}</label>`).join("")}</div>
+    <div data-k="label" ${k==="label"?"":"hidden"}><input data-f="label" value="${esc(e.label)}" placeholder="לפי לוח / ערבים"></div>
+    ${k==="weekly" && e.label ? "" : ""}
+    <div class="g2"><div><label>שעה</label><input type="time" data-f="time" value="${esc(e.time)}"></div><div><label>עד</label><input type="time" data-f="end" value="${esc(e.end)}"></div></div>
+    <label>קישור (כרטיסים / פרטים)</label><input data-f="link" dir="ltr" value="${esc(e.link)}" placeholder="https://">`;
+}
+function readEv(box, base){
+  const v = f => (box.querySelector(`[data-f="${f}"]`)?.value || "").trim();
+  const e = { id: base.id || evId(), biz: v("biz"), title: v("title"), text: v("text") };
+  const k = v("kind");
+  if (k === "day") e.day = v("day");
+  if (k === "weekly"){ e.weekly = [...box.querySelectorAll("[data-w]:checked")].map(x => +x.dataset.w); if (base.label && base.weekly) e.label = base.label; }
+  if (k === "label") e.label = v("label");
+  ["time","end","link"].forEach(f => { if (v(f)) e[f] = v(f); });
+  if (e.link && !/^https?:\/\//i.test(e.link)) e.link = "https://" + e.link;
+  return e;
+}
+const evOk = e => e.title && (e.day || (e.weekly && e.weekly.length) || e.label);
+document.addEventListener("change", ev => {
+  const s = ev.target.closest('.ev [data-f="kind"]'); if (!s) return;
+  s.closest(".ev").querySelectorAll("[data-k]").forEach(d => d.hidden = d.dataset.k !== s.value);
+});
+function drawEvents(){
+  if (!D.EVENTS) D.EVENTS = [];
+  D.EVENTS.forEach(e => { if (!e.id) e.id = evId(); if (e.date){ if (!e.label && !e.day && !e.weekly) e.label = e.date; delete e.date; } });
+  const now = new Date(), up = EVC.upcoming(D.EVENTS, now), past = D.EVENTS.filter(e => EVC.isPast(e, now));
+  const list = [...up.one, ...up.rec, ...past];
+  $("#ecnt").textContent = D.EVENTS.length;
+  $("#evList").innerHTML = (evOpen === "new" ? `<div class="ev" data-ev="new"><div class="hd"><b>אירוע חדש</b></div>${evFields({})}<button class="btn" data-vsave>שמירה</button><button class="btn alt" data-vclose>ביטול</button></div>` : "") +
+    (list.length ? list.map(e => { const b = D.BUSINESSES.find(x => x.id === e.biz), past = EVC.isPast(e, now);
+      return `<div class="ev ${past?"past":""}" data-ev="${e.id}"><div class="hd"><div style="flex:1"><div class="w">${esc(e.date || EVC.whenText(e, now))}${past?" · עבר":""}</div><b>${esc(e.title)}</b>${b?`<div class="note">${catOf(b.cat).icon} ${esc(b.name)}</div>`:""}</div>
+        <button class="sm alt" data-vedit>✏️</button><button class="sm red" data-vdel>✕</button></div>
+        ${evOpen === e.id ? evFields(e) + `<button class="btn" data-vsave>שמירה</button><button class="btn alt" data-vclose>סגירה</button>` : ""}</div>`; }).join("")
+    : `<p class="note">עדיין אין אירועים</p>`);
+  $("#vPurge").hidden = !past.length; $("#vPurge").textContent = `🧹 מחיקת ${past.length} אירועים שעברו`;
+}
+$("#evList").onclick = e => {
+  const box = e.target.closest("[data-ev]"); if (!box) return;
+  const id = box.dataset.ev, cur = D.EVENTS.find(x => x.id === id) || {};
+  if (e.target.closest("[data-vedit]")){ evOpen = evOpen === id ? null : id; drawEvents(); return; }
+  if (e.target.closest("[data-vclose]")){ evOpen = null; drawEvents(); return; }
+  if (e.target.closest("[data-vdel]")){ if (!confirm(`למחוק את "${cur.title}"?`)) return; D.EVENTS = D.EVENTS.filter(x => x.id !== id); save(); drawEvents(); toast("האירוע נמחק"); return; }
+  if (e.target.closest("[data-vsave]")){
+    const n = readEv(box, id === "new" ? {} : cur);
+    if (!evOk(n)) return alert("צריך כותרת ותאריך / ימים / טקסט ב\"מתי\"");
+    if (id === "new") D.EVENTS.push(n); else D.EVENTS[D.EVENTS.findIndex(x => x.id === id)] = n;
+    evOpen = null; save(); drawEvents(); toast("האירוע נשמר");
+  }
+};
+$("#vNew").onclick = () => { evOpen = "new"; drawEvents(); $("#evList").scrollIntoView({block:"start", behavior:"smooth"}); };
+$("#vPurge").onclick = () => { const n = D.EVENTS.filter(e => EVC.isPast(e)).length; if (!confirm(`למחוק ${n} אירועים שתאריכם עבר?`)) return; D.EVENTS = D.EVENTS.filter(e => !EVC.isPast(e)); save(); drawEvents(); toast("נמחקו"); };
+
+function fillPasteBiz(){ const v = $("#pBiz").value; $("#pBiz").innerHTML = bizOpts(v, "🔎 זיהוי אוטומטי לפי הטקסט"); }
+const isDup = c => D.EVENTS.some(e => e.biz === c.biz && (e.day || "") === (c.day || "") && (e.time || "") === (c.time || "") && (e.title === c.title || (c.day && e.day && c.time)));
+function runParse(text, many){
+  cands = EVC.parse(text, { businesses: D.BUSINESSES, biz: $("#pBiz").value || undefined }).map(c => ({ ...c, id: evId(), dup: isDup(c) }));
+  if (!cands.length){ $("#pRev").hidden = true; return alert(many ? "לא נמצאו בקובץ הודעות שנראות כמו אירועים עתידיים" : "לא זוהה טקסט"); }
+  $("#pHead").textContent = cands.length === 1 ? "בדקו את האירוע ואשרו" : `נמצאו ${cands.length} אירועים – סמנו מה להוסיף`;
+  $("#pList").innerHTML = cands.map((c, i) => `<div class="ev" data-c="${i}"><div class="hd"><input type="checkbox" data-on ${c.dup?"":"checked"} style="width:auto;margin-top:3px"><div style="flex:1"><div class="w">${esc(EVC.whenText(c) || "—")}</div><b>${esc(c.title)}</b>
+    ${c.warn?`<div class="warn">⚠️ ${esc(c.warn)} – השלימו למטה</div>`:""}${c.dup?`<div class="warn">כנראה כבר קיים – לא מסומן</div>`:""}</div></div>${evFields(c)}</div>`).join("");
+  $("#pRev").hidden = false; $("#pRev").scrollIntoView({block:"start", behavior:"smooth"});
+}
+$("#pGo").onclick = () => { const t = $("#pTxt").value.trim(); if (!t) return alert("הדביקו קודם הודעה"); runParse(t, false); };
+$("#pFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { const t = /\.zip$/i.test(f.name) || f.type.includes("zip") ? await EVC.readZipChat(await f.arrayBuffer()) : await f.text(); runParse(t, true); }
+  catch(err){ alert("לא הצלחתי לקרוא את הקובץ: " + err.message); }
+};
+$("#pCancel").onclick = () => { cands = []; $("#pRev").hidden = true; };
+$("#pAdd").onclick = () => {
+  let n = 0, bad = 0;
+  $("#pList").querySelectorAll("[data-c]").forEach(box => {
+    if (!box.querySelector("[data-on]").checked) return;
+    const ev = readEv(box, {}); if (!evOk(ev)){ bad++; return; }
+    D.EVENTS.push(ev); n++;
+  });
+  if (bad) alert(`${bad} אירועים לא נוספו – חסרה כותרת או תאריך`);
+  if (!n) return;
+  save(); cands = []; $("#pRev").hidden = true; $("#pTxt").value = ""; drawEvents();
+  toast(`נוספו ${n} אירועים – לחצו ☁️ פרסום כדי שיופיעו באפליקציה`, 3500);
+};
+function refresh(){ fillPasteBiz(); drawEvents(); drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
 fillForm(null); refresh(); markDirty(); syncLive();
 setTimeout(() => map.invalidateSize(), 100);
 </script>
