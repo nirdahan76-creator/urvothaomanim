@@ -81,6 +81,8 @@ window.MapCore = (() => {
     .mc-pin span{transform:rotate(45deg);font-size:13px;line-height:1}
     .mc-pin.hl{background:#c8743a;transform:rotate(-45deg) scale(1.25)}
     .mc-pin.site{background:#6b7a3a}
+    .mc-pin.feat{background:#d9a441;transform:rotate(-45deg) scale(1.18);border-color:#fff7e0}
+    .leaflet-tooltip.mc-featlbl{background:#fff6e0;border-color:#d9a441;color:#6b4708}
     .mc-pin.unsaved{background:#a33a2a}
     .mc-poi{width:24px;height:24px;border-radius:7px;background:#fff;display:grid;place-items:center;font-size:14px;box-shadow:0 1px 5px #0006}
     .leaflet-tooltip.mc-lbl{direction:rtl;font-family:inherit;font-weight:700;font-size:12px;padding:1px 6px;

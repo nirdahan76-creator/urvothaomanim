@@ -65,6 +65,14 @@
   .biz .t b{display:block}
   .biz .t small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .badge{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .biz.feat{border:1.5px solid #d9a441;background:linear-gradient(#fffaf0,#fff6e3)}
+  .biz .av img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+  .badge.feat{background:#f6e3b4;color:#7a5410;font-weight:700}
+  .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -2px 6px;padding-bottom:4px}
+  .gal img{flex:none;width:78%;max-width:340px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:#eee}
+  .gal img:only-child{width:100%;max-width:none}
+  .btn.wa{background:#1f9e55;color:#fff}
+  .featnote{font-size:12px;color:var(--muted);margin:-4px 2px 10px}
   .badge.unk{background:#eee6da;color:var(--muted)} .badge.open{background:#e3f1e6;color:var(--open)} .badge.closed{background:#f6e2de;color:var(--closed)}
   .unitno{font-size:12px;color:var(--muted)}
   .fav{background:none;border:0;font-size:20px;cursor:pointer;padding:4px}
@@ -179,6 +187,8 @@
         <button class="tile" data-go="nav"><span class="ic">🚗</span><b>הוראות הגעה</b><span>וייז, גוגל, רכבת וחניה</span></button>
         <button class="tile" data-go="recs"><span class="ic">⭐</span><b>המלצות</b><span>מסלולים ואירועים</span></button>
       </div>
+
+      <div id="featBox" hidden><h2>⭐ עסקים מובילים</h2><div id="featList"></div><p class="featnote">עסקים מובילים מקודמים באפליקציה בשיתוף פעולה עם העסק</p></div>
 
       <h2>פתוח עכשיו</h2>
       <div id="openNow"></div>
@@ -302,6 +312,19 @@ function openState(b, now = new Date()){
   return {open:false, text:"סגור"};
 }
 
+// ---- עסקים מובילים (מקודמים בתשלום): featured + תאריך סיום אופציונלי ----
+const todayYmd = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const isFeat = b => !!b.featured && (!b.featuredUntil || b.featuredUntil >= todayYmd());
+
+// ---- סטטיסטיקה אנונימית (Umami, בלי עוגיות ובלי מידע אישי). לא נספר: מכשיר שפתח את העורך, תצוגה מקומית ----
+if (/[?&]nostats=1/.test(location.search)) localStorage.setItem("uravot-nostats", "1");   // לבעלים: לא לספור את המכשיר הזה
+const STATS_ID = (S.stats || {}).umami;
+if (STATS_ID && !localStorage.getItem("uravot-nostats") && location.hostname.endsWith(".github.io")){
+  const sc = document.createElement("script"); sc.defer = true; sc.src = "https://cloud.umami.is/script.js";
+  sc.dataset.websiteId = STATS_ID; sc.dataset.doNotTrack = "true"; document.head.appendChild(sc);
+}
+function track(name, b){ try { if (window.umami) umami.track(name, b ? { "עסק": b.name, "מוביל": isFeat(b) ? "כן" : "לא" } : undefined); } catch {} }
+
 // ---- favorites ----
 const FKEY = "uravot-favs";
 let favs = new Set(JSON.parse(localStorage.getItem(FKEY) || "[]"));
@@ -309,11 +332,11 @@ function toggleFav(id){ favs.has(id) ? favs.delete(id) : favs.add(id); localStor
 
 // ---- rendering ----
 function bizRow(b){
-  const st = openState(b), c = catOf(b.cat);
-  return `<div class="card biz" data-biz="${b.id}">
-    <div class="av">${c.icon}</div>
+  const st = openState(b), c = catOf(b.cat), f = isFeat(b);
+  return `<div class="card biz ${f?"feat":""}" data-biz="${b.id}">
+    <div class="av">${f && b.photos?.length ? `<img src="${esc(b.photos[0])}" alt="" loading="lazy">` : c.icon}</div>
     <div class="t"><b>${esc(b.name)}</b><small>${esc(b.short)}</small>
-      <span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span>${b.verified===false?' <span class="badge unk">לאימות</span>':""} <span class="unitno">· יחידה ${b.unit}</span></div>
+      ${f?'<span class="badge feat">⭐ מוביל</span> ':""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span>${b.verified===false?' <span class="badge unk">לאימות</span>':""} <span class="unitno">· יחידה ${b.unit}</span></div>
     <button class="fav" data-fav="${b.id}" aria-label="מועדף">${favs.has(b.id)?"❤️":"🤍"}</button>
   </div>`;
 }
@@ -323,7 +346,7 @@ function renderList(){
   const q = $("#q").value.trim();
   const items = B.filter(b => (cat==="all" || cat==="fav" ? true : b.cat===cat) && (cat!=="fav" || favs.has(b.id)))
     .filter(b => !q || [b.name,b.short,b.desc,catOf(b.cat).label,...(b.tags||[])].join(" ").includes(q))
-    .sort((a,b) => (openState(b).open===true) - (openState(a).open===true));
+    .sort((a,b) => isFeat(b) - isFeat(a) || (openState(b).open===true) - (openState(a).open===true));
   $("#list").innerHTML = items.length ? items.map(bizRow).join("") : `<div class="empty">לא נמצאו עסקים</div>`;
 }
 function renderChips(){
@@ -348,7 +371,7 @@ function routeCard(r){
 const EV = window.EventsCore;
 const evtCard = (e, opt = {}) => { const b = e.biz && byId(e.biz);
   return `<div class="card evt ${opt.now?"now":""}"><div class="d">${esc(e.date || EV.whenText({...e, time:""}))}${e.time && !e.date ? `<div dir="ltr" style="text-align:right">${esc(e.time + (e.end ? "–" + e.end : ""))}</div>` : ""}</div><div style="min-width:0"><b>${esc(e.title)}</b>${e.text?`<div style="font-size:14px">${esc(e.text)}</div>`:""}
-    ${b || e.link ? `<div class="eb">${b && !opt.noBiz ? `<button data-biz="${b.id}">${catOf(b.cat).icon} ${esc(b.name)}</button>` : ""}${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">🎟️ פרטים וכרטיסים</a>` : ""}</div>` : ""}</div></div>`; };
+    ${b || e.link ? `<div class="eb">${b && !opt.noBiz ? `<button data-biz="${b.id}">${catOf(b.cat).icon} ${esc(b.name)}</button>` : ""}${e.link ? `<a href="${esc(e.link)}" data-t="קישור לאירוע" ${b ? `data-tb="${b.id}"` : ""} target="_blank" rel="noopener">🎟️ פרטים וכרטיסים</a>` : ""}</div>` : ""}</div></div>`; };
 function renderEvents(){
   const all = window.EVENTS || [], up = EV.upcoming(all), td = EV.today(all);
   $("#events").innerHTML = (up.one.length ? up.one.map(e => evtCard(e)).join("") : "") +
@@ -361,6 +384,8 @@ const bizEvents = id => { const up = EV.upcoming((window.EVENTS || []).filter(e 
 
 function renderAll(){
   renderChips(); renderList(); renderLegend();
+  const fe = B.filter(isFeat).sort(() => Math.random() - .5);   // סדר מתחלף – הוגן לכל המובילים
+  $("#featBox").hidden = !fe.length; $("#featList").innerHTML = fe.map(bizRow).join("");
   const open = B.filter(b => openState(b).open===true);
   $("#openNow").innerHTML = !B.some(b=>b.hours) ? "" : open.length ? open.slice(0,5).map(bizRow).join("") +
      (open.length>5?`<button class="btn alt" data-go="shops">לכל ${open.length} העסקים הפתוחים</button>`:"")
@@ -376,7 +401,7 @@ function renderAll(){
 
 // ---- map (Leaflet + MapCore): satellite or plain map, with the markings from the editor ----
 const COORDS = window.COORDS || {}, FEATURES = window.FEATURES || [];
-let bizMarkers = {}, lmap = null, bizLayer = null, satLayer = null, streetLayer = null, satOn = true, hlId = null;
+let featLayer = null, bizMarkers = {}, lmap = null, bizLayer = null, satLayer = null, streetLayer = null, satOn = true, hlId = null;
 function initMap(){
   if (lmap){ setTimeout(() => lmap.invalidateSize(), 50); return; }
   lmap = L.map("lmap", { maxZoom: 22 }).setView([S.lat, S.lng], 18);
@@ -402,14 +427,17 @@ function initMap(){
 }
 function drawBizPins(){
   bizLayer.clearLayers(); bizMarkers = {};
+  if (featLayer) featLayer.clearLayers(); else featLayer = L.layerGroup().addTo(lmap);
   for (const b of B){
     const ll = COORDS[b.id]; if (!ll) continue;
-    const m = L.marker(ll, { icon: MapCore.pinIcon(catOf(b.cat).icon, hlId === b.id ? "hl" : ""), zIndexOffset: hlId === b.id ? 1000 : 0 })
-      .bindTooltip(b.name, { className: "mc-lbl", direction: "top", permanent: hlId === b.id })
+    const f = isFeat(b);
+    const m = L.marker(ll, { icon: MapCore.pinIcon(catOf(b.cat).icon, hlId === b.id ? "hl" : f ? "feat" : ""), zIndexOffset: hlId === b.id ? 1000 : f ? 600 : 0 })
+      .bindTooltip((f ? "⭐ " : "") + b.name, { className: "mc-lbl" + (f ? " mc-featlbl" : ""), direction: "top", permanent: hlId === b.id || f })
       .on("click", () => openBiz(b.id));
     bizMarkers[b.id] = m;
+    if (f) featLayer.addLayer(m);          // מובילים: תמיד גלויים, לא נבלעים בקיבוץ
   }
-  bizLayer.addLayers(Object.values(bizMarkers));
+  bizLayer.addLayers(Object.values(bizMarkers).filter(m => !featLayer.hasLayer(m)));
 }
 function setSat(on){
   satOn = on;
@@ -419,7 +447,7 @@ function setSat(on){
   document.querySelectorAll("#mapMode button").forEach(b => b.classList.toggle("on", (b.dataset.mode === "sat") === on));
 }
 function focusBiz(id){ hlId = id; initMap(); drawBizPins(); const m = bizMarkers[id]; if (!m) return;
-  lmap.setView(COORDS[id], 19); bizLayer.zoomToShowLayer(m, () => m.openTooltip()); }
+  lmap.setView(COORDS[id], 19); if (featLayer.hasLayer(m)) m.openTooltip(); else bizLayer.zoomToShowLayer(m, () => m.openTooltip()); }
 $("#mapMode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b){ initMap(); setSat(b.dataset.mode === "sat"); } });
 $("#btnCenter").onclick = () => lmap && lmap.setView([S.lat, S.lng], 18);
 // מיקום חי: הנקודה הכחולה זזה איתכם. המפה עוקבת אחריכם עד שמזיזים אותה ביד;
@@ -461,11 +489,14 @@ document.addEventListener("visibilitychange", () => { if (!me.on) return; docume
 // ---- detail sheet ----
 function openBiz(id){
   const b = byId(id); if (!b) return;
-  const st = openState(b), c = catOf(b.cat), d = new Date().getDay();
+  const st = openState(b), c = catOf(b.cat), d = new Date().getDay(), f = isFeat(b);
+  track("צפייה בעסק", b);
+  const wa = f && b.whatsapp ? "https://wa.me/" + b.whatsapp.replace(/\D/g, "").replace(/^0/, "972") : "";
   $("#sheetBody").innerHTML = `
     <div style="display:flex;gap:12px;align-items:center"><div class="biz"><div class="av">${c.icon}</div></div>
       <div><h3>${esc(b.name)}</h3><div style="color:var(--muted);font-size:14px">${c.label} · יחידה ${b.unit}</div></div></div>
-    <p><span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span></p>
+    ${f && b.photos?.length ? `<div class="gal">${b.photos.map(p => `<img src="${esc(p)}" alt="${esc(b.name)}" loading="lazy">`).join("")}</div>` : ""}
+    <p>${f?'<span class="badge feat">⭐ עסק מוביל</span> ':""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span></p>
     <p>${esc(b.desc)}</p>
     ${(ev => ev.length ? `<b>🎉 אירועים קרובים</b>${ev.map(e => evtCard(e,{noBiz:1})).join("")}` : "")(bizEvents(b.id))}
     ${b.tags?.length?`<div class="tags">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
@@ -473,11 +504,12 @@ function openBiz(id){
     <table class="hrs">${b.hours.map((h,i)=>`<tr class="${i===d?"today":""}"><td>${DAYS[i]}</td><td style="text-align:left" dir="ltr">${h?`${h[0]}–${h[1]}`:"סגור"}</td></tr>`).join("")}</table>${b.hoursFrom==="google"?'<p style="color:var(--muted);font-size:13px;margin-top:4px">שעות הפתיחה: מידע מ-Google</p>':""}${b.hoursGeneral?'<p style="color:var(--muted);font-size:13px;margin-top:4px">אלה השעות הכלליות של המתחם (לפי אתר אורוות האומנים) – בעסק עצמו ייתכנו שינויים.</p>':""}`:`<p style="color:var(--muted);font-size:14px">שעות הפתיחה עדיין לא עודכנו. שעות כלליות במתחם: ${esc(S.generalHours)}</p>`}
     <div class="row">
       ${COORDS[b.id]?`<button class="btn" data-showmap="${b.id}">🗺️ הצג במפה</button>`:""}
-      ${b.phone?`<a class="btn alt" href="tel:${esc(b.phone)}">📞 התקשרו</a>`:""}${b.instagram?`<a class="btn alt" href="${esc(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}${b.facebook?`<a class="btn alt" href="${esc(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`:""}
+      ${b.phone?`<a class="btn alt" data-t="טלפון" href="tel:${esc(b.phone)}">📞 התקשרו</a>`:""}${b.instagram?`<a class="btn alt" data-t="אינסטגרם" href="${esc(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}${b.facebook?`<a class="btn alt" data-t="פייסבוק" href="${esc(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`:""}
     </div>
-    ${b.link?`<a class="btn alt" href="${esc(b.link)}" target="_blank" rel="noopener">🎟️ אתר / לוח אירועים</a>`:""}
+    ${wa?`<a class="btn wa" data-t="וואטסאפ" href="${esc(wa)}" target="_blank" rel="noopener">💬 וואטסאפ להזמנות ושאלות</a>`:""}
+    ${b.link?`<a class="btn alt" data-t="אתר" href="${esc(b.link)}" target="_blank" rel="noopener">🎟️ אתר / לוח אירועים</a>`:""}
     <button class="btn alt" data-fav="${b.id}">${favs.has(b.id)?"❤️ הסר ממועדפים":"🤍 הוסף למועדפים"}</button>`;
-  $("#sheet").scrollTop = 0;
+  $("#sheet").dataset.cur = b.id; $("#sheet").scrollTop = 0;
   $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
 }
 function closeSheet(){ $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); document.body.classList.remove("lock"); }
@@ -492,11 +524,17 @@ function go(tab){
 }
 
 // ---- events ----
+// לחיצות על טלפון / וואטסאפ / אינסטגרם / אתר / קישור לאירוע – נספרות לעסק
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-t]"); if (!a) return;
+  const id = a.dataset.tb || ($("#sheet").classList.contains("on") && $("#sheet").dataset.cur);
+  track(a.dataset.t, id && byId(id));
+}, true);
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-fav],[data-showmap],[data-biz],[data-go],[data-tab],[data-cat]");
   if (!t) return;
   if (t.dataset.fav){ e.stopPropagation(); toggleFav(t.dataset.fav); if ($("#sheet").classList.contains("on")) openBiz(t.dataset.fav); return; }
-  if (t.dataset.showmap){ const id = t.dataset.showmap; closeSheet(); go("map"); focusBiz(id); return; }
+  if (t.dataset.showmap){ const id = t.dataset.showmap; track("הצג במפה", byId(id)); closeSheet(); go("map"); focusBiz(id); return; }
   if (t.dataset.biz){ openBiz(t.dataset.biz); return; }
   if (t.dataset.go){ go(t.dataset.go); return; }
   if (t.dataset.tab){ go(t.dataset.tab); return; }

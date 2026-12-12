@@ -62,6 +62,12 @@
   #bPub.dirty::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand2);margin-inline-start:6px;vertical-align:middle}
   #bPub[disabled]{opacity:.6}
   #pubDlg input{direction:ltr;text-align:left}
+  .featbox{border:1.5px solid #d9a441;border-radius:10px;padding:6px 9px;margin-top:10px;background:#fffaf0}
+  .featbox summary{font-weight:700;cursor:pointer;color:#7a5410}
+  .phlist{display:flex;gap:6px;flex-wrap:wrap}
+  .phlist div{position:relative;width:74px;height:56px} .phlist img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+  .phlist button{position:absolute;top:2px;left:2px;border:0;border-radius:50%;width:20px;height:20px;background:#000a;color:#fff;font-size:11px;cursor:pointer;padding:0}
+  .phlist .up{display:grid;place-items:center;font-size:12px;background:#eee;border-radius:7px}
   .ev{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#fff}
   .ev.off{opacity:.55} .ev.past{opacity:.5}
   .ev .hd{display:flex;gap:6px;align-items:flex-start}
@@ -118,6 +124,14 @@
           <div class="chk"><input type="checkbox" name="noHours" id="noHours"><label for="noHours" style="margin:0;color:var(--ink)">שעות הפתיחה לא ידועות</label></div>
           <div id="hoursBox"><label>שעות – למשל 10:00-18:00. ריק = סגור</label><div class="hours" id="hours"></div></div>
           <div class="chk"><input type="checkbox" name="verified" id="verified" checked><label for="verified" style="margin:0;color:var(--ink)">המידע מאומת</label></div>
+          <details class="featbox" id="featBox"><summary>⭐ עסק מוביל (בתשלום)</summary>
+            <div class="chk"><input type="checkbox" name="featured" id="featured"><label for="featured" style="margin:0;color:var(--ink)">עסק מוביל פעיל</label></div>
+            <label>בתוקף עד (ריק = בלי תאריך סיום)</label><input type="date" name="featuredUntil" style="direction:ltr">
+            <label>וואטסאפ להזמנות</label><input name="whatsapp" inputmode="tel" placeholder="050-1234567" dir="ltr">
+            <label>תמונות (עד 6 – הראשונה מוצגת ברשימה)</label><div id="phList" class="phlist"></div>
+            <label class="btn alt" style="text-align:center">📷 הוספת תמונות<input type="file" id="phFile" accept="image/*" multiple hidden></label>
+            <p class="note">עסק מוביל מקבל: מקום ראשון ברשימות, הופעה ב"עסקים מובילים" בדף הבית, סיכה זהובה עם שם שתמיד גלויה במפה, תמונות וכפתור וואטסאפ. כשהתוקף נגמר – הכל חוזר לרגיל לבד. התמונות עולות מיד לאתר (צריך חיבור ☁️), ונכנסות לאפליקציה בפרסום.</p>
+          </details>
           <button class="btn" type="submit">שמירת העסק</button>
           <button class="btn alt" type="button" id="fClear">ניקוי הטופס</button>
           <button class="btn" type="button" id="fHere" hidden>📍 מקם כאן – במיקום שלי</button>
@@ -243,6 +257,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DAYS = ["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","שבת"];
 const KEY = "uravot-editor-v2";
+localStorage.setItem("uravot-nostats", "1");   // מכשיר שפותח את העורך לא נספר בסטטיסטיקה
 const clone = o => JSON.parse(JSON.stringify(o));
 const r6 = n => +(+n).toFixed(6);
 const K = MapCore.KINDS;
@@ -316,7 +331,7 @@ function drawBizList(){
   const list = D.BUSINESSES.filter(b => !q || b.name.toLowerCase().includes(q) || (b.short || "").toLowerCase().includes(q));
   $("#bizList").innerHTML = (list.length ? "" : `<p class="note">לא נמצא עסק בשם הזה</p>`) + [...list].sort((a,b) => placed(a) - placed(b)).map(b => `
     <div class="item ${selBiz===b.id?"sel":""}" data-id="${b.id}">
-      <span class="ic">${catOf(b.cat).icon}</span><span class="nm">${esc(b.name)}</span>
+      <span class="ic">${catOf(b.cat).icon}</span><span class="nm">${b.featured ? "⭐ " : ""}${esc(b.name)}</span>
       ${gps.on ? `<button class="sm here" data-here="${b.id}">📍 כאן</button>` : ""}
       ${placed(b) ? `<span class="st on">📍 במפה</span><button class="sm red" data-unplace="${b.id}" title="הסרה מהמפה">✕ הסרה</button>`
                   : `<button class="sm" data-place="${b.id}">הוספה למפה</button>`}
@@ -399,7 +414,36 @@ function fillForm(b){
   f.noHours.checked = b ? !b.hours : false; $("#hoursBox").hidden = f.noHours.checked;
   document.querySelectorAll("#hours input").forEach((inp,i) => inp.value = b?.hours?.[i] ? b.hours[i].join("-") : "");
   f.verified.checked = b ? b.verified !== false : true;
+  f.featured.checked = !!b?.featured; f.featuredUntil.value = b?.featuredUntil || ""; f.whatsapp.value = b?.whatsapp || "";
+  formPhotos = [...(b?.photos || [])]; drawPhotos(); $("#featBox").open = !!b?.featured;
 }
+// ---- תמונות לעסק מוביל: מוקטנות במכשיר ועולות לתיקייה img במאגר ----
+let formPhotos = [], phUp = 0; const phCache = {};
+function drawPhotos(){
+  $("#phList").innerHTML = formPhotos.map((p,i) => `<div><img src="${esc(phCache[p] || p)}" alt=""><button type="button" data-phdel="${i}" title="הסרה">✕</button></div>`).join("") +
+    (phUp ? `<div class="up">מעלה…</div>` : "");
+}
+$("#phList").onclick = e => { const d = e.target.closest("[data-phdel]"); if (d){ formPhotos.splice(+d.dataset.phdel, 1); drawPhotos(); } };
+function shrink(file, max = 1280){
+  return new Promise((res, rej) => { const img = new Image(); img.onload = () => {
+    const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src); res(c.toDataURL("image/jpeg", .82)); }; img.onerror = () => rej(new Error("לא ניתן לקרוא את התמונה")); img.src = URL.createObjectURL(file); });
+}
+$("#phFile").onchange = async e => {
+  const files = [...e.target.files].slice(0, 6 - formPhotos.length); e.target.value = "";
+  const cfg = gh(); if (!cfg) return alert("להעלאת תמונות צריך קודם לחבר את העורך (⚙️), כמו לפרסום.");
+  for (const file of files){
+    phUp++; drawPhotos();
+    try {
+      const url = await shrink(file), path = `img/${editing || "new"}-${Date.now().toString(36)}.jpg`;
+      await ghApi({ ...cfg, path }, "PUT", { message: "תמונה לעסק מהעורך", content: url.split(",")[1], branch: cfg.branch });
+      phCache[path] = url; formPhotos.push(path);
+    } catch(err){ alert("העלאת התמונה נכשלה: " + err.message); }
+    phUp--; drawPhotos();
+  }
+  toast("התמונות עלו – לחצו 'שמירת העסק' ואז ☁️ פרסום");
+};
 const parseH = v => { const m = v.trim().match(/^(\d{1,2}):?(\d{2})?\s*[-–]\s*(\d{1,2}):?(\d{2})?$/); if (!m) return null;
   const t = (h,mm) => String(+h).padStart(2,"0") + ":" + (mm || "00"); return [t(m[1],m[2]), t(m[3],m[4])]; };
 $("#f").onsubmit = e => {
@@ -412,7 +456,9 @@ $("#f").onsubmit = e => {
   const data = { name, cat: f.cat.value, short: f.short.value.trim(), desc: f.desc.value.trim(),
     tags: f.tags.value.split(",").map(s => s.trim()).filter(Boolean), phone: f.phone.value.trim(),
     instagram: f.instagram.value.trim() || undefined, facebook: f.facebook.value.trim() || undefined, link: f.link.value.trim() || undefined,
-    hours, verified: f.verified.checked };
+    hours, verified: f.verified.checked,
+    featured: f.featured.checked || undefined, featuredUntil: f.featured.checked && f.featuredUntil.value || undefined,
+    whatsapp: f.whatsapp.value.trim() || undefined, photos: formPhotos.length ? [...formPhotos] : undefined };
   const b = editing && D.BUSINESSES.find(x => x.id === editing);
   if (b){ if (JSON.stringify(b.hours) !== JSON.stringify(hours)) { delete b.hoursGeneral; delete b.hoursFrom; } Object.assign(b, data); save(); refresh(); toast("העסק עודכן"); return; }
   const id = "b" + Date.now().toString(36);
@@ -729,7 +775,7 @@ $("#pAdd").onclick = () => {
 function refresh(){ fillPasteBiz(); drawEvents(); drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
 fillForm(null); refresh(); markDirty(); syncLive();
 // אם העורך פתוח מזמן (למשל מסך הבית באייפון) – לבדוק אם יש גרסה חדשה של העורך עצמו
-const EDITOR_VER = "2026-12-12b";
+const EDITOR_VER = "2026-12-13a";
 async function checkEditorVer(){
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();

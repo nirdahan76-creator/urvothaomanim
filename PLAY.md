@@ -40,11 +40,11 @@
 2. **Store listing**: הטקסטים והתמונות מ-`store/STORE-LISTING.md` ומתיקיית `store/`.
 3. **App content** (שאלונים):
    - Privacy policy: הכתובת של `privacy.html`.
-   - Ads: **No**.
+   - Ads: כל עוד אין עסקים מובילים – **No**. מרגע שיש קידום בתשלום ("⭐ עסק מוביל") – ליתר ביטחון **Yes**, כי גוגל מגדירה גם תוכן מקודם בתשלום כפרסומת.
    - App access: **All functionality is available without special access**.
    - Content rating: ממלאים את השאלון; אין אלימות, הימורים או תוכן למבוגרים.
    - Target audience: **13 ומעלה**. אם מסמנים גם ילדים, חלה מדיניות Families המחמירה.
-   - **Data safety**: **No data collected / No data shared**. המיקום מעובד רק במכשיר ולא נשלח לשום שרת, ולפי ההגדרות של גוגל זה לא נחשב איסוף.
+   - **Data safety**: אם הסטטיסטיקה (Umami) פעילה, מסמנים **App activity → App interactions**: Collected, לא משותף, לצורך Analytics, לא מקושר לזהות, ומעובד בהצפנה. המיקום מעובד רק במכשיר ולא נשלח לשום שרת, ולכן לא נחשב איסוף.
    - Government apps, Financial features, Health: No.
 4. **Testing → Closed testing**: יוצרים מסלול, מעלים את ה-`.aab` ומוסיפים את 12 הבודקים (רשימת מיילים או Google Group). שולחים להם את קישור ההצטרפות. הם צריכים להתקין ולהשאיר את האפליקציה 14 ימים.
 5. אחרי 14 ימים: **Apply for production**, עונים על כמה שאלות על הבדיקה, ושולחים לסקירה. הסקירה לוקחת בדרך כלל כמה ימים.
