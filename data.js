@@ -215,7 +215,9 @@ window.BUSINESSES = [
     "source": "mako.co.il",
     "hoursFrom": "google",
     "link": "https://www.olika.co.il/",
-    "googleId": "ChIJBfmjB_IPHRURq0zn6yERKlA"
+    "googleId": "ChIJBfmjB_IPHRURq0zn6yERKlA",
+    "featured": true,
+    "featuredUntil": "2027-07-31"
   },
   {
     "id": "pakapaka",
