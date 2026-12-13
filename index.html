@@ -28,14 +28,20 @@
     --bg:#f7f1e8; --card:#fffaf3; --ink:#2b1d14; --muted:#7b6a5c;
     --brand:#7a3e1d; --brand2:#c8743a; --olive:#6b7a3a; --line:#e8dccb;
     --open:#2f7d4a; --closed:#a33a2a;
-    --r:16px;
+    --r:16px; --field:#fff; --onbrand:#fff;
+    --t-op:#dff0e2; --t-op-ink:#23733f; --t-cp:#ffe7b8; --t-cp-ink:#7b5a1c; --t-nv:#e6eefc; --t-nv-ink:#3a5590;
   }
+  /* מצב ערב (כהה) – אוטומטי מ-18:00 עד 6:00, או לפי בחירה */
+  body.dark{--bg:#14100d; --card:#ffffff0c; --field:#2a221c; --ink:#f3e9df; --muted:#b3a291; --line:#ffffff1f;
+    --brand:#eaa56d; --onbrand:#1a110b; --open:#72d897; --closed:#ff9282; --olive:#a7b86a;
+    --t-op:#173322; --t-op-ink:#80dd9f; --t-cp:#3a2d14; --t-cp-ink:#f3c771; --t-nv:#1b2540; --t-nv-ink:#a3baf2;
+    background:radial-gradient(circle at 85% 0%,#c8743a55,transparent 40%),radial-gradient(circle at 0% 45%,#6b2f8a40,transparent 45%),radial-gradient(circle at 90% 95%,#1f6b6a40,transparent 45%) fixed,var(--bg)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Rubik","Assistant","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:16px;line-height:1.5}
   button{font:inherit;color:inherit}
   a{color:var(--brand)}
-  .app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   header.hero{position:relative;color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 26px;
     background:linear-gradient(160deg,#5a2a12 0%,#8a4a22 55%,#c8743a 100%);border-radius:0 0 28px 28px;overflow:hidden}
   header.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;
@@ -54,11 +60,11 @@
   .tile b{font-size:16px}
   .tile span{font-size:13px;color:var(--muted)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
-  .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px}
+  .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:16px}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;white-space:nowrap}
-  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .chip{flex:none;border:1px solid var(--line);background:var(--field);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;white-space:nowrap}
+  .chip.on{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
   .biz{display:flex;gap:12px;align-items:center;cursor:pointer}
   .biz .av{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#f1e3d0}
   .biz .t{flex:1;min-width:0}
@@ -94,10 +100,10 @@
   /* דרכון */
   .pp-bar{height:12px;border-radius:99px;background:#eadfce;overflow:hidden;margin:8px 0} .pp-bar i{display:block;height:100%;background:linear-gradient(90deg,#c8743a,#d9a441)}
   .pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
-  .pp-grid button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px;font:inherit;font-size:13px;cursor:pointer;text-align:center}
+  .pp-grid button{border:1.5px solid var(--line);background:var(--field);border-radius:12px;padding:8px;font:inherit;font-size:13px;cursor:pointer;text-align:center}
   .pp-grid button.on{border-color:#d9a441;background:#fff6e0;font-weight:700}
   .pp-card{background:linear-gradient(135deg,#fff6e0,#fffaf3);border:1.5px solid #d9a441}
-  #ptr{position:fixed;top:-46px;left:50%;transform:translate(-50%,0);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--muted);
+  #ptr{position:fixed;top:-46px;left:50%;transform:translate(-50%,0);width:40px;height:40px;border-radius:50%;background:var(--field);color:var(--muted);
     box-shadow:0 2px 10px #0003;display:grid;place-items:center;font-size:20px;z-index:5000;transition:transform .2s;pointer-events:none}
   #ptr.go{color:var(--brand)} #ptr.spin span{animation:ptrspin .7s linear infinite;display:block}
   @keyframes ptrspin{to{transform:rotate(360deg)}}
@@ -125,7 +131,7 @@
   .satfail a{background:var(--brand);color:#fff;padding:9px 14px;border-radius:10px;text-decoration:none;font-weight:600}
   .seg{display:flex;background:#efe3d2;border-radius:12px;padding:4px;margin-bottom:10px}
   .seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--muted)}
-  .seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px #0002}
+  .seg button.on{background:var(--field);color:var(--brand);box-shadow:0 1px 3px #0002}
   .mc-cl{width:38px;height:38px;border-radius:50%;background:#7a3e1d;color:#fff;border:3px solid #fff;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 2px 6px #0006;font-family:inherit}
   #lmap{position:relative;z-index:0;isolation:isolate;height:62vh;min-height:360px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);direction:ltr}
   #sat{height:62vh;min-height:360px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);direction:ltr}
@@ -136,7 +142,7 @@
   .pin.site{background:var(--olive)}
   .leaflet-tooltip.lbl{direction:rtl;font-family:inherit;font-weight:600;font-size:12px;padding:2px 6px}
   .maptools{display:flex;gap:8px;margin-top:8px}
-  .maptools button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;cursor:pointer;font-size:14px}
+  .maptools button{flex:1;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:9px;cursor:pointer;font-size:14px}
   .maptools button.live{background:#1a73e8;color:#fff;border-color:#1a73e8}
   .me-dot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px #1a73e855,0 1px 4px #0006;box-sizing:border-box}
   .satnote{font-size:13px;color:var(--muted);margin:8px 2px 0}
@@ -149,8 +155,8 @@
   .legend b{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;background:#e9d4b8;margin-left:6px;font-size:12px}
   /* buttons */
   .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:12px;border:0;
-    background:var(--brand);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;margin-bottom:8px}
-  .btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+    background:var(--brand);color:var(--onbrand);font-weight:600;text-decoration:none;cursor:pointer;margin-bottom:8px}
+  .btn.alt{background:var(--field);color:var(--brand);border:1.5px solid var(--brand)}
   .btn.waze{background:#33ccff;color:#05202b}
   .row{display:flex;gap:8px}.row>*{flex:1}
   ul.clean{list-style:none;padding:0;margin:0}
@@ -161,7 +167,7 @@
   .evt .d{flex:none;width:92px;font-size:13px;color:var(--brand);font-weight:600}
   .evt.now .d{color:#b4471f}
   .evt .eb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-  .evt .eb button,.evt .eb a{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font:inherit;font-size:13px;color:var(--brand);text-decoration:none;cursor:pointer}
+  .evt .eb button,.evt .eb a{border:1px solid var(--line);background:var(--field);border-radius:99px;padding:3px 10px;font:inherit;font-size:13px;color:var(--brand);text-decoration:none;cursor:pointer}
   .subh{font-size:14px;color:var(--muted);margin:12px 2px 6px}
   /* sheet */
   .sheet-bg{position:fixed;inset:0;background:rgba(30,15,5,.45);opacity:0;pointer-events:none;transition:.2s;z-index:3000}
@@ -178,56 +184,103 @@
   table.hrs{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
   table.hrs td{padding:4px 0;border-bottom:1px solid var(--line)} table.hrs tr.today td{font-weight:700;color:var(--brand)}
   /* nav */
-  nav.tabs{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;display:flex;background:#fffaf3;border-top:1px solid var(--line);
-    padding-bottom:env(safe-area-inset-bottom);z-index:30}
-  nav.tabs button{flex:1;border:0;background:none;padding:9px 0 8px;font-size:11.5px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-  nav.tabs button .i{font-size:21px;filter:grayscale(1);opacity:.7}
-  nav.tabs button.on{color:var(--brand);font-weight:700}
+  nav.tabs{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:536px;margin:0 auto;display:flex;
+    background:#2a1c12;border-radius:26px;box-shadow:0 8px 28px #2a1c1240;z-index:30;padding:3px 4px}
+  nav.tabs button{flex:1;border:0;background:none;padding:8px 0 7px;font-size:11.5px;color:#cdbba9;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+  nav.tabs button .i{font-size:20px;filter:grayscale(1);opacity:.6}
+  nav.tabs button.on{color:#fff;font-weight:700}
+  body.dark nav.tabs{background:#2a221ccc;border:1px solid #ffffff22;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 8px 28px #0008}
   nav.tabs button.on .i{filter:none;opacity:1}
-  .install{display:none;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:14px}
+  .install{display:none;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:14px}
   .install.on{display:flex}
   .install p{margin:0;flex:1;font-size:14px}
   .install button{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}
   .demo-note{font-size:12px;color:var(--muted);text-align:center;margin:24px 0 0}
+  /* ===== בית: כותרת, חיפוש ואריחים (בנטו) ===== */
+  header.top{display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 16px 2px}
+  .top .tt{flex:1;min-width:0} .top small{color:var(--muted);font-size:14px}
+  .top h1{margin:0;font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.3px}
+  .top .logo{width:44px;height:44px;border-radius:14px;flex:none}
+  .thm{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--field);font-size:19px;cursor:pointer;flex:none}
+  main.home{padding-top:10px}
+  .hsearch{display:block;width:100%;text-align:right;border:1px solid var(--line);background:var(--field);border-radius:16px;padding:13px 16px;color:var(--muted);font-size:15.5px;cursor:text}
+  main.home .chips{margin:0 -16px;padding:12px 16px 2px}
+  .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .bt{border:0;border-radius:24px;padding:16px;text-align:right;position:relative;overflow:hidden;cursor:pointer;font:inherit;color:inherit;
+    display:flex;flex-direction:column;text-decoration:none;min-height:100px;line-height:1.35}
+  .bt b{font-size:17px} .bt small{font-size:13px;opacity:.85}
+  .bt .em{position:absolute;left:14px;top:12px;font-size:26px}
+  .bt.ev{grid-column:1/3;min-height:150px;justify-content:flex-end;padding-left:92px;color:#fff;background:linear-gradient(135deg,#3b1d5e,#7a2f6e 55%,#d0603c)}
+  .bt.ev .tag{position:absolute;top:14px;right:16px;background:#ffffff2a;border-radius:99px;padding:3px 11px;font-size:12.5px}
+  .bt.ev .ttl{font-size:23px;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:34px}
+  .bt.ev .dt{position:absolute;left:14px;top:14px;background:#fff;color:#2a1c12;border-radius:16px;padding:7px 10px;text-align:center;line-height:1.05;min-width:62px}
+  .bt.ev .dt b{font-size:25px;display:block} .bt.ev .dt small{font-size:11.5px;opacity:1}
+  .bt.op{background:var(--t-op);color:var(--t-op-ink);min-height:172px} .bt.op .n{font-size:46px;font-weight:800;line-height:1}
+  .bt.op ul{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px} .bt.op li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bt.mp{min-height:172px;padding:0;background-color:#cfc6b6;background-repeat:no-repeat}
+  .bt.mp .lb{position:absolute;bottom:10px;right:10px;background:#fff;color:#2a1c12;border-radius:12px;padding:6px 11px;font-size:14px;font-weight:700;box-shadow:0 2px 8px #0003}
+  .bt.mp .pinc{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%)}
+  .bt.mp .pinc .pin{width:34px;height:34px}
+  .bt.cp{background:var(--t-cp);color:var(--t-cp-ink)} .bt.nv{background:var(--t-nv);color:var(--t-nv-ink)}
+  .bt.sh{background:#dcf5e5;color:#1d6b3e} body.dark .bt.sh{background:#123222;color:#7fdc9d}
+  .hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x proximity}
+  .hs::-webkit-scrollbar{display:none}
+  .fc{flex:none;width:152px;border:1.5px solid #d9a441;background:var(--card);border-radius:20px;padding:8px 8px 10px;text-align:right;cursor:pointer;font:inherit;color:inherit;scroll-snap-align:start}
+  .fc .ph{height:96px;border-radius:14px;background:#f1e3d0;display:grid;place-items:center;font-size:40px;overflow:hidden;margin-bottom:8px}
+  .fc .ph img{width:100%;height:100%;object-fit:cover}
+  .fc b{display:block;font-size:15px} .fc small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fc .st{font-size:12px;color:var(--muted)} .fc .st.o{color:var(--open)}
+  #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2a1c12;color:#fff;border-radius:14px;padding:10px 16px;
+    font-size:14px;opacity:0;transition:.25s;z-index:7000;pointer-events:none;white-space:nowrap}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  #mapChips{padding-top:0;margin-bottom:8px}
+  /* מצב ערב – התאמות לרכיבים בצבעים קבועים */
+  body.dark .card,body.dark .fc{border-color:#ffffff1c}
+  body.dark .biz .av,body.dark .fc .ph{background:#ffffff12}
+  body.dark .biz.feat,body.dark .fc{background:linear-gradient(#d9a44122,#d9a4410c);border-color:#d9a441aa}
+  body.dark .badge.open{background:#72d8972a} body.dark .badge.closed{background:#ff92822a} body.dark .badge.unk{background:#ffffff14}
+  body.dark .badge.feat{background:#d9a44133;color:#f1c66d}
+  body.dark .cpn{background:#c8743a1c} body.dark .pp-card{background:#d9a4411c}
+  body.dark .tags span,body.dark .route .stops button,body.dark .legend b,body.dark .seg{background:#ffffff14}
+  body.dark .sheet .x{background:#ffffff1f} body.dark .sheet .grab{background:#ffffff33}
+  body.dark .sheet{background:#1d1713}
+  body.dark .pp-grid button.on{background:#d9a44122}
+  body.dark .satfail{background:#14100df2}
+  body.dark .chip.on{border-color:var(--brand)}
   [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<script>{const m=localStorage.getItem("uravot-theme")||"auto",h=new Date().getHours();if(m==="dark"||(m==="auto"&&(h>=18||h<6)))document.body.classList.add("dark");}</script>
 <div class="app">
 
   <!-- ===== HOME ===== -->
   <section id="tab-home">
-    <header class="hero">
-      <div class="sub" id="h-sub"></div>
-      <h1 id="h-name"></h1>
-      <div class="tag" id="h-tag"></div>
-      <div class="status-pill" id="h-open"></div>
+    <header class="top">
+      <img class="logo" src="icon-180.png" alt="">
+      <div class="tt"><small id="h-hi"></small><h1 id="h-name"></h1></div>
+      <button class="thm" id="thm" aria-label="מצב תצוגה – יום / ערב"></button>
     </header>
-    <main>
+    <main class="home">
+      <button class="hsearch" id="hSearch">🔍 חיפוש עסק, אוכל, סדנה...</button>
+      <div class="chips" id="hChips"></div>
+
+      <div class="bento" id="bento"></div>
+
       <div class="install" id="installBox">
         <span style="font-size:28px">📲</span>
         <p id="installText">התקינו את האפליקציה למסך הבית – גישה מהירה למפה, לעסקים ולמבצעים.</p>
         <button id="installBtn">התקנה</button>
       </div>
 
-      <div class="grid2" style="margin-top:14px">
-        <button class="tile" data-go="shops"><span class="ic">🛍️</span><b>העסקים במתחם</b><span id="cnt"></span></button>
-        <button class="tile" data-go="map"><span class="ic">🗺️</span><b>מפת המתחם</b><span>איפה כל דבר נמצא</span></button>
-        <button class="tile" data-go="nav"><span class="ic">🚗</span><b>הוראות הגעה</b><span>וייז, גוגל, רכבת וחניה</span></button>
-        <button class="tile" data-go="recs"><span class="ic">⭐</span><b>המלצות</b><span>מסלולים ואירועים</span></button>
-      </div>
-
-      <a class="btn wa" id="shareWa" target="_blank" rel="noopener" data-t="שיתוף האפליקציה" style="margin-top:12px">💬 שתפו את האפליקציה בווטסאפ</a>
-
       <div id="clubHome"></div>
 
-      <div id="featBox" hidden><h2>⭐ עסקים מובילים</h2><div id="featList"></div><p class="featnote">עסקים מובילים מקודמים באפליקציה בשיתוף פעולה עם העסק</p></div>
-
-      <h2>פתוח עכשיו</h2>
-      <div id="openNow"></div>
+      <div id="featBox" hidden><h2>⭐ עסקים מובילים</h2><div class="hs" id="featList"></div><p class="featnote">עסקים מובילים מקודמים באפליקציה בשיתוף פעולה עם העסק</p></div>
 
       <h2 id="homeEvtH">מה קורה במתחם</h2>
       <div id="homeEvents"></div>
+
+      <a class="btn alt" id="shareWa" target="_blank" rel="noopener" data-t="שיתוף האפליקציה" style="margin-top:14px">💬 שתפו את האפליקציה בווטסאפ</a>
 
       <p class="demo-note">המידע נאסף ממקורות ציבוריים ועשוי להשתנות · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a> · <a href="business.html" style="color:inherit">לבעלי עסקים במתחם</a></p>
     </main>
@@ -251,11 +304,13 @@
         <button data-mode="sat" class="on">🛰️ לוויין</button>
         <button data-mode="plan">🗺️ מפה</button>
       </div>
+      <div class="chips" id="mapChips"></div>
       <div id="lmap"></div>
       <div class="maptools">
         <button id="btnMe">📍 איפה אני?</button>
         <button id="btnCenter">🏠 למרכז המתחם</button>
       </div>
+      <p class="satnote" id="mapNone" hidden></p>
       <p class="satnote" id="meMsg" hidden>נראה שאתם רחוקים מהמתחם – לניווט אליו: לשונית "הגעה".</p>
       <p class="satnote" id="satMsg" hidden>תצלום הלוויין לא נטען כאן (תצוגה מקדימה או בלי אינטרנט) – מוצגת המפה בלבד.</p>
       <div class="legend" id="legend"></div>
@@ -297,10 +352,10 @@
   <section id="tab-recs" hidden>
     <main>
       <div id="cpnBox" hidden><h2 style="margin-top:6px">🎟️ הטבות וקופונים</h2><div id="coupons"></div></div>
-      <h2 style="margin-top:6px">מסלולים מומלצים</h2>
-      <div id="routes"></div>
-      <h2>אירועים</h2>
+      <h2 style="margin-top:6px">🎉 אירועים</h2>
       <div id="events"></div>
+      <h2>מסלולים מומלצים</h2>
+      <div id="routes"></div>
       <h2>❤️ המועדפים שלי</h2>
       <div id="favs"></div>
     </main>
@@ -311,11 +366,12 @@
   <button data-tab="home" class="on"><span class="i">🏠</span>בית</button>
   <button data-tab="shops"><span class="i">🛍️</span>עסקים</button>
   <button data-tab="map"><span class="i">🗺️</span>מפה</button>
+  <button data-tab="recs"><span class="i">🎉</span>אירועים</button>
   <button data-tab="nav"><span class="i">🚗</span>הגעה</button>
-  <button data-tab="recs"><span class="i">⭐</span>המלצות</button>
 </nav>
 
 <div class="sheet-bg" id="sheetBg"></div>
+<div id="toast"></div>
 <div id="ovl" hidden><button class="x" id="ovlX" aria-label="סגירה">✕</button><div id="ovlBody"></div></div>
 <div class="sheet" id="sheet"><button class="x" id="sheetX" aria-label="סגירה">✕</button><div class="grab"></div><div id="sheetBody"></div></div>
 
@@ -384,13 +440,13 @@ function bizRow(b){
 let cat = "all";
 function renderList(){
   const q = $("#q").value.trim();
-  const items = B.filter(b => (cat==="all" || cat==="fav" ? true : b.cat===cat) && (cat!=="fav" || favs.has(b.id)))
+  const items = B.filter(b => cat==="all" ? true : cat==="fav" ? favs.has(b.id) : cat==="open" ? openState(b).open===true : b.cat===cat)
     .filter(b => !q || [b.name,b.short,b.desc,catOf(b.cat).label,...(b.tags||[])].join(" ").includes(q))
     .sort((a,b) => isFeat(b) - isFeat(a) || (isFeat(a) ? byFeat(a, b) : byName(a, b)));   // מובילים קודם (אקראי), והשאר לפי א-ב
   $("#list").innerHTML = items.length ? items.map(bizRow).join("") : `<div class="empty">לא נמצאו עסקים</div>`;
 }
 function renderChips(){
-  const all = [{id:"all",label:"הכול",icon:""},{id:"fav",label:"מועדפים",icon:"❤️"},...C];
+  const all = [{id:"all",label:"הכול",icon:""},{id:"open",label:"פתוח עכשיו",icon:"🟢"},{id:"fav",label:"מועדפים",icon:"❤️"},...C];
   $("#chips").innerHTML = all.map(c => `<button class="chip ${cat===c.id?"on":""}" data-cat="${c.id}">${c.icon} ${c.label}</button>`).join("");
 }
 
@@ -422,17 +478,73 @@ function renderEvents(){
 }
 const bizEvents = id => { const up = EV.upcoming((window.EVENTS || []).filter(e => e.biz === id)); return [...up.one, ...up.rec].slice(0,3); };
 
+// ---- בית: אריחים ----
+const MON = ["ינו׳","פבר׳","מרץ","אפר׳","מאי","יוני","יולי","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"];
+const greet = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "בוקר טוב" : h < 17 && h >= 12 ? "צהריים טובים" : h >= 17 && h < 22 ? "ערב טוב" : "לילה טוב"; };
+const shareUrl = () => "https://wa.me/?text=" + encodeURIComponent(`${S.name} 🐎 – כל העסקים, מפה, שעות פתיחה ואירועים במתחם:\n${new URL("./", location.href).href}`);
+// תצוגה מקדימה של המפה: 3x3 אריחי לוויין סביב המתחם (בלי לטעון את ספריית המפה)
+function mapPreview(){
+  const z = 17, k = 1.4, n = 2 ** z, la = S.lat * Math.PI / 180;
+  const x = (S.lng + 180) / 360 * n, y = (1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2 * n;
+  const ix = Math.floor(x), iy = Math.floor(y), fx = (x - ix) * 256, fy = (y - iy) * 256, sz = 256 * k, img = [], pos = [];
+  for (const dy of [-1, 0, 1]) for (const dx of [-1, 0, 1]){
+    img.push(`url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${iy + dy}/${ix + dx})`);
+    pos.push(`calc(50% + ${Math.round((dx * 256 - fx) * k + sz / 2)}px - ${sz / 2}px) calc(50% + ${Math.round((dy * 256 - fy) * k + sz / 2)}px - ${sz / 2}px)`);
+  }
+  return `background-image:${img.join(",")};background-position:${pos.join(",")};background-size:${sz}px ${sz}px`;
+}
+function evTile(){
+  const all = window.EVENTS || [], td = EV.today(all), up = EV.upcoming(all), now = new Date();
+  const soon = up.one.find(e => (EV.fromYmd(e.day) - now) / 864e5 < 7);
+  const e = td[0] || soon || [...up.one, ...up.rec].filter(x => EV.nextDate(x)).sort((a, b) => EV.nextDate(a) - EV.nextDate(b))[0] || up.one[0] || up.rec[0];
+  if (!e) return "";
+  const isT = td.includes(e), d = isT ? now : EV.nextDate(e), b = e.biz && byId(e.biz);
+  const line = [b && b.name, e.time && (e.time + (e.end ? "–" + e.end : ""))].filter(Boolean).join(" · ") || EV.whenText(e);
+  return `<button class="bt ev" data-go="recs"><span class="tag">🎉 ${isT ? "היום במתחם" + (td.length > 1 ? ` · ועוד ${td.length - 1}` : "") : "האירוע הבא"}</span>
+    <div class="dt">${d ? `<b>${isT ? "היום" : d.getDate()}</b><small>${isT ? EV.DN[d.getDay()] : MON[d.getMonth()] + " · " + EV.DN[d.getDay()].slice(0, 1) + "׳"}</small>` : "<b>🎉</b>"}</div>
+    <div class="ttl">${esc(e.title)}</div><small>${esc(line)}</small></button>`;
+}
+function renderBento(){
+  const open = B.filter(b => openState(b).open === true).sort((a, b) => isFeat(b) - isFeat(a) || byName(a, b)), cps = B.filter(cpnValid);
+  const opT = open.length
+    ? `<button class="bt op" data-hcat="open"><span class="n">${open.length}</span><b style="font-size:15px">פתוחים עכשיו</b><ul>${open.slice(0, 3).map(b => `<li>● ${esc(b.name)}</li>`).join("")}</ul></button>`
+    : `<button class="bt op" data-go="shops"><span class="em">🌙</span><b style="margin-top:34px">המתחם סגור כרגע</b><small>${esc(S.generalHours || "")}</small></button>`;
+  const cpT = cps.length
+    ? `<button class="bt cp" data-go="recs"><span class="em">🎟️</span><b style="margin-top:30px">${cps.length === 1 ? "הטבה אחת" : cps.length + " הטבות"}</b><small>רק באפליקציה</small></button>`
+    : `<a class="bt sh" href="${esc(shareUrl())}" target="_blank" rel="noopener" data-t="שיתוף האפליקציה"><span class="em">💬</span><b style="margin-top:30px">שתפו חברים</b><small>בווטסאפ</small></a>`;
+  $("#bento").innerHTML = evTile() + opT +
+    `<button class="bt mp" data-go="map" style="${mapPreview()}" aria-label="מפת המתחם"><span class="pinc">${'<div class="pin"><span>🐎</span></div>'}</span><span class="lb">🗺️ מפת המתחם</span></button>` +
+    cpT + `<button class="bt nv" data-go="nav"><span class="em">🚗</span><b style="margin-top:30px">איך מגיעים</b><small>וייז, גוגל, רכבת וחניה</small></button>`;
+  $("#shareWa").hidden = !cps.length;   // בלי הטבות – אריח השיתוף כבר בבנטו
+  $("#hChips").innerHTML = C.filter(c => B.some(b => b.cat === c.id)).map(c => `<button class="chip" data-hcat="${c.id}">${c.icon} ${c.label}</button>`).join("");
+  $("#h-hi").textContent = `${greet()} · ${S.subtitle || ""}`;
+}
+const featCard = b => { const st = openState(b), c = catOf(b.cat);
+  return `<button class="fc" data-biz="${b.id}"><div class="ph">${b.photos?.length ? `<img src="${esc(b.photos[0])}" alt="" loading="lazy">` : c.icon}</div>
+    <b>${esc(b.name)}</b><small>${esc(b.short)}</small><span class="st ${st.open ? "o" : ""}">${st.open === null ? "⭐ מוביל" : (st.open ? "● " : "") + st.text}</span></button>`; };
+
+// ---- מצב ערב: אוטומטי (כהה מ-18:00 עד 6:00) / בהיר / כהה ----
+const THK = "uravot-theme";
+const themeMode = () => localStorage.getItem(THK) || "auto";
+function applyTheme(){
+  const m = themeMode(), h = new Date().getHours(), dark = m === "dark" || (m === "auto" && (h >= 18 || h < 6));
+  document.body.classList.toggle("dark", dark);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#14100d" : "#f7f1e8";
+  $("#thm").textContent = m === "auto" ? (dark ? "🌙" : "☀️") : m === "dark" ? "🌙" : "☀️";
+  $("#thm").title = m === "auto" ? "אוטומטי" : m === "dark" ? "כהה" : "בהיר";
+}
+let toastT;
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2200); }
+$("#thm").onclick = () => { const n = { auto: "light", light: "dark", dark: "auto" }[themeMode()]; localStorage.setItem(THK, n); applyTheme();
+  toast(n === "auto" ? "🌓 אוטומטי: כהה בערב (18:00–6:00)" : n === "dark" ? "🌙 תמיד כהה" : "☀️ תמיד בהיר"); };
+
 function renderAll(){
+  applyTheme();
   renderChips(); renderList(); renderLegend();
   const fe = B.filter(isFeat).sort(byFeat);
-  renderClub();
-  $("#featBox").hidden = !fe.length; $("#featList").innerHTML = fe.map(bizRow).join("");
-  const open = B.filter(b => openState(b).open===true);
-  $("#openNow").innerHTML = !B.some(b=>b.hours) ? "" : open.length ? open.slice(0,5).map(bizRow).join("") +
-     (open.length>5?`<button class="btn alt" data-go="shops">לכל ${open.length} העסקים הפתוחים</button>`:"")
-     : `<div class="card empty">כרגע אין עסקים פתוחים. ${esc(S.generalHours)}</div>`;
-  $("#h-open").textContent = open.length ? `🟢 ${open.length} עסקים פתוחים עכשיו` : "🔴 המתחם סגור כרגע";
-  $("#cnt").textContent = `${B.length} עסקים · ${C.length} קטגוריות`;
+  renderClub(); renderBento();
+  $("#featBox").hidden = !fe.length; $("#featList").innerHTML = fe.map(featCard).join("");
+  if (lmap && mapCat === "open") drawBizPins();
   $("#routes").innerHTML = ROUTES.map(routeCard).join("");
   renderEvents();
   const f = B.filter(b => favs.has(b.id));
@@ -442,6 +554,20 @@ function renderAll(){
 
 // ---- map (Leaflet + MapCore): satellite or plain map, with the markings from the editor ----
 const COORDS = window.COORDS || {}, FEATURES = window.FEATURES || [];
+let mapCat = "all";
+const mapShow = b => mapCat === "all" || (mapCat === "open" ? openState(b).open === true : b.cat === mapCat);
+function renderMapChips(){
+  const cs = C.filter(c => B.some(b => b.cat === c.id && COORDS[b.id]));
+  $("#mapChips").innerHTML = [{id:"all",label:"הכול",icon:""},{id:"open",label:"פתוח עכשיו",icon:"🟢"},...cs]
+    .map(c => `<button class="chip ${mapCat===c.id?"on":""}" data-mcat="${c.id}">${c.icon} ${c.label}</button>`).join("");
+}
+function setMapCat(id){
+  mapCat = id; renderMapChips(); initMap(); drawBizPins();
+  const vis = B.filter(b => COORDS[b.id] && mapShow(b));
+  $("#mapNone").hidden = !!vis.length || id === "all";
+  $("#mapNone").textContent = id === "open" ? "כרגע אין עסקים פתוחים שמסומנים במפה." : "אין עסקים מהסוג הזה שמסומנים במפה.";
+  if (id !== "all" && vis.length) lmap.fitBounds(L.latLngBounds(vis.map(b => COORDS[b.id])).pad(0.25), { maxZoom: 19 });
+}
 let featLayer = null, bizMarkers = {}, lmap = null, bizLayer = null, satLayer = null, streetLayer = null, satOn = true, hlId = null;
 function initMap(){
   if (lmap){ setTimeout(() => lmap.invalidateSize(), 50); return; }
@@ -471,7 +597,7 @@ function drawBizPins(){
   bizLayer.clearLayers(); bizMarkers = {};
   if (featLayer) featLayer.clearLayers(); else featLayer = L.layerGroup().addTo(lmap);
   for (const b of B){
-    const ll = COORDS[b.id]; if (!ll) continue;
+    const ll = COORDS[b.id]; if (!ll || (!mapShow(b) && hlId !== b.id)) continue;
     const f = isFeat(b);
     const m = L.marker(ll, { icon: MapCore.pinIcon(catOf(b.cat).icon, hlId === b.id ? "hl" : f ? "feat" : "", f ? 42 : 28), zIndexOffset: hlId === b.id ? 1000 : f ? 600 : 0 })
       .bindTooltip((f ? "⭐ " : "") + b.name, { className: "mc-lbl" + (f ? " mc-featlbl" : hlId === b.id ? "" : " mc-bizlbl"), direction: "top", permanent: true })
@@ -488,7 +614,7 @@ function setSat(on){
   $("#lmap").classList.toggle("mc-nosat", !on);
   document.querySelectorAll("#mapMode button").forEach(b => b.classList.toggle("on", (b.dataset.mode === "sat") === on));
 }
-function focusBiz(id){ hlId = id; initMap(); drawBizPins(); const m = bizMarkers[id]; if (!m) return;
+function focusBiz(id){ hlId = id; if (mapCat !== "all" && !mapShow(byId(id))){ mapCat = "all"; renderMapChips(); $("#mapNone").hidden = true; } initMap(); drawBizPins(); const m = bizMarkers[id]; if (!m) return;
   lmap.setView(COORDS[id], 19); if (featLayer.hasLayer(m)) m.openTooltip(); else bizLayer.zoomToShowLayer(m, () => m.openTooltip()); }
 $("#mapMode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b){ initMap(); setSat(b.dataset.mode === "sat"); } });
 $("#btnCenter").onclick = () => lmap && lmap.setView([S.lat, S.lng], 18);
@@ -694,7 +820,6 @@ function renderClub(){
   if (ppOn()){ const s = ppState(), n = ppCount(s), g = ppGoal();
     h += `<div class="card pp-card" data-pp="1" style="cursor:pointer;margin-top:12px"><b>🐎 דרכון האורוות</b> · ${n} מתוך ${g} חותמות
       <div class="pp-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><div style="font-size:14px">${s.claimed ? "✓ הפרס מומש" : n >= g ? "🎉 זכיתם! לחצו למימוש" : `אספו חותמות וקבלו: ${esc(PP.prize || "")}`}</div></div>`; }
-  if (cps.length) h += `<button class="btn alt" data-go="recs" style="margin-top:10px">🎟️ ${cps.length} הטבות וקופונים במתחם</button>`;
   $("#clubHome").innerHTML = h;
 }
 // קוד חותמת שהגיע בקישור (סריקה במצלמה הרגילה של הטלפון)
@@ -724,7 +849,7 @@ function renderClub(){
 })();
 
 // ---- שיתוף האפליקציה בווטסאפ (הקישור נבנה מהכתובת הנוכחית, כך שיעבוד גם אחרי מעבר לדומיין אחר) ----
-$("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(`${S.name} 🐎 – כל העסקים, מפה, שעות פתיחה ואירועים במתחם:\n${new URL("./", location.href).href}`);
+$("#shareWa").href = shareUrl();
 
 // ---- tabs ----
 function go(tab){
@@ -751,7 +876,8 @@ document.addEventListener("click", e => {
     if (c.dataset.ppcode) return openCodeEntry();
     if (c.dataset.ppclaim) return showPrize();
   }
-  const t = e.target.closest("[data-fav],[data-showmap],[data-biz],[data-go],[data-tab],[data-cat]");
+  if (e.target.closest("#hSearch")){ go("shops"); $("#q").focus(); return; }
+  const t = e.target.closest("[data-fav],[data-showmap],[data-biz],[data-go],[data-tab],[data-cat],[data-hcat],[data-mcat]");
   if (!t) return;
   if (t.dataset.fav){ e.stopPropagation(); toggleFav(t.dataset.fav); if ($("#sheet").classList.contains("on")) openBiz(t.dataset.fav); return; }
   if (t.dataset.showmap){ const id = t.dataset.showmap; track("הצג במפה", byId(id)); closeSheet(); go("map"); focusBiz(id); return; }
@@ -759,12 +885,14 @@ document.addEventListener("click", e => {
   if (t.dataset.go){ go(t.dataset.go); return; }
   if (t.dataset.tab){ go(t.dataset.tab); return; }
   if (t.dataset.cat){ cat = t.dataset.cat; renderChips(); renderList(); }
+  if (t.dataset.hcat){ cat = t.dataset.hcat; renderChips(); renderList(); go("shops"); }
+  if (t.dataset.mcat){ setMapCat(t.dataset.mcat); }
 });
 $("#sheetBg").onclick = closeSheet; $("#sheetX").onclick = closeSheet;
 $("#q").addEventListener("input", renderList);
 
 // ---- static text ----
-$("#h-name").textContent = S.name; $("#h-sub").textContent = S.subtitle; $("#h-tag").textContent = S.tagline;
+$("#h-name").textContent = S.name; renderMapChips();
 $("#navName").textContent = `${S.name}, ${S.address || S.subtitle}`; $("#navHours").textContent = S.generalHours;
 const qq = encodeURIComponent(S.navQuery);
 $("#waze").href = `https://waze.com/ul?ll=${S.lat},${S.lng}&navigate=yes`;
