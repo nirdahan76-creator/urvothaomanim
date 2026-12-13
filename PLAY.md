@@ -30,7 +30,7 @@
 ### 2. יצירת חבילת האנדרואיד (10 דקות, מהמחשב)
 1. נכנסים ל-**pwabuilder.com**, מדביקים `https://nirdahan76-creator.github.io/urvothaomanim/` ולוחצים Start.
 2. **Package For Stores** → **Android** → **Generate Package**. בהגדרות:
-   - Package ID: `io.github.nirdahan76creator.urvothaomanim` (אי אפשר לשנות אותו אחרי הפרסום).
+   - Package ID: `io.github.nirdahan76_creator.uravot` (אי אפשר לשנות אותו אחרי הפרסום).
    - App name: `אורוות האומנים – מדריך למבקר`, Launcher name: `אורוות האומנים`.
    - Signing key: **Create new**. ממלאים שם ואת הסיסמאות שתבחרו.
 3. מורידים את קובץ ה-ZIP. בתוכו:
