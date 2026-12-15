@@ -28,7 +28,11 @@ window.SITE = {
   "instagram": "https://www.instagram.com/urvotamanim/",
   "website": "https://urvothamanim.co.il/",
   "facebook": "https://www.facebook.com/urvotpardeshana/",
-  "generalHours": "חנויות וגלריות: א׳–ה׳ 10:00–18:00 · ו׳ 09:00–15:00 (או עד שעה לפני שבת) · אוכל, קפה ובילוי: א׳–ה׳ 09:00–23:00 · ו׳ 09:00–15:00 · מוצ״ש 19:00–23:00"
+  "generalHours": "חנויות וגלריות: א׳–ה׳ 10:00–18:00 · ו׳ 09:00–15:00 (או עד שעה לפני שבת) · אוכל, קפה ובילוי: א׳–ה׳ 09:00–23:00 · ו׳ 09:00–15:00 · מוצ״ש 19:00–23:00",
+  "club": {
+    "active": true,
+    "pitch": "הצטרפו בחינם וקבלו הטבות שוות מהעסקים במתחם"
+  }
 };
 
 window.CATEGORIES = [
