@@ -31,7 +31,16 @@ window.SITE = {
   "generalHours": "חנויות וגלריות: א׳–ה׳ 10:00–18:00 · ו׳ 09:00–15:00 (או עד שעה לפני שבת) · אוכל, קפה ובילוי: א׳–ה׳ 09:00–23:00 · ו׳ 09:00–15:00 · מוצ״ש 19:00–23:00",
   "club": {
     "active": true,
-    "pitch": "הצטרפו בחינם וקבלו הטבות שוות מהעסקים במתחם"
+    "pitch": "הצטרפו בחינם וקבלו הטבות, מבצעים והנחות",
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSdePwwO0eZimxKuYU8n7wK4hGZOjJFq2oP_IE9R1cX_Ahd3Kg/formResponse",
+    "fields": {
+      "member": "entry.1229951884",
+      "action": "entry.1925977242",
+      "name": "entry.52753462",
+      "phone": "entry.2068714597",
+      "email": "entry.328874548",
+      "consent": "entry.1144895974"
+    }
   }
 };
 
