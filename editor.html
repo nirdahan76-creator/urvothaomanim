@@ -102,7 +102,7 @@
 <div class="main">
   <div id="map" style="position:relative"><div class="banner" id="banner"></div></div>
   <aside>
-    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="evt">🎉 אירועים</button><button data-tab="club">🎟️ מועדון</button><button data-tab="help">❓ עזרה</button></div>
+    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="evt">🎉 אירועים<span id="iTab"></span></button><button data-tab="club">🎟️ מועדון</button><button data-tab="help">❓ עזרה</button></div>
 
     <!-- ===== BUSINESSES ===== -->
     <section id="t-biz">
@@ -132,6 +132,7 @@
             <label>ההטבה (ריק = אין קופון)</label><input name="cpTitle" placeholder="למשל: 10% הנחה / קפה מתנה">
             <label>תנאים</label><input name="cpTerms" placeholder="למשל: בקנייה מעל 50 ₪, לא כולל אלכוהול">
             <label>בתוקף עד (ריק = בלי תאריך סיום)</label><input type="date" name="cpUntil" style="direction:ltr">
+            <div class="chk"><input type="checkbox" name="cpMembers" id="cpMembers"><label for="cpMembers" style="margin:0;color:var(--ink)">🎫 רק לחברי המועדון (כשהמועדון פעיל)</label></div>
             <div class="chk"><input type="checkbox" name="ppIn" id="ppIn"><label for="ppIn" style="margin:0;color:var(--ink)">🐎 משתתף בדרכון האורוות (מקבל קוד חותמת)</label></div>
             <p class="note">המבקר לוחץ "למימוש בקופה" ומציג מסך עם שעון חי; הקופה לוחצת "אושר" וההטבה נחסמת במכשיר הזה. שינוי בנוסח ההטבה = הטבה חדשה שאפשר לממש שוב.</p>
           </details>
@@ -185,6 +186,12 @@
 
     <!-- ===== EVENTS ===== -->
     <section id="t-evt" hidden>
+      <div class="card" id="iBox" hidden>
+        <h2>📥 ממתינים לאישור מהקבוצה (<span id="iCnt">0</span>) <button class="sm alt" id="iRef" type="button" style="float:left">🔄</button></h2>
+        <p class="note" id="iInfo"></p>
+        <button class="btn" type="button" id="iGo" hidden>👀 בדיקה ואישור</button>
+        <p class="note">המחשב קורא את קבוצת העדכונים כמה פעמים ביום ומכין כאן טיוטות. שום דבר לא עולה לאפליקציה בלי האישור שלך ו-☁️ פרסום.</p>
+      </div>
       <div class="card">
         <h2>📋 הדבקה מווטסאפ</h2>
         <p class="note">בקבוצה של העסק: לחיצה ארוכה על ההודעה → <b>העתקה</b>, ואז מדביקים כאן. אפשר כמה הודעות יחד, או קובץ ייצוא צ'אט.</p>
@@ -210,6 +217,23 @@
 
     <!-- ===== CLUB ===== -->
     <section id="t-club" hidden>
+      <div class="card">
+        <h2>🎫 מועדון החברים (הרשמה)</h2>
+        <p class="note">מבקרים נרשמים באפליקציה עם שם וטלפון (ודוא״ל, לא חובה) ומקבלים כרטיס חבר עם מספר. ההרשמות נשלחות לטופס Google שלכם ונאספות בגיליון. בלי טופס תקין המועדון לא מוצג.</p>
+        <div class="chk"><input type="checkbox" id="clActive"><label for="clActive" style="margin:0;color:var(--ink)">המועדון פעיל באפליקציה</label></div>
+        <label>משפט ההזמנה</label><input id="clPitch" placeholder="למשל: הצטרפו בחינם וקבלו הטבות בעסקים במתחם">
+        <label>קישור "מילוי מראש" של הטופס (ראו הסבר למטה)</label><input id="clLink" dir="ltr" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry.…">
+        <p class="note" id="clInfo"></p>
+        <details><summary>איך מכינים את הטופס (פעם אחת)</summary>
+          <ol class="note" style="padding-inline-start:18px">
+            <li>ב-forms.google.com יוצרים טופס חדש עם 6 שאלות "תשובה קצרה", בסדר הזה: <b>מספר חבר, פעולה, שם, טלפון, דוא״ל, הסכמה לדיוור</b>. לא לסמן אף שאלה כחובה.</li>
+            <li>בלשונית "תשובות": מקשרים לגיליון (Sheets). שם תראו את החברים.</li>
+            <li>⋮ ← "קבלת קישור שמולא מראש". ממלאים בשדות בדיוק: <code>MEMBER</code>, <code>ACTION</code>, <code>NAME</code>, <code>PHONE</code>, <code>EMAIL</code>, <code>CONSENT</code> ← "קבלת קישור" ← "העתקת קישור".</li>
+            <li>מדביקים כאן, מסמנים "פעיל" ו-☁️ פרסום.</li>
+          </ol>
+          <p class="note">בקשת יציאה מהמועדון מגיעה לגיליון כשורה עם פעולה "מחיקה" ומספר החבר. צריך למחוק את כל השורות של אותו מספר חבר בהקדם.</p>
+        </details>
+      </div>
       <div class="card">
         <h2>🐎 דרכון האורוות</h2>
         <p class="note">מבקרים אוספים חותמות: בכל עסק משתתף יש ברקוד (וקוד קצר) שסורקים באפליקציה. אחרי מספר חותמות – פרס. החותמות נשמרות בטלפון של המבקר.</p>
@@ -451,7 +475,7 @@ function fillForm(b){
   f.verified.checked = b ? b.verified !== false : true;
   f.featured.checked = !!b?.featured; f.featuredUntil.value = b?.featuredUntil || ""; f.whatsapp.value = b?.whatsapp || "";
   formPhotos = [...(b?.photos || [])]; drawPhotos(); $("#featBox").open = !!b?.featured;
-  f.cpTitle.value = b?.coupon?.title || ""; f.cpTerms.value = b?.coupon?.terms || ""; f.cpUntil.value = b?.coupon?.until || "";
+  f.cpTitle.value = b?.coupon?.title || ""; f.cpTerms.value = b?.coupon?.terms || ""; f.cpUntil.value = b?.coupon?.until || ""; f.cpMembers.checked = !!b?.coupon?.members;
   f.ppIn.checked = !!(b && pp().codes[b.id]); $("#cpBox").open = !!(b?.coupon || f.ppIn.checked);
 }
 // ---- תמונות לעסק מוביל: מוקטנות במכשיר ועולות לתיקייה img במאגר ----
@@ -496,7 +520,7 @@ $("#f").onsubmit = e => {
     hours, verified: f.verified.checked,
     featured: f.featured.checked || undefined, featuredUntil: f.featured.checked && f.featuredUntil.value || undefined,
     whatsapp: f.whatsapp.value.trim() || undefined, photos: formPhotos.length ? [...formPhotos] : undefined,
-    coupon: f.cpTitle.value.trim() ? { title: f.cpTitle.value.trim(), terms: f.cpTerms.value.trim() || undefined, until: f.cpUntil.value || undefined } : undefined };
+    coupon: f.cpTitle.value.trim() ? { title: f.cpTitle.value.trim(), terms: f.cpTerms.value.trim() || undefined, until: f.cpUntil.value || undefined, members: f.cpMembers.checked || undefined } : undefined };
   const ppWant = f.ppIn.checked;
   const b = editing && D.BUSINESSES.find(x => x.id === editing);
   if (b){ if (JSON.stringify(b.hours) !== JSON.stringify(hours)) { delete b.hoursGeneral; delete b.hoursFrom; } Object.assign(b, data); ppSet(b.id, ppWant); save(); refresh(); toast("העסק עודכן"); return; }
@@ -712,14 +736,14 @@ $("#gSave").onclick = async () => {
     if (!confirm("החיבור למאגר עבד, אבל הקובץ " + cfg.path + " לא נמצא בו. הפרסום הראשון ייצור אותו. להמשיך?")) return $("#gStat").textContent = "✖ " + e.message; }
   if (old.owner && (old.owner !== cfg.owner || old.repo !== cfg.repo || old.path !== cfg.path || old.branch !== cfg.branch)) localStorage.removeItem(SHAK);
   localStorage.setItem(GHK, JSON.stringify(cfg));
-  $("#pubDlg").close(); toast("✔ מחובר – אפשר לפרסם"); syncLive();
+  $("#pubDlg").close(); toast("✔ מחובר – אפשר לפרסם"); syncLive(); loadInbox();
 };
 $("#gOff").onclick = () => { if (!confirm("לנתק את המכשיר הזה? (הטוקן יימחק מהמכשיר)")) return; localStorage.removeItem(GHK); localStorage.removeItem(SHAK); $("#pubDlg").close(); toast("המכשיר נותק"); };
 
 
 // ---------- events (WhatsApp paste) ----------
 const EVC = window.EventsCore;
-let cands = [], evOpen = null;
+let cands = [], evOpen = null; // fromInbox / inbox: ראו "תיבת אירועים" למטה
 const evId = () => "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const bizOpts = (sel, none) => `<option value="">${none}</option>` + [...D.BUSINESSES].sort((a,b) => a.name.localeCompare(b.name, "he")).map(b => `<option value="${b.id}" ${b.id===sel?"selected":""}>${esc(b.name)}</option>`).join("");
 const evKind = e => e.day ? "day" : e.weekly && e.weekly.length ? "weekly" : "label";
@@ -785,11 +809,18 @@ $("#vPurge").onclick = () => { const n = D.EVENTS.filter(e => EVC.isPast(e)).len
 function fillPasteBiz(){ const v = $("#pBiz").value; $("#pBiz").innerHTML = bizOpts(v, "🔎 זיהוי אוטומטי לפי הטקסט"); }
 const isDup = c => D.EVENTS.some(e => e.biz === c.biz && (e.day || "") === (c.day || "") && (e.time || "") === (c.time || "") && (e.title === c.title || (c.day && e.day && c.time)));
 function runParse(text, many){
+  fromInbox = false;
   cands = EVC.parse(text, { businesses: D.BUSINESSES, biz: $("#pBiz").value || undefined }).map(c => ({ ...c, id: evId(), dup: isDup(c) }));
   if (!cands.length){ $("#pRev").hidden = true; return alert(many ? "לא נמצאו בקובץ הודעות שנראות כמו אירועים עתידיים" : "לא זוהה טקסט"); }
-  $("#pHead").textContent = cands.length === 1 ? "בדקו את האירוע ואשרו" : `נמצאו ${cands.length} אירועים – סמנו מה להוסיף`;
+  showCands();
+}
+function showCands(){
+  $("#pHead").textContent = fromInbox ? `${cands.length} אירועים מהקבוצה – סמנו מה להוסיף` : cands.length === 1 ? "בדקו את האירוע ואשרו" : `נמצאו ${cands.length} אירועים – סמנו מה להוסיף`;
   $("#pList").innerHTML = cands.map((c, i) => `<div class="ev" data-c="${i}"><div class="hd"><input type="checkbox" data-on ${c.dup?"":"checked"} style="width:auto;margin-top:3px"><div style="flex:1"><div class="w">${esc(EVC.whenText(c) || "—")}</div><b>${esc(c.title)}</b>
-    ${c.warn?`<div class="warn">⚠️ ${esc(c.warn)} – השלימו למטה</div>`:""}${c.dup?`<div class="warn">כנראה כבר קיים – לא מסומן</div>`:""}</div></div>${evFields(c)}</div>`).join("");
+    ${c.warn?`<div class="warn">⚠️ ${esc(c.warn)} – השלימו למטה</div>`:""}${c.dup?`<div class="warn">כנראה כבר קיים – לא מסומן</div>`:""}</div></div>
+    ${c.src?`<details style="margin:6px 0"><summary class="note">ההודעה המקורית${c.at?` · ${esc(new Date(c.at).toLocaleString("he-IL", {dateStyle:"short", timeStyle:"short"}))}`:""}</summary><div class="note" style="white-space:pre-wrap">${esc(c.src)}</div></details>`:""}${evFields(c)}</div>`).join("");
+  $("#pAdd").textContent = fromInbox ? "➕ הוספת המסומנים (הלא מסומנים יוסרו מהתיבה)" : "➕ הוספת המסומנים לאפליקציה";
+  $("#pCancel").textContent = fromInbox ? "להשאיר לאחר כך" : "ביטול";
   $("#pRev").hidden = false; $("#pRev").scrollIntoView({block:"start", behavior:"smooth"});
 }
 $("#pGo").onclick = () => { const t = $("#pTxt").value.trim(); if (!t) return alert("הדביקו קודם הודעה"); runParse(t, false); };
@@ -798,18 +829,64 @@ $("#pFile").onchange = async e => {
   try { const t = /\.zip$/i.test(f.name) || f.type.includes("zip") ? await EVC.readZipChat(await f.arrayBuffer()) : await f.text(); runParse(t, true); }
   catch(err){ alert("לא הצלחתי לקרוא את הקובץ: " + err.message); }
 };
-$("#pCancel").onclick = () => { cands = []; $("#pRev").hidden = true; };
-$("#pAdd").onclick = () => {
-  let n = 0, bad = 0;
-  $("#pList").querySelectorAll("[data-c]").forEach(box => {
-    if (!box.querySelector("[data-on]").checked) return;
+$("#pCancel").onclick = () => { cands = []; fromInbox = false; $("#pRev").hidden = true; };
+$("#pAdd").onclick = async () => {
+  let n = 0, bad = 0; const done = [];
+  const boxes = [...$("#pList").querySelectorAll("[data-c]")];
+  if (fromInbox && !boxes.some(b => b.querySelector("[data-on]").checked) && !confirm("לא סומן אף אירוע. להסיר את כולם מהתיבה?")) return;
+  boxes.forEach(box => {
+    const c = cands[+box.dataset.c];
+    if (!box.querySelector("[data-on]").checked){ done.push(c.mid); return; }
     const ev = readEv(box, {}); if (!evOk(ev)){ bad++; return; }
-    D.EVENTS.push(ev); n++;
+    D.EVENTS.push(ev); n++; done.push(c.mid);
   });
-  if (bad) alert(`${bad} אירועים לא נוספו – חסרה כותרת או תאריך`);
-  if (!n) return;
-  save(); cands = []; $("#pRev").hidden = true; $("#pTxt").value = ""; drawEvents();
-  toast(`נוספו ${n} אירועים – לחצו ☁️ פרסום כדי שיופיעו באפליקציה`, 3500);
+  if (bad) alert(`${bad} אירועים לא נוספו – חסרה כותרת או תאריך` + (fromInbox ? ". הם נשארים בתיבה." : ""));
+  const wasInbox = fromInbox;
+  if (n){ save(); drawEvents(); }
+  if (!wasInbox && !n) return;
+  cands = []; fromInbox = false; $("#pRev").hidden = true; if (!wasInbox) $("#pTxt").value = "";
+  if (n) toast(`נוספו ${n} אירועים – לחצו ☁️ פרסום כדי שיופיעו באפליקציה`, 3500);
+  if (wasInbox) await inboxRemove(done.filter(Boolean));
+};
+
+// ---------- תיבת אירועים מקבוצת הווטסאפ (inbox.json במאגר; נכתב ע"י המשימה המתוזמנת במחשב) ----------
+let inbox = null, fromInbox = false;
+const inboxCfg = () => { const c = gh(); return c && { ...c, path: "inbox.json" }; };
+async function inboxGet(cfg){
+  try { const f = await ghApi(cfg, "GET"); return { sha: f.sha, data: JSON.parse(b64dec(f.content)) }; }
+  catch(e){ if (e.status === 404) return { sha: null, data: { items: [] } }; throw e; }
+}
+async function loadInbox(){
+  const cfg = inboxCfg(); if (!cfg) return;
+  $("#iBox").hidden = false;
+  try { inbox = (await inboxGet(cfg)).data; } catch(e){ $("#iInfo").textContent = "לא ניתן לטעון את התיבה: " + e.message; return; }
+  drawInbox();
+}
+function drawInbox(){
+  const items = (inbox && inbox.items) || [], up = inbox && inbox.updated;
+  $("#iBox").hidden = false; $("#iCnt").textContent = items.length; $("#iGo").hidden = !items.length;
+  $("#iTab").textContent = items.length ? ` (${items.length})` : "";
+  $("#iInfo").textContent = (items.length ? `${items.length} אירועים מהקבוצה מחכים לאישור שלך.` : "אין כרגע אירועים חדשים מהקבוצה.") +
+    (up ? ` הקבוצה נבדקה לאחרונה ${new Date(up).toLocaleString("he-IL", {dateStyle:"short", timeStyle:"short"})}.` : "");
+}
+async function inboxRemove(mids){
+  if (!mids.length) return;
+  const cfg = inboxCfg(), gone = new Set(mids);
+  for (let k = 0; k < 2; k++){
+    try {
+      const cur = await inboxGet(cfg); if (!cur.sha) return;
+      cur.data.items = (cur.data.items || []).filter(x => !gone.has(x.mid));
+      await ghApi(cfg, "PUT", { message: `תיבת אירועים: טופלו ${mids.length}`, content: b64enc(JSON.stringify(cur.data, null, 1)), branch: cfg.branch, sha: cur.sha });
+      inbox = cur.data; drawInbox(); return;
+    } catch(e){ if (k || ![409, 422].includes(e.status)){ toast("לא הצלחתי לעדכן את התיבה: " + e.message, 4000); return; } }
+  }
+}
+$("#iRef").onclick = loadInbox;
+$("#iGo").onclick = () => {
+  if (!inbox || !inbox.items.length) return;
+  fromInbox = true;
+  cands = inbox.items.map(c => ({ ...c, id: evId(), dup: isDup(c) }));
+  showCands();
 };
 
 // ---------- club: passport + coupons ----------
@@ -839,7 +916,30 @@ $("#ppNew").onclick = () => {
 };
 $("#ppPrint").onclick = () => window.open("passport-print.html", "_blank");
 $("#cpList").onclick = e => { const it = e.target.closest("[data-cpb]"); if (!it) return; showTab("biz"); selectBiz(it.dataset.cpb, true); $("#cpBox").open = true; $("#cpBox").scrollIntoView({ block: "center" }); };
-function refresh(){ fillPasteBiz(); drawEvents(); drawClub(); drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
+// ---------- club: registration (Google Form) ----------
+const CL_KEYS = { MEMBER: "member", ACTION: "action", NAME: "name", PHONE: "phone", EMAIL: "email", CONSENT: "consent" };
+function parseFormLink(t){
+  let u; try { u = new URL(t.trim()); } catch { return null; }
+  if (u.hostname !== "docs.google.com" || !/\/forms\/d\/e\/[^/]+\/viewform$/.test(u.pathname)) return null;
+  const fields = {};
+  for (const [k, v] of u.searchParams) if (/^entry\.\d+$/.test(k) && CL_KEYS[v.trim().toUpperCase()]) fields[CL_KEYS[v.trim().toUpperCase()]] = k;
+  return { form: u.origin + u.pathname.replace(/viewform$/, "formResponse"), fields };
+}
+function drawClubReg(){
+  const C = D.SITE.club || {}, f = C.fields || {}, miss = Object.values(CL_KEYS).filter(k => !f[k]);
+  $("#clActive").checked = !!C.active; $("#clPitch").value = C.pitch || "";
+  $("#clInfo").textContent = !C.form ? "עדיין לא הודבק קישור לטופס – המועדון לא יוצג." : miss.length ? `הטופס מחובר, אבל חסרים שדות: ${miss.join(", ")}` : "✓ הטופס מחובר עם כל 6 השדות." + (C.active ? "" : " סמנו \"פעיל\" כדי להציג את המועדון.");
+}
+$("#clLink").onchange = () => {
+  const v = $("#clLink").value; if (!v.trim()) return;
+  const r = parseFormLink(v);
+  if (!r) return toast("זה לא נראה כמו קישור 'מילוי מראש' של Google Forms", 3500);
+  if (!r.fields.name || !r.fields.member) return toast("לא מצאתי בקישור את השדות MEMBER ו-NAME. מלאו אותם בדיוק כך ונסו שוב.", 4000);
+  D.SITE.club = { ...(D.SITE.club || {}), form: r.form, fields: r.fields }; $("#clLink").value = ""; save(); drawClubReg(); toast("הטופס חובר");
+};
+["clActive","clPitch"].forEach(id => $("#" + id).onchange = () => {
+  D.SITE.club = { ...(D.SITE.club || {}), active: $("#clActive").checked, pitch: $("#clPitch").value.trim() || undefined }; save(); drawClubReg(); });
+function refresh(){ drawClubReg(); fillPasteBiz(); drawEvents(); drawClub(); drawFeat(); drawBiz(); drawBizList(); drawFeatList(); drawVertices(); $("#fUnplace").hidden = !(editing && D.COORDS[editing]); }
 
 // ---------- גודל המפה: גדולה / קטנה / מוסתרת (נשמר במכשיר) ----------
 const MAPK = "uravot-editor-map", MAPS = ["big", "small", "off"], MAPL = { big: "🗺️ מפה גדולה", small: "🗺️ מפה קטנה", off: "🗺️ מפה מוסתרת" };
@@ -852,9 +952,9 @@ $("#bMap").onclick = () => { const cur = localStorage.getItem(MAPK) || "big"; se
 const needMap = () => { if (document.body.classList.contains("map-off")) setMapSize("small"); };
 document.addEventListener("click", e => { if (e.target.closest("[data-place],[data-here],[data-tool],#fHere,#gpsBtn")) needMap(); }, true);
 setMapSize(localStorage.getItem(MAPK) || "big");
-fillForm(null); refresh(); markDirty(); syncLive();
+fillForm(null); refresh(); markDirty(); syncLive(); loadInbox();
 // אם העורך פתוח מזמן (למשל מסך הבית באייפון) – לבדוק אם יש גרסה חדשה של העורך עצמו
-const EDITOR_VER = "2026-12-13d";
+const EDITOR_VER = "2026-12-15b";
 async function checkEditorVer(){
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
@@ -863,7 +963,7 @@ async function checkEditorVer(){
   } catch {}
 }
 checkEditorVer();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) checkEditorVer(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ checkEditorVer(); loadInbox(); } });
 setTimeout(() => map.invalidateSize(), 100);
 </script>
 </body>

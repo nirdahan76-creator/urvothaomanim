@@ -102,6 +102,14 @@
   .pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
   .pp-grid button{border:1.5px solid var(--line);background:var(--field);border-radius:12px;padding:8px;font:inherit;font-size:13px;cursor:pointer;text-align:center}
   .pp-grid button.on{border-color:#d9a441;background:#fff6e0;font-weight:700}
+  .club-card{background:linear-gradient(135deg,#7a3e1d,#a85a2c);color:#fff;border:0;cursor:pointer;margin-top:12px}
+  .club-card .sub{font-size:14px;opacity:.9;margin-top:4px}
+  .cl-f label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+  .cl-f .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:12px 0 0;font-weight:400}
+  .cl-f .chk input{width:20px;height:20px;flex:none;margin-top:2px}
+  .cl-err{color:#b3261e;font-size:14px;min-height:20px;margin:8px 0 0}
+  .mc{background:#fff;color:var(--brand);border-radius:18px;padding:18px 22px;width:100%;max-width:360px;box-shadow:0 8px 30px #0004;margin:8px 0}
+  .mc-n{font-size:24px;font-weight:800} .mc-id{font:700 30px/1.2 ui-monospace,monospace;letter-spacing:3px;direction:ltr;margin:6px 0} .mc-s{font-size:13px;color:#6b5646}
   .pp-card{background:linear-gradient(135deg,#fff6e0,#fffaf3);border:1.5px solid #d9a441}
   #ptr{position:fixed;top:-46px;left:50%;transform:translate(-50%,0);width:40px;height:40px;border-radius:50%;background:var(--field);color:var(--muted);
     box-shadow:0 2px 10px #0003;display:grid;place-items:center;font-size:20px;z-index:5000;transition:transform .2s;pointer-events:none}
@@ -703,17 +711,21 @@ function liveClock(){
 
 // ---- קופונים ----
 const cpnValid = b => !!(b && b.coupon && b.coupon.title && (!b.coupon.until || b.coupon.until >= todayYmd()));
+// הטבה לחברי מועדון בלבד: נעולה למי שלא הצטרף (רק כשהמועדון פעיל; אחרת היא פתוחה לכולם)
+function cpnLocked(b){ return !!(b.coupon.members && clubOn() && !clubMe()); }
 const cpnKey = b => [b.id, b.coupon.title, b.coupon.until || ""].join("|");
 const usedAt = b => (LS("uravot-used") || {})[cpnKey(b)];
 function cpnCard(b, inSheet){
   const u = usedAt(b), c = b.coupon;
   return `<div class="card cpn"><div class="cpn-t">🎟️ ${esc(c.title)}</div>${inSheet ? "" : `<div class="cpn-b">${catOf(b.cat).icon} ${esc(b.name)}</div>`}
     ${c.terms ? `<div class="cpn-s">${esc(c.terms)}</div>` : ""}${c.until ? `<div class="cpn-s">בתוקף עד ${fmtD(c.until)}</div>` : ""}
-    ${u ? `<div class="cpn-used">✓ מימשתם ב-${fmtD(u)}</div>` : `<button class="btn" data-cpn="${b.id}">למימוש בקופה</button>`}
+    ${c.members && clubOn() ? `<div class="cpn-s">🎫 הטבה לחברי המועדון</div>` : ""}
+    ${u ? `<div class="cpn-used">✓ מימשתם ב-${fmtD(u)}</div>` : cpnLocked(b) ? `<button class="btn alt" data-club="join">🔒 הצטרפו למועדון כדי לממש</button>` : `<button class="btn" data-cpn="${b.id}">למימוש בקופה</button>`}
     ${inSheet ? "" : `<button class="lnk" data-biz="${b.id}">לדף העסק ←</button>`}</div>`;
 }
 function showRedeem(b){
   if (!cpnValid(b) || usedAt(b)) return;
+  if (cpnLocked(b)) return openJoin();
   track("הצגת קופון", b);
   ovl(`<div class="rd-biz">${catOf(b.cat).icon} ${esc(b.name)}</div><div class="rd-t">${esc(b.coupon.title)}</div>
     ${b.coupon.terms ? `<div class="rd-s">${esc(b.coupon.terms)}</div>` : ""}
@@ -813,6 +825,89 @@ async function openScanner(){
     if (m) m.textContent = "אין גישה למצלמה. אפשר לאשר בהגדרות הטלפון, או להקליד את הקוד שמתחת לברקוד.";
   }
 }
+
+// ---- מועדון החברים (הרשמה) ----
+// ההרשמה נשלחת לטופס Google (SITE.club.form + מזהי השדות ב-SITE.club.fields) ונאספת בגיליון של בעל האפליקציה.
+// במכשיר נשמרים רק מספר החבר והפרטים שהוזנו, להצגת כרטיס החבר. בלי טופס מוגדר – המועדון כבוי ולא מוצג.
+function clubCfg(){ return S.club || {}; }
+function clubOn(){ const CL = clubCfg(); return !!(CL.active && /^https:\/\/docs\.google\.com\/forms\/.+\/formResponse$/.test(CL.form || "") && CL.fields && CL.fields.name && CL.fields.member); }
+function clubMe(){ try { return JSON.parse(localStorage.getItem("uravot-member") || "null"); } catch { return null; } }
+const CL_CH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const newMemberId = () => Array.from({ length: 6 }, () => CL_CH[Math.floor(Math.random() * CL_CH.length)]).join("");
+const phoneOk = p => /^05\d{8}$/.test(p.replace(/[\s-]/g, "").replace(/^\+?972/, "0"));
+const mailOk = m => !m || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
+// שליחה לטופס. Google לא מחזיר תשובה קריאה (no-cors), לכן "נשלח" = הבקשה יצאה מהמכשיר. בלי קליטה – נשמר בתור ונשלח בפתיחה הבאה.
+function clubSend(rec){
+  const CL = clubCfg(), F = CL.fields, d = new URLSearchParams(), put = (k, v) => F[k] && v != null && d.append(F[k], v);
+  put("member", rec.id); put("action", rec.action); put("name", rec.name); put("phone", rec.phone); put("email", rec.email); put("consent", rec.consent);
+  return fetch(CL.form, { method: "POST", mode: "no-cors", body: d });
+}
+function clubQueue(rec){ const q = LS("uravot-club-q") || []; q.push(rec); LS("uravot-club-q", q); return clubFlush(); }
+async function clubFlush(){
+  if (!clubOn()) return;
+  let q = LS("uravot-club-q") || [];
+  while (q.length){ try { await clubSend(q[0]); } catch { return; } q.shift(); LS("uravot-club-q", q); }
+}
+function clubHomeCard(){
+  if (!clubOn()) return "";
+  const CL = clubCfg();
+  const m = clubMe();
+  return m ? `<div class="card club-card" data-club="card"><b>🎫 כרטיס חבר מועדון</b> · ${esc(m.name)}<div class="sub">לחצו להצגת הכרטיס בקופה</div></div>`
+           : `<div class="card club-card" data-club="join"><b>🎫 מועדון החברים של המדריך</b><div class="sub">${esc(CL.pitch || "הצטרפו בחינם וקבלו הטבות בעסקים במתחם")}</div><div class="sub" style="font-weight:700;margin-top:8px">להצטרפות ←</div></div>`;
+}
+function openJoin(){
+  if (!clubOn()) return;
+  const CL = clubCfg();
+  if (clubMe()) return showMemberCard();
+  track("פתיחת הצטרפות למועדון");
+  $("#sheetBody").innerHTML = `<h3>🎫 הצטרפות למועדון החברים</h3>
+    <p style="margin:4px 0">${esc(CL.pitch || "הצטרפו בחינם וקבלו הטבות בעסקים במתחם")}</p>
+    <form class="cl-f" id="clF" novalidate>
+      <label for="clName">שם מלא</label><input class="search" id="clName" autocomplete="name" maxlength="60" required>
+      <label for="clPhone">טלפון נייד</label><input class="search" id="clPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" dir="ltr" style="text-align:right" required>
+      <label for="clMail">דוא״ל (לא חובה)</label><input class="search" id="clMail" type="email" inputmode="email" autocomplete="email" maxlength="80" dir="ltr" style="text-align:right">
+      <label class="chk"><input type="checkbox" id="clAds"><span>אשמח לקבל עדכונים והטבות מהמועדון ב-SMS, בווטסאפ או בדוא״ל. אפשר להסיר את ההסכמה בכל עת.</span></label>
+      <label class="chk"><input type="checkbox" id="clTerms" required><span>קראתי את <a href="privacy.html#club" target="_blank">מדיניות הפרטיות</a> ואני מסכים/ה שפרטיי יישמרו לצורך ניהול המועדון. אני בן/בת 16 ומעלה.</span></label>
+      <p class="cl-err" id="clErr"></p>
+      <button class="btn" type="submit">הצטרפות</button>
+      <p style="font-size:13px;color:var(--muted)">המועדון שייך למדריך הלא רשמי לאורוות האומנים, ואינו מטעם הנהלת המתחם. ההטבות ניתנות ע״י העסקים המשתתפים.</p>
+    </form>`;
+  delete $("#sheet").dataset.cur; $("#sheet").scrollTop = 0;
+  $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
+  $("#clF").onsubmit = e => {
+    e.preventDefault();
+    const name = $("#clName").value.trim().replace(/\s+/g, " "), phone = $("#clPhone").value.trim(), email = $("#clMail").value.trim(), err = $("#clErr");
+    if (name.length < 2) return err.textContent = "נא למלא שם";
+    if (!phoneOk(phone)) return err.textContent = "נא למלא מספר טלפון נייד תקין, למשל 050-1234567";
+    if (!mailOk(email)) return err.textContent = "כתובת הדוא״ל לא נראית תקינה";
+    if (!$("#clTerms").checked) return err.textContent = "כדי להצטרף צריך לאשר את מדיניות הפרטיות";
+    const m = { id: newMemberId(), name, phone: phone.replace(/[\s-]/g, ""), email, consent: $("#clAds").checked ? "כן" : "לא", joined: todayYmd() };
+    LS("uravot-member", m); track("הצטרפות למועדון");
+    clubQueue({ ...m, action: "הצטרפות" });
+    closeSheet(); renderAll(); showMemberCard(true);
+  };
+}
+function showMemberCard(isNew){
+  const m = clubMe(); if (!m) return openJoin();
+  if (!isNew) track("הצגת כרטיס חבר");
+  ovl(`${isNew ? `<div class="rd-t">🎉 ברוכים הבאים למועדון!</div>` : `<div class="rd-biz">🎫 מועדון החברים · אורוות האומנים</div>`}
+    <div class="mc"><div class="mc-n">${esc(m.name)}</div><div class="mc-id">${esc(m.id)}</div><div class="mc-s">חבר/ת מועדון מאז ${fmtD(m.joined)}</div></div>
+    <div class="rd-clock" id="rdClock"></div><div class="rd-date" id="rdDate"></div>
+    <p class="small">הציגו את הכרטיס בקופה בעסקים המשתתפים. השעון החי מראה שזה לא צילום מסך.</p>
+    <button class="btn light" id="clDone">סגירה</button>
+    <button class="lnk" data-club="leave" style="color:#fff">יציאה מהמועדון ומחיקת הפרטים</button>`);
+  liveClock();
+  $("#clDone").onclick = ovlClose;
+}
+function leaveClub(){
+  const m = clubMe(); if (!m) return;
+  if (!confirm("לצאת מהמועדון? הכרטיס יימחק מהמכשיר, ותישלח בקשה למחוק את הפרטים שלכם מרשימת החברים.")) return;
+  clubQueue({ id: m.id, action: "מחיקה" });
+  localStorage.removeItem("uravot-member"); track("יציאה מהמועדון");
+  ovlClose(); renderAll(); toast("יצאתם מהמועדון. הפרטים יימחקו מהרשימה.");
+}
+clubFlush();
+
 function renderClub(){
   const cps = B.filter(cpnValid);
   $("#cpnBox").hidden = !cps.length; $("#coupons").innerHTML = cps.map(b => cpnCard(b)).join("");
@@ -820,7 +915,7 @@ function renderClub(){
   if (ppOn()){ const s = ppState(), n = ppCount(s), g = ppGoal();
     h += `<div class="card pp-card" data-pp="1" style="cursor:pointer;margin-top:12px"><b>🐎 דרכון האורוות</b> · ${n} מתוך ${g} חותמות
       <div class="pp-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><div style="font-size:14px">${s.claimed ? "✓ הפרס מומש" : n >= g ? "🎉 זכיתם! לחצו למימוש" : `אספו חותמות וקבלו: ${esc(PP.prize || "")}`}</div></div>`; }
-  $("#clubHome").innerHTML = h;
+  $("#clubHome").innerHTML = clubHomeCard() + h;
 }
 // קוד חותמת שהגיע בקישור (סריקה במצלמה הרגילה של הטלפון)
 { const st = new URLSearchParams(location.search).get("stamp");
@@ -868,8 +963,9 @@ document.addEventListener("click", e => {
   track(a.dataset.t, id && byId(id));
 }, true);
 document.addEventListener("click", e => {
-  const c = e.target.closest("[data-cpn],[data-pp],[data-scan],[data-ppcode],[data-ppclaim]");
+  const c = e.target.closest("[data-cpn],[data-pp],[data-scan],[data-ppcode],[data-ppclaim],[data-club]");
   if (c){ e.preventDefault();
+    if (c.dataset.club) return c.dataset.club === "card" ? showMemberCard() : c.dataset.club === "leave" ? leaveClub() : openJoin();
     if (c.dataset.cpn) return showRedeem(byId(c.dataset.cpn));
     if (c.dataset.pp) return openPassport();
     if (c.dataset.scan) return openScanner();
