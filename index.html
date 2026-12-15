@@ -853,7 +853,7 @@ function clubHomeCard(){
   const CL = clubCfg();
   const m = clubMe();
   return m ? `<div class="card club-card" data-club="card"><b>🎫 כרטיס חבר מועדון</b> · ${esc(m.name)}<div class="sub">לחצו להצגת הכרטיס בקופה</div></div>`
-           : `<div class="card club-card" data-club="join"><b>🎫 מועדון החברים של המדריך</b><div class="sub">${esc(CL.pitch || "הצטרפו בחינם וקבלו הטבות בעסקים במתחם")}</div><div class="sub" style="font-weight:700;margin-top:8px">להצטרפות ←</div></div>`;
+           : `<div class="card club-card" data-club="join"><b>🎫 מועדון החברים של האורוות</b><div class="sub">${esc(CL.pitch || "הצטרפו בחינם וקבלו הטבות בעסקים במתחם")}</div><div class="sub" style="font-weight:700;margin-top:8px">להצטרפות ←</div></div>`;
 }
 function openJoin(){
   if (!clubOn()) return;
