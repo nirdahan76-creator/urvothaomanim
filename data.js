@@ -2756,7 +2756,7 @@ window.EVENTS = [
   {
     "id": "emxmzein4oie",
     "biz": "traklin",
-    "title": "Monday blue",
+    "title": "Monday Blues",
     "text": "ערב ג׳אם חי בטרקלין 🎶 · במה פתוחה למוסיקאים (הרשמה בעמדת הסאונד) · מוזיקה מגוונת, אווירה טובה ובירה",
     "weekly": [
       1
