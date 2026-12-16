@@ -23,6 +23,12 @@
   .top img{width:48px;height:48px;object-fit:contain}
   .top b{font-family:var(--u-head);font-weight:800;font-size:20px;color:#4E3B2A;flex:1}
   .ustrip{height:8px}
+  .launch{background:#FFF4CF;border-bottom:1.5px solid #EDA906}
+  .launch .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:14px 20px;text-align:center}
+  .launch b{font-family:var(--u-head);font-size:19px;color:#4E3B2A}
+  .launch span{font-size:16px;color:#5E4E3F}
+  .launch a{background:#4E3B2A;color:#fff;border-radius:99px;padding:7px 18px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .plan .lp{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:#9C6B00;background:#FFF4CF;border-radius:99px;padding:2px 10px;width:max-content}
   .hero{padding:50px 0 40px}
   .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
   .kicker{display:inline-block;background:#E3F7FA;color:#0B5F6D;font-weight:700;font-size:14px;border-radius:99px;padding:5px 14px}
@@ -55,6 +61,7 @@
 
 <div class="top"><div class="wrap"><img src="logo.jpg" alt=""><b>אורוות האומנים</b><a class="cta line" id="ctaApp2" href="./" target="_blank" rel="noopener" style="padding:8px 18px;font-size:15px">לאפליקציה</a></div></div>
 <div class="ustrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="launch"><div class="wrap"><b>🎉 הצעה מיוחדת לרגל השקת האפליקציה</b><span id="launchTxt"></span><a href="#plans">לחבילות</a></div></div>
 
 <header class="hero">
   <div class="wrap">
@@ -71,7 +78,7 @@
   </div>
 </header>
 
-<section class="plans-s">
+<section class="plans-s" id="plans">
   <div class="wrap">
     <h2>החבילות</h2>
     <p class="sub">מתחילים בחינם, ומשדרגים כשרוצים. בלי התחייבות.</p>
@@ -102,6 +109,9 @@ const S = window.SITE || {}, app = new URL("./", location.href).href;
 document.getElementById("siteName").textContent = S.name || "אורוות האומנים";
 const price = (id, v) => { document.getElementById(id).textContent = v || "המחיר בשיחה"; document.getElementById(id + "Note").textContent = v ? PRICE_NOTE : "בלי התחייבות"; };
 price("pClub", PRICE_CLUB); price("pFeat", PRICE_FEATURED);
+// הצעת השקה
+document.getElementById("launchTxt").textContent = "חברות במועדון ב־" + PRICE_CLUB + " ועסק מוביל ב־" + PRICE_FEATURED + " לחודש, מחירי השקה לעסקים שמצטרפים עכשיו.";
+["pClubNote","pFeatNote"].forEach(id => { const t = document.createElement("span"); t.className = "lp"; t.textContent = "מחיר השקה"; document.getElementById(id).after(t); });
 const wa = msg => CONTACT_WA ? "https://wa.me/" + CONTACT_WA.replace(/\D/g, "").replace(/^0/, "972") + "?text=" + encodeURIComponent(msg) : app;
 document.getElementById("ctaWa").href = wa("היי, אשמח לשמוע על האפליקציה של אורוות האומנים לעסקים");
 document.getElementById("ctaApp").href = app;
