@@ -189,8 +189,7 @@ window.BUSINESSES = [
     "source": "happycow.net (שעות – לאמת)",
     "hoursFrom": "google",
     "link": "https://www.facebook.com/anandacurryhouse/",
-    "googleId": "ChIJ65AEcXQPHRURPMhF7Ed-AFA",
-    "featured": true
+    "googleId": "ChIJ65AEcXQPHRURPMhF7Ed-AFA"
   },
   {
     "id": "olika",
@@ -237,9 +236,7 @@ window.BUSINESSES = [
     "source": "mako.co.il",
     "hoursFrom": "google",
     "link": "https://www.olika.co.il/",
-    "googleId": "ChIJBfmjB_IPHRURq0zn6yERKlA",
-    "featured": true,
-    "featuredUntil": "2027-07-31"
+    "googleId": "ChIJBfmjB_IPHRURq0zn6yERKlA"
   },
   {
     "id": "pakapaka",
@@ -1391,7 +1388,8 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "https://or-ot.co.il/",
-    "googleId": "ChIJKaj5FZgPHRUR6uCYfXNdMFs"
+    "googleId": "ChIJKaj5FZgPHRUR6uCYfXNdMFs",
+    "featured": true
   },
   {
     "id": "o20",
@@ -2192,7 +2190,8 @@ window.BUSINESSES = [
     "hoursFrom": "google",
     "verified": false,
     "source": "Google Places",
-    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo"
+    "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo",
+    "featured": true
   },
   {
     "id": "bmxk7ot5y",
