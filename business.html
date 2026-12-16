@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>לעסקים במתחם · אפליקציית אורוות האומנים</title>
 <meta name="theme-color" content="#7a3e1d">
-<meta name="description" content="האפליקציה של מתחם אורוות האומנים – חבילות לעסקים: חינם, הטבות וקופונים, וחברות במועדון.">
+<meta name="description" content="האפליקציה של מתחם אורוות האומנים – חבילות לעסקים: חינם, חברות במועדון ועסק מוביל.">
 <meta property="og:title" content="לעסקים במתחם · אפליקציית אורוות האומנים">
 <meta property="og:description" content="המבקרים במתחם מחפשים לאן להיכנס – בואו נדאג שיגיעו אליכם.">
 <meta property="og:image" content="https://nirdahan76-creator.github.io/urvothaomanim/og.png">
@@ -103,12 +103,12 @@
     <div class="plans">
       <div class="plan"><h3>בסיסי</h3><div class="price">חינם</div><small style="color:var(--muted)">לכל עסק במתחם</small>
         <ul><li>דף עסק ושעות פתיחה</li><li>סיכה במפה וניווט</li><li>טלפון, פייסבוק, אינסטגרם וטיקטוק</li><li>אירועים ב"היום במתחם"</li></ul></div>
-      <div class="plan"><h3>🎟️ הטבות וקופונים</h3><div class="price" id="pCpn"></div><small style="color:var(--muted)" id="pCpnNote"></small>
-        <ul><li>כל מה שבבסיסי</li><li>הטבה בדף העסק ובמסך ההטבות</li><li>מימוש בקופה עם שעון חי</li><li>ספירת הצגות ומימושים</li></ul>
-        <a class="cta light" data-wa="מעוניין/ת בחבילת הטבות וקופונים" style="border:1.5px solid var(--brand)">💬 פרטים</a></div>
-      <div class="plan hot"><h3>🎫 חברות במועדון</h3><div class="price" id="pClub"></div><small style="color:var(--muted)" id="pClubNote"></small>
-        <ul><li>כל מה שבחבילת ההטבות</li><li>הטבה בלעדית לחברי מועדון החברים של האורוות</li><li>נכללים במבצעים שנשלחים לחברי המועדון</li></ul>
-        <a class="cta wa" data-wa="מעוניין/ת בחברות במועדון">💬 אני רוצה להצטרף</a></div>
+      <div class="plan"><h3>🎫 חברות במועדון</h3><div class="price" id="pClub"></div><small style="color:var(--muted)" id="pClubNote"></small>
+        <ul><li>כל מה שבבסיסי</li><li>הטבה וקופון בדף העסק ובמסך ההטבות</li><li>מימוש בקופה עם שעון חי</li><li>ספירת הצגות ומימושים</li><li>הטבה בלעדית לחברי מועדון החברים של האורוות</li><li>נכללים במבצעים שנשלחים לחברי המועדון</li></ul>
+        <a class="cta light" data-wa="מעוניין/ת בחברות במועדון" style="border:1.5px solid var(--brand)">💬 פרטים</a></div>
+      <div class="plan hot"><h3>⭐ עסק מוביל</h3><div class="price" id="pFeat"></div><small style="color:var(--muted)" id="pFeatNote"></small>
+        <ul><li>כל מה שבחברות במועדון</li><li>ראשונים ברשימות ובדף הבית</li><li>סיכה זהובה עם שם, תמיד גלויה</li><li>גלריית תמונות</li><li>כפתור וואטסאפ להזמנות</li><li>דוח חודשי</li></ul>
+        <a class="cta wa" data-wa="מעוניין/ת לשמוע על עסק מוביל">💬 אני רוצה להיות מוביל</a></div>
     </div>
   </div>
 </section>
@@ -119,14 +119,14 @@
 <script>
 // ===================== הגדרות הדף – לעדכן כאן =====================
 const CONTACT_WA = "054-540-3443";   // ריק = הכפתורים פותחים את האפליקציה במקום
-const PRICE_COUPON = "50 ₪";         // ריק = "המחיר בשיחה"
-const PRICE_CLUB = "100 ₪";          // ריק = "המחיר בשיחה"
+const PRICE_CLUB = "50 ₪";           // ריק = "המחיר בשיחה"
+const PRICE_FEATURED = "100 ₪";          // ריק = "המחיר בשיחה"
 const PRICE_NOTE = "לחודש · בלי התחייבות";
 // ===================================================================
 const S = window.SITE || {}, app = new URL("./", location.href).href;
 document.getElementById("siteName").textContent = S.name || "אורוות האומנים";
 const price = (id, v) => { document.getElementById(id).textContent = v || "המחיר בשיחה"; document.getElementById(id + "Note").textContent = v ? PRICE_NOTE : "בלי התחייבות"; };
-price("pCpn", PRICE_COUPON); price("pClub", PRICE_CLUB);
+price("pClub", PRICE_CLUB); price("pFeat", PRICE_FEATURED);
 const wa = msg => CONTACT_WA ? "https://wa.me/" + CONTACT_WA.replace(/\D/g, "").replace(/^0/, "972") + "?text=" + encodeURIComponent(msg) : app;
 document.getElementById("ctaWa").href = wa("היי, אשמח לשמוע על האפליקציה של אורוות האומנים לעסקים");
 document.getElementById("ctaApp").href = app;
