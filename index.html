@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>אורוות האומנים · פרדס חנה-כרכור</title>
-<meta name="theme-color" content="#7a3e1d">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="brand.css">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="description" content="כל העסקים במתחם, מפה, שעות פתיחה, הוראות הגעה ואירועים – אורוות האומנים, פרדס חנה-כרכור">
@@ -255,6 +256,68 @@
   body.dark .pp-grid button.on{background:#d9a44122}
   body.dark .satfail{background:#14100df2}
   body.dark .chip.on{border-color:var(--brand)}
+
+  /* ===== עיצוב אחיד – אורוות האומנים (לפי האתר הרשמי) ===== */
+  :root{--bg:#FAF7F1;--card:#FFFFFF;--ink:#33261A;--muted:#6B5A4A;--brand:#0B7F92;--brand2:#EDA906;--olive:#715C35;--line:#EDE4D6;
+    --field:#fff;--onbrand:#fff;--open:#1E7A45;--closed:#A33A2A;
+    --t-op:#E3F7FA;--t-op-ink:#0B5F6D;--t-cp:#FFF1CC;--t-cp-ink:#5E4500;--t-nv:#EFE7DA;--t-nv-ink:#4E3B2A}
+  body.dark{--bg:#16110D;--card:#ffffff0d;--field:#271F19;--ink:#F3EBE0;--muted:#B8A796;--line:#ffffff1f;--brand:#5FD3E4;--onbrand:#0B1F23;--brand2:#EDA906;
+    --open:#72d897;--closed:#ff9282;--t-op:#0F3036;--t-op-ink:#7FE0EE;--t-cp:#3A2D0C;--t-cp-ink:#F5CD5C;--t-nv:#2A2119;--t-nv-ink:#E9DCC8;
+    background:radial-gradient(circle at 85% 0%,#EDA90633,transparent 40%),radial-gradient(circle at 0% 50%,#18BFD826,transparent 45%) fixed,var(--bg)}
+  html,body{font-family:var(--u-font);font-size:16.5px}
+  h1,h2,h3,.top h1,.sheet h3{font-family:var(--u-head);font-weight:800;letter-spacing:0}
+  body:not(.dark) h1,body:not(.dark) h2,body:not(.dark) h3{color:#4E3B2A}
+  header.top{background:#fff;padding-bottom:12px;margin:0 0 0}
+  body.dark header.top{background:transparent}
+  .top .logo{width:50px;height:50px;border-radius:8px;object-fit:contain;background:#fff}
+  .top small{color:#6B5A4A} body.dark .top small{color:var(--muted)}
+  .thm{border-radius:999px}
+  .ustrip{margin-bottom:4px}
+  .hsearch{border-radius:999px}
+  .chip{font-weight:600}
+  .chip.on{background:#4E3B2A;border-color:#4E3B2A;color:#fff}
+  body.dark .chip.on{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+  .btn{border-radius:999px;font-weight:700}
+  .bt{border-radius:22px}
+  .bt.ev{background:#EDA906;color:#33261A}
+  .bt.ev .tag{background:#ffffff8c;color:#33261A}
+  .bt.op .n{font-family:var(--u-head)}
+  .bt.ev .ttl{font-family:var(--u-head)}
+  .bt.sh{background:var(--t-cp);color:var(--t-cp-ink)} body.dark .bt.sh{background:var(--t-cp);color:var(--t-cp-ink)}
+  .badge.feat{background:#EDA906;color:#33261A}
+  .biz.feat,.fc{border-color:#EDA906}
+  .biz.feat{background:#FFFCF3}
+  .cpn{border-color:#EDA906;background:#FFF8E6}
+  .cpn-t{color:#4E3B2A} body.dark .cpn-t{color:#F5CD5C}
+  .club-card{background:#4E3B2A}
+  .pp-card{background:#FFF8E6;border-color:#EDA906}
+  .pp-bar i{background:linear-gradient(90deg,#18BFD8,#EDA906)}
+  .pp-grid button.on{border-color:#EDA906;background:#FFF8E6}
+  #ovl{background:linear-gradient(135deg,#4E3B2A,#715C35,#0B7F92,#4E3B2A);background-size:300% 300%}
+  .mc{color:#4E3B2A}
+  .mc-id{color:#0B7F92}
+  .sheet .x{background:#EFE7DA}
+  .sheet .grab{background:#DCCFBC}
+  .tags span,.seg,.route .stops button{background:#EFE7DA}
+  .biz .av,.fc .ph{background:#EFE7DA}
+  .pin.hl{background:#EDA906}
+  .mc-cl{background:#4E3B2A}
+  svg.map .apin path{fill:#0B7F92} svg.map .apin.hl path{fill:#EDA906} svg.map .apin.site path{fill:#715C35}
+  svg.map .u.hl rect{fill:#EDA906}
+  .evt .d{color:#0B7F92} body.dark .evt .d{color:var(--brand)}
+  #toast{background:#33261A}
+  nav.tabs{background:#fff;border:1px solid #EDE4D6;box-shadow:0 8px 28px #33261A22}
+  nav.tabs button{color:#6B5A4A;font-size:12px}
+  nav.tabs button .i{filter:none;opacity:1;font-size:0;line-height:0;height:22px}
+  nav.tabs button.on{color:#0B7F92}
+  body.dark nav.tabs{background:#271F19cc}
+  body.dark nav.tabs button{color:#B8A796} body.dark nav.tabs button.on{color:var(--brand)}
+  body.dark .biz.feat,body.dark .fc{background:linear-gradient(#EDA90622,#EDA9060c);border-color:#EDA906aa}
+  body.dark .badge.feat{background:#EDA90633;color:#F5CD5C}
+  body.dark .cpn,body.dark .pp-card{background:#EDA9061c}
+  body.dark .club-card{background:#3A2C1F}
+  body.dark .tags span,body.dark .route .stops button,body.dark .seg,body.dark .biz .av,body.dark .fc .ph{background:#ffffff14}
+  body.dark .sheet .x{background:#ffffff1f}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -265,10 +328,11 @@
   <!-- ===== HOME ===== -->
   <section id="tab-home">
     <header class="top">
-      <img class="logo" src="icon-180.png" alt="">
+      <img class="logo" src="logo.jpg" alt="">
       <div class="tt"><small id="h-hi"></small><h1 id="h-name"></h1></div>
       <button class="thm" id="thm" aria-label="מצב תצוגה – יום / ערב"></button>
     </header>
+    <div class="ustrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <main class="home">
       <button class="hsearch" id="hSearch">🔍 חיפוש עסק, אוכל, סדנה...</button>
       <div class="chips" id="hChips"></div>
@@ -371,11 +435,11 @@
 </div>
 
 <nav class="tabs">
-  <button data-tab="home" class="on"><span class="i">🏠</span>בית</button>
-  <button data-tab="shops"><span class="i">🛍️</span>עסקים</button>
-  <button data-tab="map"><span class="i">🗺️</span>מפה</button>
-  <button data-tab="recs"><span class="i">🎉</span>אירועים</button>
-  <button data-tab="nav"><span class="i">🚗</span>הגעה</button>
+  <button data-tab="home" class="on"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg></span>בית</button>
+  <button data-tab="shops"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>עסקים</button>
+  <button data-tab="map"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>מפה</button>
+  <button data-tab="recs"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>אירועים</button>
+  <button data-tab="nav"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>הגעה</button>
 </nav>
 
 <div class="sheet-bg" id="sheetBg"></div>
@@ -537,7 +601,7 @@ const themeMode = () => localStorage.getItem(THK) || "auto";
 function applyTheme(){
   const m = themeMode(), h = new Date().getHours(), dark = m === "dark" || (m === "auto" && (h >= 18 || h < 6));
   document.body.classList.toggle("dark", dark);
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#14100d" : "#f7f1e8";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#16110D" : "#FFFFFF";
   $("#thm").textContent = m === "auto" ? (dark ? "🌙" : "☀️") : m === "dark" ? "🌙" : "☀️";
   $("#thm").title = m === "auto" ? "אוטומטי" : m === "dark" ? "כהה" : "בהיר";
 }

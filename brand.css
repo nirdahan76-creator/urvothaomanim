@@ -1,0 +1,6 @@
+/* שפת העיצוב של אורוות האומנים – לפי האתר הרשמי (משותף לאפליקציה, לעורך ולדף לעסקים) */
+@import url("fonts/fonts.css");
+:root{--u-gold:#EDA906;--u-sky:#18BFD8;--u-teal:#0B7F92;--u-brown:#715C35;--u-dark:#4E3B2A;--u-ink:#33261A;--u-muted:#6B5A4A;--u-bg:#FAF7F1;--u-line:#EDE4D6;
+  --u-font:"Assistant","Segoe UI",system-ui,-apple-system,Arial,sans-serif;--u-head:"Noto Sans Hebrew","Assistant",system-ui,sans-serif}
+.ustrip{display:flex;height:6px}
+.ustrip i{flex:1}.ustrip i:nth-child(1){background:#EDA906}.ustrip i:nth-child(2){background:#18BFD8}.ustrip i:nth-child(3){background:#715C35}.ustrip i:nth-child(4){background:#4E3B2A}
