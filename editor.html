@@ -70,6 +70,12 @@
   .phlist{display:flex;gap:6px;flex-wrap:wrap}
   .phlist div{position:relative;width:74px;height:56px} .phlist img{width:100%;height:100%;object-fit:cover;border-radius:7px}
   .phlist button{position:absolute;top:2px;left:2px;border:0;border-radius:50%;width:20px;height:20px;background:#000a;color:#fff;font-size:11px;cursor:pointer;padding:0}
+  .rq{border:1.5px solid var(--line);border-radius:11px;padding:9px;margin:8px 0;background:#fff}
+  .rq table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0} .rq td{border-top:1px solid var(--line);padding:4px 3px;vertical-align:top}
+  .rq td:first-child{font-weight:700;white-space:nowrap;color:var(--muted)} .rq .old{color:#9a3b2e;text-decoration:line-through} .rq .nw{color:#1d6b33}
+  .rq .act{display:flex;gap:6px} .rq .act .btn{margin-top:4px}
+  .lk{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--line);font-size:13px} .lk b{flex:1;font-weight:600}
+  .phlist .nwph{outline:2.5px solid #EDA906}
   .phlist .up{display:grid;place-items:center;font-size:12px;background:#eee;border-radius:7px}
   .ev{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#fff}
   .ev.off{opacity:.55} .ev.past{opacity:.5}
@@ -130,7 +136,7 @@
 <div class="main">
   <div id="map" style="position:relative"><div class="banner" id="banner"></div></div>
   <aside>
-    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="evt">🎉 אירועים<span id="iTab"></span></button><button data-tab="club">🎟️ מועדון</button><button data-tab="help">❓ עזרה</button></div>
+    <div class="tabs"><button data-tab="biz" class="on">🛍️ עסקים</button><button data-tab="draw">🖊️ סימונים</button><button data-tab="evt">🎉 אירועים<span id="iTab"></span></button><button data-tab="req">📨 עדכונים<span id="rTab"></span></button><button data-tab="club">🎟️ מועדון</button><button data-tab="help">❓ עזרה</button></div>
 
     <!-- ===== BUSINESSES ===== -->
     <section id="t-biz">
@@ -178,6 +184,32 @@
           <button class="btn alt" type="button" id="fUnplace" hidden>📍 הסרה מהמפה</button>
           <button class="btn red" type="button" id="fDelete" hidden>🗑️ מחיקת העסק</button>
         </form>
+      </div>
+    </section>
+
+
+    <!-- ===== BUSINESS UPDATE REQUESTS ===== -->
+    <section id="t-req" hidden>
+      <div class="card" id="rLogin" hidden>
+        <h2>🔐 חיבור לאזור העסקים</h2>
+        <p class="note">מכניסים פעם אחת בכל מכשיר את סיסמת העורך של אזור העסקים. היא נשמרת רק במכשיר הזה.</p>
+        <input id="rSecret" type="password" autocomplete="off" placeholder="סיסמת העורך">
+        <button class="btn" type="button" id="rSave">חיבור</button>
+        <p class="note" id="rStat"></p>
+      </div>
+      <div id="rMain" hidden>
+        <div class="card">
+          <h2>📨 עדכונים מהעסקים (<span id="rCnt">0</span>) <button class="sm alt" id="rRef" type="button" style="float:left">🔄</button></h2>
+          <p class="note">כשמאשרים, השינויים נכנסים לטיוטה (והתמונות עולות למאגר). הם מגיעים לאפליקציה רק אחרי ☁️ פרסום.</p>
+          <div id="rList"></div>
+        </div>
+        <div class="card">
+          <h2>🔗 קישורים אישיים לעסקים</h2>
+          <p class="note">לכל עסק קישור משלו, שדרכו הוא מעדכן רק את העסק שלו. "קישור חדש" מבטל את הקודם (למשל אם הקישור הגיע למי שלא צריך).</p>
+          <input id="lkQ" type="search" placeholder="🔎 חיפוש עסק…" style="margin-bottom:4px">
+          <div id="lkList"><p class="note">טוען…</p></div>
+          <button class="btn alt" type="button" id="rOff" style="margin-top:12px">ניתוק אזור העסקים מהמכשיר הזה</button>
+        </div>
       </div>
     </section>
 
@@ -338,6 +370,7 @@
 
 <script src="data.js"></script>
 <script src="mapcore.js"></script>
+<script src="supa.js"></script>
 <script src="events.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -406,7 +439,7 @@ function drawBiz(){
 // ---------- tabs ----------
 function showTab(t){
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["biz","draw","evt","club","help"].forEach(x => $("#t-"+x).hidden = x !== t);
+  ["biz","draw","evt","req","club","help"].forEach(x => $("#t-"+x).hidden = x !== t);
 }
 document.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); };
 
@@ -982,7 +1015,113 @@ document.addEventListener("click", e => { if (e.target.closest("[data-place],[da
 setMapSize(localStorage.getItem(MAPK) || "big");
 fillForm(null); refresh(); markDirty(); syncLive(); loadInbox();
 // אם העורך פתוח מזמן (למשל מסך הבית באייפון) – לבדוק אם יש גרסה חדשה של העורך עצמו
-const EDITOR_VER = "2026-12-15b";
+
+// ---------- עדכונים מהעסקים (Supabase: ראו supa.js ו-supabase/setup.sql) ----------
+const RK = "uravot-supa-admin";
+const rSecret = () => localStorage.getItem(RK) || "";
+const updUrl = t => new URL("biz-update.html?k=" + encodeURIComponent(t), location.href.replace(/editor\.html.*$/, "")).href;
+const R_LABELS = { short: "משפט קצר", desc: "תיאור", hours: "שעות", phone: "טלפון", whatsapp: "וואטסאפ", instagram: "אינסטגרם", facebook: "פייסבוק", tiktok: "טיקטוק", link: "אתר", photos: "תמונות" };
+let reqs = [], tokens = {};
+const hoursTxt = h => !h ? "לא קבועות / בתיאום" : h.map((x, i) => `${DAYS[i]} ${x ? x.join("–") : "סגור"}`).join(" · ");
+const fv = (k, v) => k === "hours" ? hoursTxt(v) : k === "photos" ? `${(v || []).length} תמונות` : (v || "—");
+const same = (k, a, b) => k === "hours" ? JSON.stringify(a || null) === JSON.stringify(b || null) : JSON.stringify(a || (k === "photos" ? [] : "")) === JSON.stringify(b || (k === "photos" ? [] : ""));
+const hTxt = x => x ? `\u2066${x[0]}–${x[1]}\u2069` : "סגור";
+function hoursDiff(o, n){
+  if (!o || !n) return `<tr><td>שעות</td><td><div class="old">${esc(o ? "שעות קבועות" : "לא קבועות / בתיאום")}</div><div class="nw">${esc(n ? "שעות קבועות:" : "לא קבועות / בתיאום")}</div>${n ? `<div class="nw">${esc(n.map((x, i) => `${DAYS[i]} ${hTxt(x)}`).join(" · "))}</div>` : ""}</td></tr>`;
+  return DAYS.map((d, i) => JSON.stringify(o[i]) === JSON.stringify(n[i]) ? "" : `<tr><td>שעות ${d}</td><td><span class="old">${esc(hTxt(o[i]))}</span> ← <span class="nw">${esc(hTxt(n[i]))}</span></td></tr>`).join("");
+}
+const phSrc = p => p.startsWith("sb:") ? SupaPhotoUrl(p.slice(3)) : (phCache[p] || p);
+function rUi(){
+  const ok = !!(window.SUPA && SUPA.url), on = ok && !!rSecret();
+  $("#rLogin").hidden = !ok || on; $("#rMain").hidden = !on;
+  if (!ok){ $("#rLogin").hidden = false; $("#rLogin").innerHTML = '<h2>📨 עדכונים מהעסקים</h2><p class="note">האזור עוד לא מחובר ל-Supabase (supa.js ריק).</p>'; }
+}
+async function loadReqs(){
+  if (!(window.SUPA && SUPA.url)) return;
+  try { const n = await SupaRPC("pending_count"); $("#rTab").textContent = n ? ` (${n})` : ""; } catch {}
+  if (!rSecret()) return;
+  try { reqs = await SupaRPC("admin_list", { s: rSecret() }); }
+  catch(e){ if (e.code === "not_admin"){ localStorage.removeItem(RK); rUi(); } $("#rList").innerHTML = `<p class="note">לא ניתן לטעון: ${esc(e.message)}</p>`; return; }
+  $("#rCnt").textContent = reqs.length; $("#rTab").textContent = reqs.length ? ` (${reqs.length})` : "";
+  drawReqs();
+}
+function drawReqs(){
+  $("#rList").innerHTML = reqs.length ? reqs.map((r, i) => {
+    const b = D.BUSINESSES.find(x => x.id === r.biz_id), p = r.payload || {};
+    const rows = Object.keys(R_LABELS).filter(k => k in p && !same(k, b && b[k], p[k]));
+    const phChanged = rows.includes("photos");
+    return `<div class="rq"><b>${esc(b ? b.name : p.name || r.biz_id)}</b> <span class="note">· ${esc(new Date(r.submitted_at).toLocaleString("he-IL", {dateStyle: "short", timeStyle: "short"}))}</span>
+      ${!b ? '<p class="note" style="color:var(--bad)">העסק לא נמצא בטיוטה (נמחק?)</p>' : ""}
+      ${rows.length ? `<table>${rows.filter(k => k !== "photos").map(k => k === "hours" ? hoursDiff(b && b.hours, p.hours) : `<tr><td>${R_LABELS[k]}</td><td><div class="old">${esc(fv(k, b && b[k]))}</div><div class="nw">${esc(fv(k, p[k]))}</div></td></tr>`).join("")}</table>` : '<p class="note">אין שינוי בפרטים.</p>'}
+      ${phChanged ? `<div class="note" style="font-weight:700">תמונות (החדשות מסומנות):</div><div class="phlist">${(p.photos || []).map(x => `<div><img class="${x.startsWith("sb:") ? "nwph" : ""}" src="${esc(phSrc(x))}" alt=""></div>`).join("") || '<span class="note">בלי תמונות</span>'}</div>` : ""}
+      ${p.note ? `<p class="note" style="background:#fff8e1;border-radius:7px;padding:6px;margin:6px 0;color:var(--ink)">💬 ${esc(p.note)}</p>` : ""}
+      <div class="act"><button class="btn" type="button" data-rok="${i}" ${b ? "" : "disabled"}>✔ אישור</button><button class="btn alt" type="button" data-rno="${i}">✖ דחייה</button></div></div>`;
+  }).join("") : '<p class="note">אין כרגע עדכונים שמחכים לאישור.</p>';
+}
+async function approveReq(r, btn){
+  const b = D.BUSINESSES.find(x => x.id === r.biz_id), p = r.payload || {}; if (!b) return;
+  const newPh = (p.photos || []).filter(x => x.startsWith("sb:")), cfg = gh();
+  if (newPh.length && !cfg) return alert("יש בעדכון תמונות חדשות. כדי להעלות אותן לאפליקציה צריך קודם לחבר את העורך (⚙️), כמו לפרסום.");
+  btn.disabled = true; btn.textContent = "⏳";
+  try {
+    const photos = [];
+    for (const x of p.photos || []){
+      if (!x.startsWith("sb:")){ photos.push(x); continue; }
+      const blob = await (await fetch(SupaPhotoUrl(x.slice(3)))).blob();
+      const data = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); });
+      const path = `img/${b.id}-${Date.now().toString(36)}.jpg`;
+      await ghApi({ ...cfg, path }, "PUT", { message: `תמונה מעדכון של ${b.name}`, content: data.split(",")[1], branch: cfg.branch });
+      phCache[path] = data; photos.push(path);
+    }
+    if (!same("hours", b.hours, p.hours)){ b.hours = p.hours || null; delete b.hoursGeneral; delete b.hoursFrom; }
+    for (const k of ["short","desc","phone","whatsapp","instagram","facebook","tiktok","link"]) if (k in p){ if (p[k]) b[k] = p[k]; else if (k === "short" || k === "desc" || k === "phone") b[k] = ""; else delete b[k]; }
+    if ("photos" in p){ if (photos.length) b.photos = photos; else delete b.photos; }
+    b.verified = true;
+    save(); refresh(); if (editing === b.id) fillForm(b);
+    await SupaRPC("admin_resolve", { s: rSecret(), req: r.id, st: "approved", note: null });
+    toast(`✔ ${b.name} עודכן בטיוטה – לחצו ☁️ פרסום`, 3500); loadReqs();
+  } catch(e){ alert("האישור נכשל: " + e.message); btn.disabled = false; btn.textContent = "✔ אישור"; }
+}
+$("#rList").onclick = async e => {
+  const ok = e.target.closest("[data-rok]"), no = e.target.closest("[data-rno]");
+  if (ok) return approveReq(reqs[+ok.dataset.rok], ok);
+  if (no){ const r = reqs[+no.dataset.rno]; const note = prompt("לדחות את העדכון? אפשר לכתוב סיבה (רק לרישום אצלך):", ""); if (note === null) return;
+    try { await SupaRPC("admin_resolve", { s: rSecret(), req: r.id, st: "rejected", note: note || null }); toast("נדחה"); loadReqs(); } catch(err){ alert(err.message); } }
+};
+async function loadTokens(renewIds){
+  try {
+    const ids = renewIds || D.BUSINESSES.map(b => b.id);
+    const rows = await SupaRPC("admin_tokens", { s: rSecret(), ids, renew: !!renewIds });
+    rows.forEach(x => tokens[x.biz_id] = x.token); drawTokens();
+  } catch(e){ $("#lkList").innerHTML = `<p class="note">לא ניתן לטעון קישורים: ${esc(e.message)}</p>`; }
+}
+const waNum = b => { const n = (b.whatsapp || b.phone || "").replace(/\D/g, ""); return /^05\d{8}$/.test(n) ? "972" + n.slice(1) : /^9725\d{8}$/.test(n) ? n : ""; };
+const waText = (b, t) => `שלום, כאן ניר מאפליקציית אורוות האומנים 🐎\nזה הקישור האישי של ${b.name} לעדכון הפרטים באפליקציה – שעות פתיחה, טלפון, תיאור ותמונות:\n${updUrl(t)}\nאחרי השליחה העדכון עובר בדיקה קצרה ומופיע באפליקציה. אפשר לחזור לקישור בכל פעם שמשהו משתנה.`;
+function drawTokens(){
+  const q = ($("#lkQ").value || "").trim();
+  const list = [...D.BUSINESSES].sort((a, b) => a.name.localeCompare(b.name, "he")).filter(b => !q || b.name.includes(q));
+  $("#lkList").innerHTML = list.map(b => { const t = tokens[b.id]; if (!t) return "";
+    const n = waNum(b);
+    return `<div class="lk"><b>${esc(b.name)}</b><button class="sm alt" type="button" data-lcopy="${b.id}">📋</button><a class="sm" style="background:#25D366;color:#06301A;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(waText(b, t))}" title="${n ? "שליחה לעסק בווטסאפ" : "אין מספר נייד – בחרו למי לשלוח"}">💬</a><button class="sm alt" type="button" data-lnew="${b.id}" title="קישור חדש (מבטל את הקודם)">♻️</button></div>`; }).join("") || '<p class="note">לא נמצאו עסקים.</p>';
+}
+$("#lkQ").oninput = drawTokens;
+$("#lkList").onclick = async e => {
+  const c = e.target.closest("[data-lcopy]"), n = e.target.closest("[data-lnew]");
+  if (c){ const b = D.BUSINESSES.find(x => x.id === c.dataset.lcopy); try { await navigator.clipboard.writeText(waText(b, tokens[b.id])); toast("ההודעה עם הקישור הועתקה"); } catch { prompt("העתיקו את הקישור:", updUrl(tokens[b.id])); } }
+  if (n){ const b = D.BUSINESSES.find(x => x.id === n.dataset.lnew); if (!confirm(`ליצור קישור חדש ל"${b.name}"? הקישור הקודם יפסיק לעבוד.`)) return; await loadTokens([b.id]); toast("נוצר קישור חדש"); }
+};
+$("#rSave").onclick = async () => {
+  const s = $("#rSecret").value.trim(); if (!s) return;
+  $("#rStat").textContent = "⏳ בודק…";
+  try { if (!await SupaRPC("admin_check", { s })) return $("#rStat").textContent = "✖ הסיסמה לא נכונה";
+    localStorage.setItem(RK, s); $("#rSecret").value = ""; $("#rStat").textContent = ""; rUi(); loadReqs(); loadTokens(); }
+  catch(e){ $("#rStat").textContent = "✖ " + e.message; }
+};
+$("#rRef").onclick = loadReqs;
+$("#rOff").onclick = () => { if (!confirm("לנתק את אזור העסקים מהמכשיר הזה?")) return; localStorage.removeItem(RK); reqs = []; tokens = {}; rUi(); };
+rUi(); loadReqs(); if (rSecret()) loadTokens();
+
+const EDITOR_VER = "2026-12-17a";
 async function checkEditorVer(){
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
@@ -991,7 +1130,7 @@ async function checkEditorVer(){
   } catch {}
 }
 checkEditorVer();
-document.addEventListener("visibilitychange", () => { if (!document.hidden){ checkEditorVer(); loadInbox(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ checkEditorVer(); loadInbox(); loadReqs(); } });
 setTimeout(() => map.invalidateSize(), 100);
 </script>
 </body>

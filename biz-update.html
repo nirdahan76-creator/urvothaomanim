@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עדכון פרטי העסק · אורוות האומנים</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B7F92">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--u-font);background:var(--u-bg);color:var(--u-ink);line-height:1.55;font-size:17px}
+  header{background:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+  header img{width:42px;height:42px;object-fit:contain;flex:none}
+  header h1{margin:0;font-size:19px;font-family:var(--u-head);font-weight:800;color:var(--u-dark);line-height:1.25}
+  header small{display:block;font-family:var(--u-font);font-weight:600;color:var(--u-muted);font-size:14px}
+  main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
+  .card{background:#fff;border:1.5px solid var(--u-line);border-radius:18px;padding:16px;margin-bottom:14px}
+  h2{font-family:var(--u-head);font-size:18px;color:var(--u-dark);margin:0 0 4px}
+  .note{color:var(--u-muted);font-size:14.5px;margin:2px 0 10px}
+  label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+  label small{font-weight:400;color:var(--u-muted)}
+  input[type=text],input[type=tel],input[type=url],textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #DCCFBC;border-radius:12px;background:#FFFDF9;color:var(--u-ink)}
+  input:focus,textarea:focus{outline:2px solid var(--u-sky);border-color:transparent}
+  textarea{min-height:96px;resize:vertical}
+  .ltr{direction:ltr;text-align:left}
+  .count{float:left;font-weight:400;color:var(--u-muted);font-size:13px}
+  .hrs{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+  .hrs b{font-size:15px;min-width:36px}
+  .hrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .hrow input[type=time]{font:inherit;font-size:15px;padding:7px 6px;border:1.5px solid #DCCFBC;border-radius:10px;background:#FFFDF9;direction:ltr;width:96px}
+  .hrow input[type=time]:disabled{opacity:.35}
+  .hrow .x{font-size:14px;color:var(--u-muted);display:flex;align-items:center;gap:4px;font-weight:600;margin:0}
+  .chk{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;font-weight:600;font-size:15px}
+  .chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--u-teal)}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .sm{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--u-teal);color:var(--u-teal);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}
+  .phs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  .ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#eee}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph button{position:absolute;top:5px;left:5px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:15px;cursor:pointer}
+  .ph .new{position:absolute;bottom:5px;right:5px;background:var(--u-gold);color:var(--u-ink);font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px}
+  .ph.first::after{content:"ראשית";position:absolute;bottom:5px;left:5px;background:#fffd;color:var(--u-dark);font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px}
+  .addph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border:2px dashed #DCCFBC;border-radius:12px;color:var(--u-teal);font-weight:700;cursor:pointer;text-align:center;font-size:15px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;background:var(--u-teal);color:#fff}
+  .btn:disabled{opacity:.6}
+  .btn.wa{background:#25D366;color:#06301A}
+  .msg{text-align:center;padding:30px 10px}
+  .msg .big{font-size:46px}
+  .err{color:#b3261e;font-weight:700;font-size:15px;margin-top:8px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="logo.jpg" alt=""><h1 id="hTitle">עדכון פרטי העסק<small>אפליקציית אורוות האומנים</small></h1></header>
+<div class="ustrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<main>
+  <div id="state" class="card msg"><div class="big">⏳</div><p>טוען…</p></div>
+
+  <form id="f" hidden autocomplete="off" novalidate>
+    <div class="card">
+      <h2>שלום! 👋</h2>
+      <p class="note" style="margin:0">כאן מעדכנים את מה שמבקרים רואים על העסק באפליקציה. אחרי השליחה העדכון עובר בדיקה קצרה ומופיע באפליקציה תוך יום-יומיים. אפשר לשלוח שוב בכל פעם שמשהו משתנה.</p>
+    </div>
+
+    <div class="card">
+      <h2>על העסק</h2>
+      <label>משפט קצר <small>– מופיע ברשימה</small><span class="count" id="cShort"></span></label>
+      <input type="text" name="short" maxlength="80" placeholder="למשל: סטודיו לקרמיקה וסדנאות לכל המשפחה">
+      <label>תיאור מלא<span class="count" id="cDesc"></span></label>
+      <textarea name="desc" maxlength="700" placeholder="מה מחכה למבקרים אצלכם? מה מיוחד? כשרות, נגישות, מתאים לילדים…"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>שעות פתיחה</h2>
+      <div class="chk"><input type="checkbox" id="noHours"><label for="noHours" style="margin:0">אין שעות קבועות / בתיאום מראש</label></div>
+      <div id="hoursBox">
+        <div class="hrs" id="hours"></div>
+        <div class="tools"><button type="button" class="sm" id="copyH">העתקת השעות של יום א׳ לימים א׳–ה׳</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>יצירת קשר</h2>
+      <label>טלפון</label><input type="tel" name="phone" class="ltr" inputmode="tel" placeholder="050-1234567">
+      <label>וואטסאפ להזמנות <small>(אם שונה מהטלפון)</small></label><input type="tel" name="whatsapp" class="ltr" inputmode="tel" placeholder="050-1234567">
+      <label>אינסטגרם</label><input type="url" name="instagram" class="ltr" placeholder="https://instagram.com/…">
+      <label>פייסבוק</label><input type="url" name="facebook" class="ltr" placeholder="https://facebook.com/…">
+      <label>טיקטוק</label><input type="url" name="tiktok" class="ltr" placeholder="https://tiktok.com/@…">
+      <label>אתר / הזמנות / לוח אירועים</label><input type="url" name="link" class="ltr" placeholder="https://…">
+    </div>
+
+    <div class="card">
+      <h2>תמונות</h2>
+      <p class="note">עד 6 תמונות. הראשונה מוצגת ברשימת העסקים. מומלץ: תמונה של המקום מבחוץ, מבפנים ושל מה שמוכרים.</p>
+      <div class="phs" id="phs"></div>
+      <input type="file" id="phFile" accept="image/*" multiple hidden>
+    </div>
+
+    <div class="card">
+      <h2>משהו נוסף?</h2>
+      <label>הערה לעורך האפליקציה <small>(לא מוצגת למבקרים)</small></label>
+      <textarea name="note" maxlength="1000" placeholder="למשל: החלפנו שם, עברנו ליחידה אחרת, סגורים בחנוכה…"></textarea>
+    </div>
+
+    <button class="btn" type="submit" id="send">📨 שליחת העדכון</button>
+    <p class="err" id="err" hidden></p>
+  </form>
+</main>
+<script src="supa.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAYS = ["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","שבת"];
+const CONTACT = "972545403443";
+const token = new URLSearchParams(location.search).get("k") || "";
+let biz = null, photos = []; // photos: {path} קיימת | {blob, url} חדשה
+
+function show(icon, html, wa){
+  $("#f").hidden = true;
+  $("#state").hidden = false;
+  $("#state").innerHTML = `<div class="big">${icon}</div>${html}` + (wa ? `<a class="btn wa" style="margin-top:16px" target="_blank" rel="noopener" href="https://wa.me/${CONTACT}?text=${encodeURIComponent(wa)}">💬 כתבו לנו בווטסאפ</a>` : "");
+}
+
+async function loadData(){
+  const r = await fetch("data.js?t=" + Date.now(), { cache: "no-store" });
+  const w = {}; new Function("window", await r.text())(w); return w;
+}
+
+async function start(){
+  if (!window.SUPA || !SUPA.url) return show("🛠️", "<p>אזור העדכון עוד לא פעיל. נסו שוב בקרוב.</p>");
+  if (!token) return show("🔗", "<p>כדי לעדכן את פרטי העסק צריך את הקישור האישי שנשלח אליכם.</p>", "היי, אשמח לקבל קישור לעדכון פרטי העסק שלי באפליקציית אורוות האומנים");
+  let id, w;
+  try { [id, w] = await Promise.all([SupaRPC("biz_for_token", { t: token }), loadData()]); }
+  catch(e){ return show("📡", `<p>לא הצלחנו לטעון. בדקו את החיבור לאינטרנט ונסו שוב.</p><p class="note">${esc(e.message)}</p>`); }
+  biz = id && (w.BUSINESSES || []).find(b => b.id === id);
+  if (!biz) return show("🔒", "<p>הקישור הזה לא פעיל (אולי הוחלף בקישור חדש).</p>", "היי, הקישור לעדכון פרטי העסק שלי באפליקציית אורוות האומנים לא עובד");
+  document.title = `עדכון: ${biz.name} · אורוות האומנים`;
+  $("#hTitle").innerHTML = `${esc(biz.name)}<small>עדכון פרטי העסק באפליקציית אורוות האומנים</small>`;
+  fill(); $("#state").hidden = true; $("#f").hidden = false;
+}
+
+function fill(){
+  const f = $("#f");
+  for (const k of ["short","desc","phone","whatsapp","instagram","facebook","tiktok","link"]) f[k].value = biz[k] || "";
+  $("#hours").innerHTML = DAYS.map((d, i) => { const h = biz.hours && biz.hours[i];
+    return `<b>${d}</b><div class="hrow"><input type="time" data-o="${i}" value="${h ? h[0] : ""}"> – <input type="time" data-c="${i}" value="${h ? h[1] : ""}">
+      <label class="x"><input type="checkbox" data-closed="${i}" ${biz.hours && !h ? "checked" : ""}> סגור</label></div>`; }).join("");
+  $("#noHours").checked = !biz.hours; $("#hoursBox").hidden = !biz.hours;
+  syncClosed();
+  photos = (biz.photos || []).map(path => ({ path }));
+  drawPhotos(); counts();
+}
+function syncClosed(){ document.querySelectorAll("[data-closed]").forEach(c => { const i = c.dataset.closed;
+  document.querySelectorAll(`[data-o="${i}"],[data-c="${i}"]`).forEach(t => t.disabled = c.checked); }); }
+$("#hours").onchange = e => { if (e.target.dataset.closed !== undefined) syncClosed(); };
+$("#noHours").onchange = () => $("#hoursBox").hidden = $("#noHours").checked;
+$("#copyH").onclick = () => { const o = $('[data-o="0"]').value, c = $('[data-c="0"]').value, cl = $('[data-closed="0"]').checked;
+  for (let i = 1; i < 5; i++){ $(`[data-o="${i}"]`).value = o; $(`[data-c="${i}"]`).value = c; $(`[data-closed="${i}"]`).checked = cl; } syncClosed(); };
+function counts(){ const f = $("#f"); $("#cShort").textContent = `${f.short.value.length}/80`; $("#cDesc").textContent = `${f.desc.value.length}/700`; }
+$("#f").oninput = counts;
+
+function drawPhotos(){
+  $("#phs").innerHTML = photos.map((p, i) => `<div class="ph${i === 0 ? " first" : ""}"><img src="${esc(p.url || p.path)}" alt=""><button type="button" data-del="${i}" aria-label="הסרה">✕</button>${p.blob ? '<span class="new">חדשה</span>' : ""}</div>`).join("") +
+    (photos.length < 6 ? `<label class="addph" for="phFile">📷<br>הוספת תמונות</label>` : "");
+}
+$("#phs").onclick = e => { const d = e.target.closest("[data-del]"); if (d){ const [p] = photos.splice(+d.dataset.del, 1); if (p.url) URL.revokeObjectURL(p.url); drawPhotos(); } };
+function shrink(file, max = 1600){
+  return new Promise((res, rej) => { const img = new Image(); img.onload = () => {
+    const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src); c.toBlob(b => b ? res(b) : rej(new Error("לא ניתן לקרוא את התמונה")), "image/jpeg", .84); };
+    img.onerror = () => rej(new Error("לא ניתן לקרוא את התמונה")); img.src = URL.createObjectURL(file); });
+}
+$("#phFile").onchange = async e => {
+  const files = [...e.target.files].slice(0, 6 - photos.length); e.target.value = "";
+  for (const file of files){ try { const blob = await shrink(file); photos.push({ blob, url: URL.createObjectURL(blob) }); } catch(err){ alert(err.message); } }
+  drawPhotos();
+};
+
+function readHours(){
+  if ($("#noHours").checked) return { hours: null };
+  const out = [];
+  for (let i = 0; i < 7; i++){
+    if ($(`[data-closed="${i}"]`).checked){ out.push(null); continue; }
+    const o = $(`[data-o="${i}"]`).value, c = $(`[data-c="${i}"]`).value;
+    if (!o && !c){ out.push(null); continue; }
+    if (!o || !c) return { bad: `ביום ${DAYS[i]} חסרה שעת ${o ? "סגירה" : "פתיחה"}. אם סגורים – סמנו "סגור".` };
+    out.push([o, c]);
+  }
+  return { hours: out.every(h => !h) ? null : out };
+}
+const url = v => { v = v.trim(); return v && !/^https?:\/\//i.test(v) ? "https://" + v : v; };
+
+$("#f").onsubmit = async e => {
+  e.preventDefault(); const f = e.target, err = $("#err"); err.hidden = true;
+  const h = readHours(); if (h.bad){ err.textContent = h.bad; err.hidden = false; return; }
+  const btn = $("#send"); btn.disabled = true;
+  try {
+    btn.textContent = "⏳ שולח…";
+    const req = await SupaRPC("start_request", { t: token });
+    const out = []; let n = 0;
+    for (const p of photos){
+      if (p.path){ out.push(p.path); continue; }
+      n++; btn.textContent = `⏳ מעלה תמונה ${n}…`;
+      out.push("sb:" + await SupaUpload(`${req}/${n}-${Date.now().toString(36)}.jpg`, p.blob));
+    }
+    const payload = { name: biz.name, short: f.short.value.trim(), desc: f.desc.value.trim(), hours: h.hours,
+      phone: f.phone.value.trim(), whatsapp: f.whatsapp.value.trim(), instagram: url(f.instagram.value), facebook: url(f.facebook.value),
+      tiktok: url(f.tiktok.value), link: url(f.link.value), photos: out, note: f.note.value.trim() };
+    btn.textContent = "⏳ שולח…";
+    await SupaRPC("submit_request", { t: token, req, p: payload });
+    window.scrollTo(0, 0);
+    show("✅", `<h2>תודה! העדכון התקבל</h2><p>הוא יופיע באפליקציה אחרי בדיקה קצרה, בדרך כלל תוך יום-יומיים.<br>אפשר לחזור לקישור הזה ולעדכן שוב בכל זמן.</p>
+      <a class="btn" style="margin-top:16px" href="./">📱 לאפליקציה</a>`);
+  } catch(ex){
+    err.textContent = ex.code === "too_many" ? "נשלחו יותר מדי עדכונים היום. נסו שוב מחר, או כתבו לנו בווטסאפ." : "השליחה נכשלה: " + ex.message + ". נסו שוב.";
+    err.hidden = false; btn.disabled = false; btn.textContent = "📨 שליחת העדכון";
+  }
+};
+start();
+</script>
+</body>
+</html>
