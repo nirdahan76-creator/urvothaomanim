@@ -53,6 +53,12 @@
   .plan small{color:var(--muted);font-size:14px}
   .plan ul{padding:0 18px 0 0;margin:12px 0 0;flex:1;font-size:16px} .plan li{padding:3px 0}
   .plan .cta{margin-top:16px;font-size:16px}
+  .upd{padding:10px 0 46px}
+  .upd-box{background:#E3F7FA;border:2px solid #18BFD8;border-radius:22px;padding:26px 28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .upd-box>div{flex:1;min-width:260px}
+  .upd-box .sub{margin:4px 0 10px}
+  .upd-box ol{margin:0;padding:0 20px 0 0;font-size:17px} .upd-box li{padding:2px 0}
+  .upd-box .note{font-size:15px;color:var(--muted);margin:10px 0 0}
   footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 0 40px}
   @media (max-width:820px){ .hero .wrap,.plans{grid-template-columns:1fr} .hero{padding-top:30px} .phone{max-width:220px} }
 </style>
@@ -72,11 +78,30 @@
       <div class="ctas">
         <a class="cta wa" id="ctaWa" target="_blank" rel="noopener">💬 דברו איתי בווטסאפ</a>
         <a class="cta soft" id="ctaApp" target="_blank" rel="noopener">📱 פתחו את האפליקציה</a>
+        <a class="cta line" href="#update">✏️ עדכון פרטי העסק</a>
       </div>
     </div>
     <div class="phone"><img src="store/sales/s-home.png" alt="דף הבית של האפליקציה"></div>
   </div>
 </header>
+
+<section class="upd" id="update">
+  <div class="wrap">
+    <div class="upd-box">
+      <div>
+        <h2>✏️ כבר מופיעים באפליקציה? עדכנו את הפרטים בעצמכם</h2>
+        <p class="sub">לכל עסק במתחם יש קישור אישי לעדכון שעות פתיחה, טלפון, תיאור ותמונות. בלי סיסמה ובלי הרשמה, ובחינם.</p>
+        <ol>
+          <li>בקשו את הקישור האישי שלכם בווטסאפ.</li>
+          <li>פותחים את הקישור, מעדכנים ושולחים.</li>
+          <li>אחרי בדיקה קצרה העדכון מופיע באפליקציה, בדרך כלל תוך יום-יומיים.</li>
+        </ol>
+        <p class="note">שמרו את הקישור: אפשר לחזור אליו בכל פעם שמשהו משתנה. הוא מעדכן רק את העסק שלכם.</p>
+      </div>
+      <a class="cta wa" data-wa="היי, אשמח לקבל קישור לעדכון פרטי העסק שלי באפליקציית אורוות האומנים. שם העסק: ">💬 שלחו לי קישור לעדכון</a>
+    </div>
+  </div>
+</section>
 
 <section class="plans-s" id="plans">
   <div class="wrap">
