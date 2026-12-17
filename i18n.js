@@ -25,6 +25,7 @@
     "התקינו את האפליקציה למסך הבית – גישה מהירה למפה, לעסקים ולמבצעים.": "Add the app to your home screen – quick access to the map, shops and deals.",
     "התקנה": "Install", "חיפוש: קפה, קרמיקה, מתנה...": "Search: coffee, ceramics, gifts...",
     "חניה בסמוך לכניסה למתחם. בסופי שבוע החניה מתמלאת – מומלץ להגיע מוקדם.": "Parking next to the entrance. It fills up on weekends – come early.",
+    "🏪 יש לכם עסק במתחם?": "🏪 Own a business in the complex?", "עדכון פרטים, שעות ותמונות של העסק – בחינם, בקישור אישי. ויש גם חבילות קידום.": "Update your details, hours and photos for free with a personal link. Promotion packages are available too.", "לבעלי העסקים": "For business owners",
     "לבעלי עסקים במתחם": "For businesses", "מדיניות פרטיות": "Privacy policy",
     "מדריך לא רשמי למבקרים · המידע נאסף ממקורות ציבוריים ועשוי להשתנות ·": "Visitor guide · information is gathered from public sources and may change ·",
     "נראה שאתם רחוקים מהמתחם – לניווט אליו: לשונית \"הגעה\".": "Looks like you're far from the complex – for directions, see the \"Getting here\" tab.",
