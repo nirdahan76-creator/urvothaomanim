@@ -162,6 +162,12 @@
           <div class="chk"><input type="checkbox" name="noHours" id="noHours"><label for="noHours" style="margin:0;color:var(--ink)">שעות הפתיחה לא ידועות</label></div>
           <div id="hoursBox"><label>שעות – למשל 10:00-18:00. ריק = סגור</label><div class="hours" id="hours"></div></div>
           <div class="chk"><input type="checkbox" name="verified" id="verified" checked><label for="verified" style="margin:0;color:var(--ink)">המידע מאומת</label></div>
+          <details class="featbox" id="enBox" style="border-color:#0B7F92;background:#f2fafb"><summary style="color:var(--brand)">🇬🇧 באנגלית (לגרסה האנגלית של האפליקציה)</summary>
+            <label>שם באנגלית</label><input name="nameEn" dir="ltr" placeholder="ריק = השם בעברית">
+            <label>משפט קצר באנגלית</label><input name="shortEn" dir="ltr">
+            <label>תיאור באנגלית</label><textarea name="descEn" dir="ltr"></textarea>
+            <p class="note">נשמר יחד עם העסק, ועולה לאפליקציה ב-☁️ פרסום (בקובץ en.js). שדה ריק = מוצג הטקסט בעברית.</p>
+          </details>
           <details class="featbox" id="cpBox" style="border-color:#c8743a;background:#fff8ef"><summary style="color:var(--brand)">🎟️ קופון / הטבה ודרכון</summary>
             <label>ההטבה (ריק = אין קופון)</label><input name="cpTitle" placeholder="למשל: 10% הנחה / קפה מתנה">
             <label>תנאים</label><input name="cpTerms" placeholder="למשל: בקנייה מעל 50 ₪, לא כולל אלכוהול">
@@ -369,6 +375,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="data.js"></script>
+<script src="en.js"></script>
 <script src="mapcore.js"></script>
 <script src="supa.js"></script>
 <script src="events.js"></script>
@@ -383,6 +390,21 @@ const r6 = n => +(+n).toFixed(6);
 const K = MapCore.KINDS;
 const ORIGINAL = clone({ SITE, CATEGORIES, BUSINESSES, ROUTES, EVENTS, COORDS: window.COORDS || {}, FEATURES: window.FEATURES || [] });
 let D = JSON.parse(localStorage.getItem(KEY) || "null") || clone(ORIGINAL);
+// ---- תרגומים לאנגלית (en.js) – טיוטה נפרדת, כי זה קובץ נפרד במאגר ----
+const ENK = "uravot-editor-en";
+const EN0 = window.EN_DATA || { site: {}, cats: {}, tags: {}, routes: {}, biz: {} };
+let DEN = JSON.parse(localStorage.getItem(ENK) || "null") || clone(EN0);
+if (!DEN.biz) DEN.biz = {};
+const saveEn = () => { localStorage.setItem(ENK, JSON.stringify(DEN)); markDirty(); };
+function exportEn(){
+  return `// =====================================================================
+//  English texts for the app (when the visitor switches to English).
+//  Kept apart from data.js so the editor never overwrites them.
+//  Missing text = the Hebrew is shown instead.
+// =====================================================================
+window.EN_DATA = ${JSON.stringify(DEN, null, 1)};
+`;
+}
 const catOf = id => D.CATEGORIES.find(c => c.id === id) || {icon:"🏷️",label:""};
 const toast = (t, ms) => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), ms || 1900); };
 const save = () => { localStorage.setItem(KEY, JSON.stringify(D)); markDirty(); };
@@ -451,7 +473,7 @@ function drawBizList(){
   const list = D.BUSINESSES.filter(b => !q || b.name.toLowerCase().includes(q) || (b.short || "").toLowerCase().includes(q));
   $("#bizList").innerHTML = (list.length ? "" : `<p class="note">לא נמצא עסק בשם הזה</p>`) + [...list].sort((a,b) => a.name.localeCompare(b.name, "he", { sensitivity: "base", numeric: true })).map(b => `
     <div class="item ${selBiz===b.id?"sel":""}" data-id="${b.id}">
-      <span class="ic">${catOf(b.cat).icon}</span><span class="nm">${b.featured ? "⭐ " : ""}${esc(b.name)}</span>
+      <span class="ic">${catOf(b.cat).icon}</span><span class="nm">${b.featured ? "⭐ " : ""}${esc(b.name)}${DEN.biz[b.id] && DEN.biz[b.id].name ? "" : ' <span class="note" title="אין שם באנגלית">· EN?</span>'}</span>
       ${gps.on ? `<button class="sm here" data-here="${b.id}">📍 כאן</button>` : ""}
       ${placed(b) ? `<span class="st on">📍 במפה</span><button class="sm red" data-unplace="${b.id}" title="הסרה מהמפה">✕ הסרה</button>`
                   : `<button class="sm" data-place="${b.id}">הוספה למפה</button>`}
@@ -537,6 +559,8 @@ function fillForm(b){
   f.featured.checked = !!b?.featured; f.featuredUntil.value = b?.featuredUntil || ""; f.whatsapp.value = b?.whatsapp || "";
   formPhotos = [...(b?.photos || [])]; drawPhotos(); $("#featBox").open = !!b?.featured;
   f.cpTitle.value = b?.coupon?.title || ""; f.cpTerms.value = b?.coupon?.terms || ""; f.cpUntil.value = b?.coupon?.until || ""; f.cpMembers.checked = !!b?.coupon?.members;
+  const en = (b && DEN.biz[b.id]) || {};
+  f.nameEn.value = en.name || ""; f.shortEn.value = en.short || ""; f.descEn.value = en.desc || "";
   f.ppIn.checked = !!(b && pp().codes[b.id]); $("#cpBox").open = !!(b?.coupon || f.ppIn.checked);
 }
 // ---- תמונות לעסק מוביל: מוקטנות במכשיר ועולות לתיקייה img במאגר ----
@@ -583,9 +607,14 @@ $("#f").onsubmit = e => {
     whatsapp: f.whatsapp.value.trim() || undefined, photos: formPhotos.length ? [...formPhotos] : undefined,
     coupon: f.cpTitle.value.trim() ? { title: f.cpTitle.value.trim(), terms: f.cpTerms.value.trim() || undefined, until: f.cpUntil.value || undefined, members: f.cpMembers.checked || undefined } : undefined };
   const ppWant = f.ppIn.checked;
+  const enOf = id => { const e = {}; const n = f.nameEn.value.trim(), sh = f.shortEn.value.trim(), ds = f.descEn.value.trim();
+    if (n) e.name = n; if (sh) e.short = sh; if (ds) e.desc = ds;
+    const before = JSON.stringify(DEN.biz[id] || {});
+    if (Object.keys(e).length) DEN.biz[id] = e; else delete DEN.biz[id];
+    if (JSON.stringify(DEN.biz[id] || {}) !== before) saveEn(); };
   const b = editing && D.BUSINESSES.find(x => x.id === editing);
-  if (b){ if (JSON.stringify(b.hours) !== JSON.stringify(hours)) { delete b.hoursGeneral; delete b.hoursFrom; } Object.assign(b, data); ppSet(b.id, ppWant); save(); refresh(); toast("העסק עודכן"); return; }
-  const id = "b" + Date.now().toString(36); ppSet(id, ppWant);
+  if (b){ if (JSON.stringify(b.hours) !== JSON.stringify(hours)) { delete b.hoursGeneral; delete b.hoursFrom; } Object.assign(b, data); ppSet(b.id, ppWant); enOf(b.id); save(); refresh(); toast("העסק עודכן"); return; }
+  const id = "b" + Date.now().toString(36); ppSet(id, ppWant); enOf(id);
   D.BUSINESSES.push({ id, unit: Math.max(0, ...D.BUSINESSES.map(x => x.unit || 0)) + 1, ...data, source: "עורך המפה" });
   D.COORDS[id] = centerSpot(); save(); selectBiz(id, true); toast("העסק נוסף – גררו את הסיכה למקום");
 };
@@ -593,6 +622,7 @@ $("#fClear").onclick = () => { selBiz = null; fillForm(null); refresh(); };
 $("#fDelete").onclick = () => {
   const b = D.BUSINESSES.find(x => x.id === editing); if (!b || !confirm(`למחוק את "${b.name}"?`)) return;
   D.BUSINESSES = D.BUSINESSES.filter(x => x.id !== b.id); delete D.COORDS[b.id];
+  if (DEN.biz[b.id]){ delete DEN.biz[b.id]; saveEn(); }
   D.ROUTES.forEach(r => r.stops = r.stops.filter(s => s !== b.id));
   selBiz = null; save(); fillForm(null); refresh(); toast("נמחק");
 };
@@ -702,7 +732,7 @@ $("#bSave").onclick = () => {
 $("#bCopy").onclick = async () => { try { await navigator.clipboard.writeText(exportJs()); toast("הקוד הועתק"); } catch { $("#dlgTxt").value = exportJs(); $("#dlg").showModal(); } };
 $("#bReset").onclick = async () => {
   if (!confirm("לבטל את כל השינויים שלא פורסמו ולחזור לגרסה שבאתר?")) return;
-  localStorage.removeItem(KEY); markDirty();
+  localStorage.removeItem(KEY); localStorage.removeItem(ENK); DEN = clone(EN0); markDirty();
   if (gh()){ try { const f = await ghApi(gh(), "GET"); localStorage.setItem(SHAK, f.sha); return loadData(parseData(b64dec(f.content)), "נטענה הגרסה מהאתר"); } catch(e){ toast(e.message, 4000); } }
   loadData(ORIGINAL, "אופס");
 };
@@ -716,7 +746,7 @@ const gh = () => JSON.parse(localStorage.getItem(GHK) || "null");
   const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
   if (repo && !repo.includes(".") && c.owner.toLowerCase() === owner.toLowerCase() && c.repo !== repo){ c.repo = repo; localStorage.setItem(GHK, JSON.stringify(c)); }
 })();
-function markDirty(){ const b = $("#bPub"); if (b) b.classList.toggle("dirty", !!localStorage.getItem(KEY)); }
+function markDirty(){ const b = $("#bPub"); if (b) b.classList.toggle("dirty", !!localStorage.getItem(KEY) || !!localStorage.getItem(ENK)); }
 const b64enc = s => { const u = new TextEncoder().encode(s); let t = ""; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
 function ghMsg(s, j){
@@ -768,6 +798,12 @@ async function publish(){
       res = await put(cur);
     }
     localStorage.setItem(SHAK, res.content.sha); localStorage.removeItem(KEY); markDirty();
+    if (localStorage.getItem(ENK)){
+      const ecfg = { ...cfg, path: "en.js" };
+      let esha; try { esha = (await ghApi(ecfg, "GET")).sha; } catch(e2){ if (e2.status !== 404) throw e2; }
+      await ghApi(ecfg, "PUT", { message: "תרגומים לאנגלית מהעורך – " + new Date().toLocaleString("he-IL"), content: b64enc(exportEn()), branch: cfg.branch, ...(esha ? { sha: esha } : {}) });
+      localStorage.removeItem(ENK); markDirty();
+    }
     toast("✔ פורסם! המבקרים יראו את העדכון תוך כמה דקות", 3500);
   } catch(e){ alert("הפרסום נכשל: " + e.message); }
   finally { btn.disabled = false; btn.textContent = "☁️ פרסום"; }
@@ -1121,7 +1157,7 @@ $("#rRef").onclick = loadReqs;
 $("#rOff").onclick = () => { if (!confirm("לנתק את אזור העסקים מהמכשיר הזה?")) return; localStorage.removeItem(RK); reqs = []; tokens = {}; rUi(); };
 rUi(); loadReqs(); if (rSecret()) loadTokens();
 
-const EDITOR_VER = "2026-12-17a";
+const EDITOR_VER = "2026-12-17b";
 async function checkEditorVer(){
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
