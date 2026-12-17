@@ -55,7 +55,7 @@
   main{padding:16px}
   h2{font-size:20px;margin:22px 0 10px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:right;cursor:pointer;
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:start;cursor:pointer;
     display:flex;flex-direction:column;gap:4px;min-height:92px}
   .tile .ic{font-size:26px}
   .tile b{font-size:16px}
@@ -208,14 +208,16 @@
   /* ===== בית: כותרת, חיפוש ואריחים (בנטו) ===== */
   header.top{display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 16px 2px}
   .top .tt{flex:1;min-width:0} .top small{color:var(--muted);font-size:14px}
+  html[lang=en] .top h1{font-size:23px}
   .top h1{margin:0;font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.3px}
   .top .logo{width:44px;height:44px;border-radius:14px;flex:none}
+  .thm.lang{font-size:14px;font-weight:800;font-family:var(--u-font);color:var(--ink)}
   .thm{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--field);font-size:19px;cursor:pointer;flex:none}
   main.home{padding-top:10px}
-  .hsearch{display:block;width:100%;text-align:right;border:1px solid var(--line);background:var(--field);border-radius:16px;padding:13px 16px;color:var(--muted);font-size:15.5px;cursor:text}
+  .hsearch{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--field);border-radius:16px;padding:13px 16px;color:var(--muted);font-size:15.5px;cursor:text}
   main.home .chips{margin:0 -16px;padding:12px 16px 2px}
   .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-  .bt{border:0;border-radius:24px;padding:16px;text-align:right;position:relative;overflow:hidden;cursor:pointer;font:inherit;color:inherit;
+  .bt{border:0;border-radius:24px;padding:16px;text-align:start;position:relative;overflow:hidden;cursor:pointer;font:inherit;color:inherit;
     display:flex;flex-direction:column;text-decoration:none;min-height:100px;line-height:1.35}
   .bt b{font-size:17px} .bt small{font-size:13px;opacity:.85}
   .bt .em{position:absolute;left:14px;top:12px;font-size:26px}
@@ -234,7 +236,7 @@
   .bt.sh{background:#dcf5e5;color:#1d6b3e} body.dark .bt.sh{background:#123222;color:#7fdc9d}
   .hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x proximity}
   .hs::-webkit-scrollbar{display:none}
-  .fc{flex:none;width:152px;border:1.5px solid #d9a441;background:var(--card);border-radius:20px;padding:8px 8px 10px;text-align:right;cursor:pointer;font:inherit;color:inherit;scroll-snap-align:start}
+  .fc{flex:none;width:152px;border:1.5px solid #d9a441;background:var(--card);border-radius:20px;padding:8px 8px 10px;text-align:start;cursor:pointer;font:inherit;color:inherit;scroll-snap-align:start}
   .fc .ph{height:96px;border-radius:14px;background:#f1e3d0;display:grid;place-items:center;font-size:40px;overflow:hidden;margin-bottom:8px}
   .fc .ph img{width:100%;height:100%;object-fit:cover}
   .fc b{display:block;font-size:15px} .fc small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -333,6 +335,7 @@
     <header class="top">
       <img class="logo" src="logo.jpg" alt="">
       <div class="tt"><small id="h-hi"></small><h1 id="h-name"></h1></div>
+      <button class="thm lang" id="langBtn" aria-label="Language / שפה"></button>
       <button class="thm" id="thm" aria-label="מצב תצוגה – יום / ערב"></button>
     </header>
     <div class="ustrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -460,31 +463,36 @@
 <script src="data.js"></script>
 <script src="events.js"></script>
 <script src="mapcore.js"></script>
+<script src="en.js"></script>
+<script src="i18n.js"></script>
 <script>
 const S = window.SITE, B = window.BUSINESSES, C = window.CATEGORIES;
 const $ = s => document.querySelector(s);
+translateStatic(document.body);
+$("#langBtn").textContent = APP_LANG === "en" ? "עב" : "EN";
+$("#langBtn").onclick = () => setLang(APP_LANG === "en" ? "he" : "en");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const catOf = id => C.find(c => c.id === id) || {icon:"🏷️",label:""};
 const byId = id => B.find(b => b.id === id);
-const byName = (a, b) => a.name.localeCompare(b.name, "he", { sensitivity: "base", numeric: true });
+const byName = (a, b) => a.name.localeCompare(b.name, APP_LANG, { sensitivity: "base", numeric: true });
 B.sort(byName);   // כל הרשימות באפליקציה לפי א-ב
-const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const DAYS = APP_LANG === "en" ? ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"] : ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 
 // ---- open/closed ----
 const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
 function openState(b, now = new Date()){
-  if (!b.hours) return {open:null, text:"שעות לא ידועות"};
+  if (!b.hours) return {open:null, text:T("שעות לא ידועות")};
   const d = now.getDay(), m = now.getHours()*60 + now.getMinutes();
   const today = b.hours[d];
   if (today){
     const o = toMin(today[0]); let c = toMin(today[1]); if (c <= o) c += 1440;
-    if (m >= o && m < c) return {open:true, text:`פתוח עד ${today[1]}`};
+    if (m >= o && m < c) return {open:true, text:T("פתוח עד {0}", today[1])};
   }
   const y = b.hours[(d+6)%7]; // after midnight from yesterday
-  if (y){ const o=toMin(y[0]), c=toMin(y[1]); if (c<=o && m < c) return {open:true, text:`פתוח עד ${y[1]}`}; }
-  if (today && m < toMin(today[0])) return {open:false, text:`נפתח ב-${today[0]}`};
-  for (let i=1;i<=7;i++){ const h = b.hours[(d+i)%7]; if (h) return {open:false, text:`נפתח ב${i===1?"מחר":"יום "+DAYS[(d+i)%7]} ${h[0]}`}; }
-  return {open:false, text:"סגור"};
+  if (y){ const o=toMin(y[0]), c=toMin(y[1]); if (c<=o && m < c) return {open:true, text:T("פתוח עד {0}", y[1])}; }
+  if (today && m < toMin(today[0])) return {open:false, text:T("נפתח ב-{0}", today[0])};
+  for (let i=1;i<=7;i++){ const h = b.hours[(d+i)%7]; if (h) return {open:false, text:i===1 ? T("נפתח מחר ב-{0}", h[0]) : T("נפתח ביום {0} ב-{1}", DAYS[(d+i)%7], h[0])}; }
+  return {open:false, text:T("סגור")};
 }
 
 // ---- עסקים מובילים (מקודמים בתשלום): featured + תאריך סיום אופציונלי ----
@@ -501,7 +509,7 @@ if (STATS_ID && !localStorage.getItem("uravot-nostats") && location.hostname.end
   const sc = document.createElement("script"); sc.defer = true; sc.src = "https://cloud.umami.is/script.js";
   sc.dataset.websiteId = STATS_ID; sc.dataset.doNotTrack = "true"; document.head.appendChild(sc);
 }
-function track(name, b){ try { if (window.umami) umami.track(name, b ? { "עסק": b.name, "מוביל": isFeat(b) ? "כן" : "לא" } : undefined); } catch {} }
+function track(name, b){ try { if (window.umami) umami.track(name, b ? { "עסק": b._heName || b.name, "מוביל": isFeat(b) ? "כן" : "לא" } : undefined); } catch {} }
 
 // ---- favorites ----
 const FKEY = "uravot-favs";
@@ -514,8 +522,8 @@ function bizRow(b){
   return `<div class="card biz ${f?"feat":""}" data-biz="${b.id}">
     <div class="av">${f && b.photos?.length ? `<img src="${esc(b.photos[0])}" alt="" loading="lazy">` : c.icon}</div>
     <div class="t"><b>${esc(b.name)}</b><small>${esc(b.short)}</small>
-      ${f?'<span class="badge feat">⭐ מוביל</span> ':""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span>${b.verified===false?' <span class="badge unk">לאימות</span>':""} <span class="unitno">· יחידה ${b.unit}</span></div>
-    <button class="fav" data-fav="${b.id}" aria-label="מועדף">${favs.has(b.id)?"❤️":"🤍"}</button>
+      ${f?`<span class="badge feat">⭐ ${T("מוביל")}</span> `:""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span>${b.verified===false?` <span class="badge unk">${T("לאימות")}</span>`:""} <span class="unitno">· ${T("יחידה {0}", b.unit)}</span></div>
+    <button class="fav" data-fav="${b.id}" aria-label="${T("מועדף")}">${favs.has(b.id)?"❤️":"🤍"}</button>
   </div>`;
 }
 
@@ -523,12 +531,12 @@ let cat = "all";
 function renderList(){
   const q = $("#q").value.trim();
   const items = B.filter(b => cat==="all" ? true : cat==="fav" ? favs.has(b.id) : cat==="open" ? openState(b).open===true : b.cat===cat)
-    .filter(b => !q || [b.name,b.short,b.desc,catOf(b.cat).label,...(b.tags||[])].join(" ").includes(q))
+    .filter(b => !q || [b.name,b.short,b.desc,catOf(b.cat).label,...(b.tags||[]),...(b._he ? [b._he.name,b._he.short,b._he.desc,...(b._he.tags||[])] : [])].join(" ").toLowerCase().includes(q.toLowerCase()))
     .sort((a,b) => isFeat(b) - isFeat(a) || (isFeat(a) ? byFeat(a, b) : byName(a, b)));   // מובילים קודם (אקראי), והשאר לפי א-ב
-  $("#list").innerHTML = items.length ? items.map(bizRow).join("") : `<div class="empty">לא נמצאו עסקים</div>`;
+  $("#list").innerHTML = items.length ? items.map(bizRow).join("") : `<div class="empty">${T("לא נמצאו עסקים")}</div>`;
 }
 function renderChips(){
-  const all = [{id:"all",label:"הכול",icon:""},{id:"open",label:"פתוח עכשיו",icon:"🟢"},{id:"fav",label:"מועדפים",icon:"❤️"},...C];
+  const all = [{id:"all",label:T("הכול"),icon:""},{id:"open",label:T("פתוח עכשיו"),icon:"🟢"},{id:"fav",label:T("מועדפים"),icon:"❤️"},...C];
   $("#chips").innerHTML = all.map(c => `<button class="chip ${cat===c.id?"on":""}" data-cat="${c.id}">${c.icon} ${c.label}</button>`).join("");
 }
 
@@ -536,7 +544,7 @@ function renderLegend(){
   const C2 = window.COORDS || {};
   $("#legend").innerHTML = B.map(b =>
     `<div data-biz="${b.id}"><b>${catOf(b.cat).icon}</b>${esc(b.name)}${C2[b.id]?" 📍":""}</div>`).join("") +
-    `<div style="grid-column:1/-1;color:var(--muted);font-size:12px;margin-top:4px">📍 = מסומן על המפה</div>`;
+    `<div style="grid-column:1/-1;color:var(--muted);font-size:12px;margin-top:4px">📍 = ${T("מסומן על המפה")}</div>`;
 }
 
 function routeCard(r){
@@ -548,22 +556,22 @@ function routeCard(r){
 // אירועים: חד-פעמיים נעלמים לבד אחרי התאריך (EventsCore ב-events.js)
 const EV = window.EventsCore;
 const evtCard = (e, opt = {}) => { const b = e.biz && byId(e.biz);
-  return `<div class="card evt ${opt.now?"now":""}"><div class="d">${esc(e.date || EV.whenText({...e, time:""}))}${e.time && !e.date ? `<div dir="ltr" style="text-align:right">${esc(e.time + (e.end ? "–" + e.end : ""))}</div>` : ""}</div><div style="min-width:0"><b>${esc(e.title)}</b>${e.text?`<div style="font-size:14px">${esc(e.text)}</div>`:""}
-    ${b || e.link ? `<div class="eb">${b && !opt.noBiz ? `<button data-biz="${b.id}">${catOf(b.cat).icon} ${esc(b.name)}</button>` : ""}${e.link ? `<a href="${esc(e.link)}" data-t="קישור לאירוע" ${b ? `data-tb="${b.id}"` : ""} target="_blank" rel="noopener">🎟️ פרטים וכרטיסים</a>` : ""}</div>` : ""}</div></div>`; };
+  return `<div class="card evt ${opt.now?"now":""}"><div class="d">${esc(e.date || EV.whenText({...e, time:""}))}${e.time && !e.date ? `<div dir="ltr" style="text-align:${APP_LANG === "en" ? "left" : "right"}">${esc(e.time + (e.end ? "–" + e.end : ""))}</div>` : ""}</div><div style="min-width:0"><b dir="auto" style="display:block">${esc(e.title)}</b>${e.text?`<div dir="auto" style="font-size:14px">${esc(e.text)}</div>`:""}
+    ${b || e.link ? `<div class="eb">${b && !opt.noBiz ? `<button data-biz="${b.id}">${catOf(b.cat).icon} ${esc(b.name)}</button>` : ""}${e.link ? `<a href="${esc(e.link)}" data-t="קישור לאירוע" ${b ? `data-tb="${b.id}"` : ""} target="_blank" rel="noopener">🎟️ ${T("פרטים וכרטיסים")}</a>` : ""}</div>` : ""}</div></div>`; };
 function renderEvents(){
   const all = window.EVENTS || [], up = EV.upcoming(all), td = EV.today(all);
   $("#events").innerHTML = (up.one.length ? up.one.map(e => evtCard(e)).join("") : "") +
-    (up.rec.length ? (up.one.length ? `<div class="subh">קבוע במתחם</div>` : "") + up.rec.map(e => evtCard(e)).join("") : "") ||
-    `<div class="card empty">אין כרגע אירועים מתוכננים</div>`;
-  if (td.length){ $("#homeEvtH").textContent = "🎉 היום במתחם"; $("#homeEvents").innerHTML = td.slice(0,4).map(e => evtCard(e,{now:1})).join("") + (td.length>4?`<button class="btn alt" data-go="recs">לכל ${td.length} האירועים היום</button>`:""); }
-  else { const nx = [...up.one, ...up.rec].slice(0,3); $("#homeEvtH").textContent = "מה קורה במתחם"; $("#homeEvents").innerHTML = nx.map(e => evtCard(e)).join("") || `<div class="card empty">אין כרגע אירועים מתוכננים</div>`; }
+    (up.rec.length ? (up.one.length ? `<div class="subh">${T("קבוע במתחם")}</div>` : "") + up.rec.map(e => evtCard(e)).join("") : "") ||
+    `<div class="card empty">${T("אין כרגע אירועים מתוכננים")}</div>`;
+  if (td.length){ $("#homeEvtH").textContent = "🎉 " + T("היום במתחם"); $("#homeEvents").innerHTML = td.slice(0,4).map(e => evtCard(e,{now:1})).join("") + (td.length>4?`<button class="btn alt" data-go="recs">${T("לכל {0} האירועים היום", td.length)}</button>`:""); }
+  else { const nx = [...up.one, ...up.rec].slice(0,3); $("#homeEvtH").textContent = T("מה קורה במתחם"); $("#homeEvents").innerHTML = nx.map(e => evtCard(e)).join("") || `<div class="card empty">${T("אין כרגע אירועים מתוכננים")}</div>`; }
 }
 const bizEvents = id => { const up = EV.upcoming((window.EVENTS || []).filter(e => e.biz === id)); return [...up.one, ...up.rec].slice(0,3); };
 
 // ---- בית: אריחים ----
-const MON = ["ינו׳","פבר׳","מרץ","אפר׳","מאי","יוני","יולי","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"];
-const greet = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "בוקר טוב" : h < 17 && h >= 12 ? "צהריים טובים" : h >= 17 && h < 22 ? "ערב טוב" : "לילה טוב"; };
-const shareUrl = () => "https://wa.me/?text=" + encodeURIComponent(`${S.name} 🐎 – כל העסקים, מפה, שעות פתיחה ואירועים במתחם:\n${new URL("./", location.href).href}`);
+const MON = APP_LANG === "en" ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] : ["ינו׳","פבר׳","מרץ","אפר׳","מאי","יוני","יולי","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"];
+const greet = () => { const h = new Date().getHours(); return T(h >= 5 && h < 12 ? "בוקר טוב" : h < 17 && h >= 12 ? "צהריים טובים" : h >= 17 && h < 22 ? "ערב טוב" : "לילה טוב"); };
+const shareUrl = () => "https://wa.me/?text=" + encodeURIComponent(`${S.name} 🐎 – ${T("כל העסקים, מפה, שעות פתיחה ואירועים במתחם:")}\n${new URL("./", location.href).href}`);
 // תצוגה מקדימה של המפה: 3x3 אריחי לוויין סביב המתחם (בלי לטעון את ספריית המפה)
 function mapPreview(){
   const z = 17, k = 1.4, n = 2 ** z, la = S.lat * Math.PI / 180;
@@ -582,28 +590,28 @@ function evTile(){
   if (!e) return "";
   const isT = td.includes(e), d = isT ? now : EV.nextDate(e), b = e.biz && byId(e.biz);
   const line = [b && b.name, e.time && (e.time + (e.end ? "–" + e.end : ""))].filter(Boolean).join(" · ") || EV.whenText(e);
-  return `<button class="bt ev" data-go="recs"><span class="tag">🎉 ${isT ? "היום במתחם" + (td.length > 1 ? ` · ועוד ${td.length - 1}` : "") : "האירוע הבא"}</span>
-    <div class="dt">${d ? `<b>${isT ? "היום" : d.getDate()}</b><small>${isT ? EV.DN[d.getDay()] : MON[d.getMonth()] + " · " + EV.DN[d.getDay()].slice(0, 1) + "׳"}</small>` : "<b>🎉</b>"}</div>
-    <div class="ttl">${esc(e.title)}</div><small>${esc(line)}</small></button>`;
+  return `<button class="bt ev" data-go="recs"><span class="tag">🎉 ${isT ? T("היום במתחם") + (td.length > 1 ? " · " + T("ועוד {0}", td.length - 1) : "") : T("האירוע הבא")}</span>
+    <div class="dt">${d ? `<b>${isT ? T("היום") : d.getDate()}</b><small>${isT ? EV.dn(d.getDay()) : MON[d.getMonth()] + " · " + EV.dn(d.getDay(), 1)}</small>` : "<b>🎉</b>"}</div>
+    <div class="ttl" dir="auto">${esc(e.title)}</div><small>${esc(line)}</small></button>`;
 }
 function renderBento(){
   const open = B.filter(b => openState(b).open === true).sort((a, b) => isFeat(b) - isFeat(a) || byName(a, b)), cps = B.filter(cpnValid);
   const opT = open.length
-    ? `<button class="bt op" data-hcat="open"><span class="n">${open.length}</span><b style="font-size:15px">פתוחים עכשיו</b><ul>${open.slice(0, 3).map(b => `<li>● ${esc(b.name)}</li>`).join("")}</ul></button>`
-    : `<button class="bt op" data-go="shops"><span class="em">🌙</span><b style="margin-top:34px">המתחם סגור כרגע</b><small>${esc(S.generalHours || "")}</small></button>`;
+    ? `<button class="bt op" data-hcat="open"><span class="n">${open.length}</span><b style="font-size:15px">${T("פתוחים עכשיו")}</b><ul>${open.slice(0, 3).map(b => `<li>● ${esc(b.name)}</li>`).join("")}</ul></button>`
+    : `<button class="bt op" data-go="shops"><span class="em">🌙</span><b style="margin-top:34px">${T("המתחם סגור כרגע")}</b><small>${esc(S.generalHours || "")}</small></button>`;
   const cpT = cps.length
-    ? `<button class="bt cp" data-go="recs"><span class="em">🎟️</span><b style="margin-top:30px">${cps.length === 1 ? "הטבה אחת" : cps.length + " הטבות"}</b><small>רק באפליקציה</small></button>`
-    : `<a class="bt sh" href="${esc(shareUrl())}" target="_blank" rel="noopener" data-t="שיתוף האפליקציה"><span class="em">💬</span><b style="margin-top:30px">שתפו חברים</b><small>בווטסאפ</small></a>`;
+    ? `<button class="bt cp" data-go="recs"><span class="em">🎟️</span><b style="margin-top:30px">${cps.length === 1 ? T("הטבה אחת") : T("{0} הטבות", cps.length)}</b><small>${T("רק באפליקציה")}</small></button>`
+    : `<a class="bt sh" href="${esc(shareUrl())}" target="_blank" rel="noopener" data-t="שיתוף האפליקציה"><span class="em">💬</span><b style="margin-top:30px">${T("שתפו חברים")}</b><small>${T("בווטסאפ")}</small></a>`;
   $("#bento").innerHTML = evTile() + opT +
-    `<button class="bt mp" data-go="map" style="${mapPreview()}" aria-label="מפת המתחם"><span class="pinc">${'<div class="pin"><span>🐎</span></div>'}</span><span class="lb">🗺️ מפת המתחם</span></button>` +
-    cpT + `<button class="bt nv" data-go="nav"><span class="em">🚗</span><b style="margin-top:30px">איך מגיעים</b><small>וייז, גוגל, רכבת וחניה</small></button>`;
+    `<button class="bt mp" data-go="map" style="${mapPreview()}" aria-label="${T("מפת המתחם")}"><span class="pinc">${'<div class="pin"><span>🐎</span></div>'}</span><span class="lb">🗺️ ${T("מפת המתחם")}</span></button>` +
+    cpT + `<button class="bt nv" data-go="nav"><span class="em">🚗</span><b style="margin-top:30px">${T("איך מגיעים")}</b><small>${T("וייז, גוגל, רכבת וחניה")}</small></button>`;
   $("#shareWa").hidden = !cps.length;   // בלי הטבות – אריח השיתוף כבר בבנטו
   $("#hChips").innerHTML = C.filter(c => B.some(b => b.cat === c.id)).map(c => `<button class="chip" data-hcat="${c.id}">${c.icon} ${c.label}</button>`).join("");
   $("#h-hi").textContent = `${greet()} · ${S.subtitle || ""}`;
 }
 const featCard = b => { const st = openState(b), c = catOf(b.cat);
   return `<button class="fc" data-biz="${b.id}"><div class="ph">${b.photos?.length ? `<img src="${esc(b.photos[0])}" alt="" loading="lazy">` : c.icon}</div>
-    <b>${esc(b.name)}</b><small>${esc(b.short)}</small><span class="st ${st.open ? "o" : ""}">${st.open === null ? "⭐ מוביל" : (st.open ? "● " : "") + st.text}</span></button>`; };
+    <b>${esc(b.name)}</b><small>${esc(b.short)}</small><span class="st ${st.open ? "o" : ""}">${st.open === null ? "⭐ " + T("מוביל") : (st.open ? "● " : "") + st.text}</span></button>`; };
 
 // ---- מצב ערב: אוטומטי (כהה מ-18:00 עד 6:00) / בהיר / כהה ----
 const THK = "uravot-theme";
@@ -613,12 +621,12 @@ function applyTheme(){
   document.body.classList.toggle("dark", dark);
   document.querySelector('meta[name="theme-color"]').content = dark ? "#16110D" : "#FFFFFF";
   $("#thm").textContent = m === "auto" ? (dark ? "🌙" : "☀️") : m === "dark" ? "🌙" : "☀️";
-  $("#thm").title = m === "auto" ? "אוטומטי" : m === "dark" ? "כהה" : "בהיר";
+  $("#thm").title = T(m === "auto" ? "אוטומטי" : m === "dark" ? "כהה" : "בהיר");
 }
 let toastT;
 function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2200); }
 $("#thm").onclick = () => { const n = { auto: "light", light: "dark", dark: "auto" }[themeMode()]; localStorage.setItem(THK, n); applyTheme();
-  toast(n === "auto" ? "🌓 אוטומטי: כהה בערב (18:00–6:00)" : n === "dark" ? "🌙 תמיד כהה" : "☀️ תמיד בהיר"); };
+  toast(T(n === "auto" ? "🌓 אוטומטי: כהה בערב (18:00–6:00)" : n === "dark" ? "🌙 תמיד כהה" : "☀️ תמיד בהיר")); };
 
 function renderAll(){
   applyTheme();
@@ -630,7 +638,7 @@ function renderAll(){
   $("#routes").innerHTML = ROUTES.map(routeCard).join("");
   renderEvents();
   const f = B.filter(b => favs.has(b.id));
-  $("#favs").innerHTML = f.length ? f.map(bizRow).join("") : `<div class="card empty">לחצו על 🤍 ליד עסק כדי לשמור אותו כאן</div>`;
+  $("#favs").innerHTML = f.length ? f.map(bizRow).join("") : `<div class="card empty">${T("לחצו על 🤍 ליד עסק כדי לשמור אותו כאן")}</div>`;
 }
 
 
@@ -640,14 +648,14 @@ let mapCat = "all";
 const mapShow = b => mapCat === "all" || (mapCat === "open" ? openState(b).open === true : b.cat === mapCat);
 function renderMapChips(){
   const cs = C.filter(c => B.some(b => b.cat === c.id && COORDS[b.id]));
-  $("#mapChips").innerHTML = [{id:"all",label:"הכול",icon:""},{id:"open",label:"פתוח עכשיו",icon:"🟢"},...cs]
+  $("#mapChips").innerHTML = [{id:"all",label:T("הכול"),icon:""},{id:"open",label:T("פתוח עכשיו"),icon:"🟢"},...cs]
     .map(c => `<button class="chip ${mapCat===c.id?"on":""}" data-mcat="${c.id}">${c.icon} ${c.label}</button>`).join("");
 }
 function setMapCat(id){
   mapCat = id; renderMapChips(); initMap(); drawBizPins();
   const vis = B.filter(b => COORDS[b.id] && mapShow(b));
   $("#mapNone").hidden = !!vis.length || id === "all";
-  $("#mapNone").textContent = id === "open" ? "כרגע אין עסקים פתוחים שמסומנים במפה." : "אין עסקים מהסוג הזה שמסומנים במפה.";
+  $("#mapNone").textContent = T(id === "open" ? "כרגע אין עסקים פתוחים שמסומנים במפה." : "אין עסקים מהסוג הזה שמסומנים במפה.");
   if (id !== "all" && vis.length) lmap.fitBounds(L.latLngBounds(vis.map(b => COORDS[b.id])).pad(0.25), { maxZoom: 19 });
 }
 let featLayer = null, bizMarkers = {}, lmap = null, bizLayer = null, satLayer = null, streetLayer = null, satOn = true, hlId = null;
@@ -704,9 +712,9 @@ $("#btnCenter").onclick = () => lmap && lmap.setView([S.lat, S.lng], 18);
 // לחיצה נוספת מחזירה אליכם, ולחיצה בזמן מעקב מכבה. המעקב נעצר כשיוצאים מהמפה או מהאפליקציה (חיסכון בסוללה)
 const me = { on: false, follow: false, watch: null, dot: null, ring: null, fix: null };
 function meBtn(){ const b = $("#btnMe"); b.classList.toggle("live", me.on);
-  b.textContent = !me.on ? "📍 איפה אני?" : me.follow ? "📍 עוקב אחריכם · כיבוי" : "📍 חזרה למיקום שלי"; }
+  b.textContent = T(!me.on ? "📍 איפה אני?" : me.follow ? "📍 עוקב אחריכם · כיבוי" : "📍 חזרה למיקום שלי"); }
 function meStart(){
-  if (!navigator.geolocation) return alert("המכשיר לא תומך באיתור מיקום");
+  if (!navigator.geolocation) return alert(T("המכשיר לא תומך באיתור מיקום"));
   if (me.watch != null) return;
   me.watch = navigator.geolocation.watchPosition(p => {
     const ll = [p.coords.latitude, p.coords.longitude], acc = p.coords.accuracy || 0, first = !me.fix;
@@ -721,8 +729,8 @@ function meStart(){
       lmap.setView(ll, Math.max(lmap.getZoom(), 18));
     } else if (me.follow) lmap.panTo(ll, { animate: true });
   }, err => {
-    if (err.code === 1){ meStop(); alert("אין הרשאת מיקום. אפשר להפעיל אותה בהגדרות הטלפון ← ספארי/כרום ← מיקום."); }
-    else if (!me.fix) $("#btnMe").textContent = "📍 מחפש מיקום…";
+    if (err.code === 1){ meStop(); alert(T("אין הרשאת מיקום. אפשר להפעיל אותה בהגדרות הטלפון ← ספארי/כרום ← מיקום.")); }
+    else if (!me.fix) $("#btnMe").textContent = T("📍 מחפש מיקום…");
   }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
 }
 function mePause(){ if (me.watch != null){ navigator.geolocation.clearWatch(me.watch); me.watch = null; } }
@@ -744,23 +752,23 @@ function openBiz(id){
   const wa = f && b.whatsapp ? "https://wa.me/" + b.whatsapp.replace(/\D/g, "").replace(/^0/, "972") : "";
   $("#sheetBody").innerHTML = `
     <div style="display:flex;gap:12px;align-items:center"><div class="biz"><div class="av">${c.icon}</div></div>
-      <div><h3>${esc(b.name)}</h3><div style="color:var(--muted);font-size:14px">${c.label} · יחידה ${b.unit}</div></div></div>
+      <div><h3>${esc(b.name)}</h3><div style="color:var(--muted);font-size:14px">${c.label} · ${T("יחידה {0}", b.unit)}</div></div></div>
     ${f && b.photos?.length ? `<div class="gal">${b.photos.map(p => `<img src="${esc(p)}" alt="${esc(b.name)}" loading="lazy">`).join("")}</div>` : ""}
-    <p>${f?'<span class="badge feat">⭐ עסק מוביל</span> ':""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span></p>
+    <p>${f?`<span class="badge feat">⭐ ${T("עסק מוביל")}</span> `:""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span></p>
     <p>${esc(b.desc)}</p>
     ${cpnValid(b) ? cpnCard(b, true) : ""}
-    ${ppOn() && PP.codes[b.id] ? `<p style="font-size:14px">🐎 משתתף ב<a href="#" data-pp="1">דרכון האורוות</a> – ${ppState().stamps[b.id] ? "✓ יש לכם חותמת מכאן" : "בקשו בקופה לסרוק את קוד החותמת"}</p>` : ""}
-    ${(ev => ev.length ? `<b>🎉 אירועים קרובים</b>${ev.map(e => evtCard(e,{noBiz:1})).join("")}` : "")(bizEvents(b.id))}
+    ${ppOn() && PP.codes[b.id] ? `<p style="font-size:14px">🐎 ${T("משתתף ב")}<a href="#" data-pp="1">${T("דרכון האורוות")}</a> – ${T(ppState().stamps[b.id] ? "✓ יש לכם חותמת מכאן" : "בקשו בקופה לסרוק את קוד החותמת")}</p>` : ""}
+    ${(ev => ev.length ? `<b>🎉 ${T("אירועים קרובים")}</b>${ev.map(e => evtCard(e,{noBiz:1})).join("")}` : "")(bizEvents(b.id))}
     ${b.tags?.length?`<div class="tags">${b.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
-    ${b.hours?`<b>שעות פתיחה</b>
-    <table class="hrs">${b.hours.map((h,i)=>`<tr class="${i===d?"today":""}"><td>${DAYS[i]}</td><td style="text-align:left" dir="ltr">${h?`${h[0]}–${h[1]}`:"סגור"}</td></tr>`).join("")}</table>${b.hoursFrom==="google"?'<p style="color:var(--muted);font-size:13px;margin-top:4px">שעות הפתיחה: מידע מ-Google</p>':""}${b.hoursGeneral?'<p style="color:var(--muted);font-size:13px;margin-top:4px">אלה השעות הכלליות של המתחם (לפי אתר אורוות האומנים) – בעסק עצמו ייתכנו שינויים.</p>':""}`:`<p style="color:var(--muted);font-size:14px">שעות הפתיחה עדיין לא עודכנו. שעות כלליות במתחם: ${esc(S.generalHours)}</p>`}
+    ${b.hours?`<b>${T("שעות פתיחה")}</b>
+    <table class="hrs">${b.hours.map((h,i)=>`<tr class="${i===d?"today":""}"><td>${DAYS[i]}</td><td style="text-align:end" dir="ltr">${h?`${h[0]}–${h[1]}`:T("סגור")}</td></tr>`).join("")}</table>${b.hoursFrom==="google"?`<p style="color:var(--muted);font-size:13px;margin-top:4px">${T("שעות הפתיחה: מידע מ-Google")}</p>`:""}${b.hoursGeneral?`<p style="color:var(--muted);font-size:13px;margin-top:4px">${T("אלה השעות הכלליות של המתחם (לפי אתר אורוות האומנים) – בעסק עצמו ייתכנו שינויים.")}</p>`:""}`:`<p style="color:var(--muted);font-size:14px">${T("שעות הפתיחה עדיין לא עודכנו. שעות כלליות במתחם:")} ${esc(S.generalHours)}</p>`}
     <div class="row">
-      ${COORDS[b.id]?`<button class="btn" data-showmap="${b.id}">🗺️ הצג במפה</button>`:""}
-      ${b.phone?`<a class="btn alt" data-t="טלפון" href="tel:${esc(b.phone)}">📞 התקשרו</a>`:""}${b.instagram?`<a class="btn alt" data-t="אינסטגרם" href="${esc(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}${b.facebook?`<a class="btn alt" data-t="פייסבוק" href="${esc(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`:""}${b.tiktok?`<a class="btn alt" data-t="טיקטוק" href="${esc(b.tiktok)}" target="_blank" rel="noopener">TikTok</a>`:""}
+      ${COORDS[b.id]?`<button class="btn" data-showmap="${b.id}">🗺️ ${T("הצג במפה")}</button>`:""}
+      ${b.phone?`<a class="btn alt" data-t="טלפון" href="tel:${esc(b.phone)}">📞 ${T("התקשרו")}</a>`:""}${b.instagram?`<a class="btn alt" data-t="אינסטגרם" href="${esc(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}${b.facebook?`<a class="btn alt" data-t="פייסבוק" href="${esc(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`:""}${b.tiktok?`<a class="btn alt" data-t="טיקטוק" href="${esc(b.tiktok)}" target="_blank" rel="noopener">TikTok</a>`:""}
     </div>
-    ${wa?`<a class="btn wa" data-t="וואטסאפ" href="${esc(wa)}" target="_blank" rel="noopener">💬 וואטסאפ להזמנות ושאלות</a>`:""}
-    ${b.link?`<a class="btn alt" data-t="אתר" href="${esc(b.link)}" target="_blank" rel="noopener">🎟️ אתר / לוח אירועים</a>`:""}
-    <button class="btn alt" data-fav="${b.id}">${favs.has(b.id)?"❤️ הסר ממועדפים":"🤍 הוסף למועדפים"}</button>`;
+    ${wa?`<a class="btn wa" data-t="וואטסאפ" href="${esc(wa)}" target="_blank" rel="noopener">💬 ${T("וואטסאפ להזמנות ושאלות")}</a>`:""}
+    ${b.link?`<a class="btn alt" data-t="אתר" href="${esc(b.link)}" target="_blank" rel="noopener">🎟️ ${T("אתר / לוח אירועים")}</a>`:""}
+    <button class="btn alt" data-fav="${b.id}">${favs.has(b.id)?"❤️ "+T("הסר ממועדפים"):"🤍 "+T("הוסף למועדפים")}</button>`;
   $("#sheet").dataset.cur = b.id; $("#sheet").scrollTop = 0;
   $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
 }
@@ -779,7 +787,7 @@ $("#ovlX").onclick = ovlClose;
 // שעון חי – מראה לקופאי שזה מסך אמיתי ולא צילום מסך
 function liveClock(){
   const t = () => { const n = new Date(), p = x => String(x).padStart(2, "0"), c = $("#rdClock"); if (!c) return;
-    c.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`; $("#rdDate").textContent = n.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }); };
+    c.textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`; $("#rdDate").textContent = n.toLocaleDateString(APP_LANG === "en" ? "en-GB" : "he-IL", { weekday: "long", day: "numeric", month: "long" }); };
   t(); ovlTimer = setInterval(t, 1000);
 }
 
@@ -792,10 +800,10 @@ const usedAt = b => (LS("uravot-used") || {})[cpnKey(b)];
 function cpnCard(b, inSheet){
   const u = usedAt(b), c = b.coupon;
   return `<div class="card cpn"><div class="cpn-t">🎟️ ${esc(c.title)}</div>${inSheet ? "" : `<div class="cpn-b">${catOf(b.cat).icon} ${esc(b.name)}</div>`}
-    ${c.terms ? `<div class="cpn-s">${esc(c.terms)}</div>` : ""}${c.until ? `<div class="cpn-s">בתוקף עד ${fmtD(c.until)}</div>` : ""}
-    ${c.members && clubOn() ? `<div class="cpn-s">🎫 הטבה לחברי המועדון</div>` : ""}
-    ${u ? `<div class="cpn-used">✓ מימשתם ב-${fmtD(u)}</div>` : cpnLocked(b) ? `<button class="btn alt" data-club="join">🔒 הצטרפו למועדון כדי לממש</button>` : `<button class="btn" data-cpn="${b.id}">למימוש בקופה</button>`}
-    ${inSheet ? "" : `<button class="lnk" data-biz="${b.id}">לדף העסק ←</button>`}</div>`;
+    ${c.terms ? `<div class="cpn-s">${esc(c.terms)}</div>` : ""}${c.until ? `<div class="cpn-s">${T("בתוקף עד {0}", fmtD(c.until))}</div>` : ""}
+    ${c.members && clubOn() ? `<div class="cpn-s">🎫 ${T("הטבה לחברי המועדון")}</div>` : ""}
+    ${u ? `<div class="cpn-used">✓ ${T("מימשתם ב-{0}", fmtD(u))}</div>` : cpnLocked(b) ? `<button class="btn alt" data-club="join">🔒 ${T("הצטרפו למועדון כדי לממש")}</button>` : `<button class="btn" data-cpn="${b.id}">${T("למימוש בקופה")}</button>`}
+    ${inSheet ? "" : `<button class="lnk" data-biz="${b.id}">${T("לדף העסק ←")}</button>`}</div>`;
 }
 function showRedeem(b){
   if (!cpnValid(b) || usedAt(b)) return;
@@ -804,12 +812,12 @@ function showRedeem(b){
   ovl(`<div class="rd-biz">${catOf(b.cat).icon} ${esc(b.name)}</div><div class="rd-t">${esc(b.coupon.title)}</div>
     ${b.coupon.terms ? `<div class="rd-s">${esc(b.coupon.terms)}</div>` : ""}
     <div class="rd-clock" id="rdClock"></div><div class="rd-date" id="rdDate"></div><div class="rd-pulse">🐎</div>
-    <p class="small">הציגו את המסך בקופה. השעון החי מראה שזה לא צילום מסך.</p>
-    <button class="btn light" id="rdOk">✓ הקופה אישרה – סמנו כמומש</button>
-    <p class="small">לוחצים רק בקופה, אחרי קבלת ההטבה. כל הטבה – פעם אחת.</p>`);
+    <p class="small">${T("הציגו את המסך בקופה. השעון החי מראה שזה לא צילום מסך.")}</p>
+    <button class="btn light" id="rdOk">${T("✓ הקופה אישרה – סמנו כמומש")}</button>
+    <p class="small">${T("לוחצים רק בקופה, אחרי קבלת ההטבה. כל הטבה – פעם אחת.")}</p>`);
   liveClock();
   $("#rdOk").onclick = () => {
-    if (!confirm("לסמן את ההטבה כמומשה? אי אפשר לבטל.")) return;
+    if (!confirm(T("לסמן את ההטבה כמומשה? אי אפשר לבטל."))) return;
     const u = LS("uravot-used") || {}; u[cpnKey(b)] = todayYmd(); LS("uravot-used", u);
     track("מימוש קופון", b); ovlClose(); renderAll(); if ($("#sheet").classList.contains("on")) openBiz(b.id);
   };
@@ -827,30 +835,30 @@ function ppStamp(raw){
   try { const u = new URL(v); v = u.searchParams.get("stamp") || ""; } catch {}
   v = v.toUpperCase().replace(/[^A-Z0-9]/g, "");
   const id = Object.keys(PP.codes || {}).find(k => PP.codes[k] === v), b = id && byId(id);
-  if (!ppOn()) return ovl(`<div class="rd-t">הדרכון לא פעיל כרגע</div>`);
-  if (!b) return ovl(`<div class="rd-pulse">🤔</div><div class="rd-t">הקוד לא מוכר</div><p class="small">ייתכן שהקוד ישן (הקודים מתחלפים בכל תקופה) או שהוקלד לא נכון.</p><button class="btn light" data-ppcode="1">⌨️ ניסיון נוסף</button>`);
+  if (!ppOn()) return ovl(`<div class="rd-t">${T("הדרכון לא פעיל כרגע")}</div>`);
+  if (!b) return ovl(`<div class="rd-pulse">🤔</div><div class="rd-t">${T("הקוד לא מוכר")}</div><p class="small">${T("ייתכן שהקוד ישן (הקודים מתחלפים בכל תקופה) או שהוקלד לא נכון.")}</p><button class="btn light" data-ppcode="1">⌨️ ${T("ניסיון נוסף")}</button>`);
   const s = ppState();
-  if (s.stamps[id]) return ovl(`<div class="rd-pulse">🐎</div><div class="rd-t">כבר יש לכם חותמת מ${esc(b.name)}</div><p class="small">${ppCount(s)} מתוך ${ppGoal()} חותמות</p><button class="btn light" data-pp="1">לדרכון שלי</button>`);
+  if (s.stamps[id]) return ovl(`<div class="rd-pulse">🐎</div><div class="rd-t">${T("כבר יש לכם חותמת מ{0}", esc(b.name))}</div><p class="small">${T("{0} מתוך {1} חותמות", ppCount(s), ppGoal())}</p><button class="btn light" data-pp="1">${T("לדרכון שלי")}</button>`);
   s.stamps[id] = todayYmd(); LS("uravot-passport", s); track("חותמת בדרכון", b);
   const n = ppCount(s), g = ppGoal(), win = n >= g && !s.claimed;
-  ovl(`<div class="rd-pulse">${win ? "🎉" : "✅"}</div><div class="rd-t">חותמת מ${esc(b.name)}!</div>
-    <div class="rd-s">${n} מתוך ${g} חותמות</div>
-    ${win ? `<p style="font-size:20px;font-weight:700">זכיתם: ${esc(PP.prize || "פרס")}</p><button class="btn light" data-ppclaim="1">🎁 למימוש הפרס</button>` : `<p class="small">עוד ${g - n} עסקים והפרס שלכם: ${esc(PP.prize || "")}</p>`}
-    <button class="btn" data-pp="1" style="background:#fff3">לדרכון שלי</button>`);
+  ovl(`<div class="rd-pulse">${win ? "🎉" : "✅"}</div><div class="rd-t">${T("חותמת מ{0}!", esc(b.name))}</div>
+    <div class="rd-s">${T("{0} מתוך {1} חותמות", n, g)}</div>
+    ${win ? `<p style="font-size:20px;font-weight:700">${T("זכיתם:")} ${esc(PP.prize || T("פרס"))}</p><button class="btn light" data-ppclaim="1">🎁 ${T("למימוש הפרס")}</button>` : `<p class="small">${T("עוד {0} עסקים והפרס שלכם:", g - n)} ${esc(PP.prize || "")}</p>`}
+    <button class="btn" data-pp="1" style="background:#fff3">${T("לדרכון שלי")}</button>`);
   renderAll();
 }
 function openPassport(){
   if (!ppOn()) return;
   const s = ppState(), n = ppCount(s), g = ppGoal();
   track("פתיחת הדרכון");
-  $("#sheetBody").innerHTML = `<h3>🐎 דרכון האורוות</h3>
-    <p style="margin:4px 0">אספו חותמות ב-${g} עסקים שונים במתחם וקבלו: <b>${esc(PP.prize || "פרס")}</b></p>
-    ${PP.where ? `<p style="font-size:14px;color:var(--muted);margin:0">מימוש הפרס: ${esc(PP.where)}</p>` : ""}
-    <div class="pp-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><b>${n} מתוך ${g} חותמות</b>
-    ${s.claimed ? `<p style="color:var(--ok);font-weight:700">✓ הפרס מומש ב-${fmtD(s.claimed)}. דרכון חדש יתחיל בתקופה הבאה.</p>`
-      : n >= g ? `<button class="btn" data-ppclaim="1">🎁 זכיתם! למימוש הפרס</button>` : ""}
-    <div class="row"><button class="btn" data-scan="1">📷 סריקת קוד חותמת</button><button class="btn alt" data-ppcode="1">⌨️ הקלדת קוד</button></div>
-    <p style="font-size:13px;color:var(--muted)">בכל עסק משתתף יש קוד חותמת – בקשו אותו בקופה.</p>
+  $("#sheetBody").innerHTML = `<h3>🐎 ${T("דרכון האורוות")}</h3>
+    <p style="margin:4px 0">${T("אספו חותמות ב-{0} עסקים שונים במתחם וקבלו:", g)} <b>${esc(PP.prize || T("פרס"))}</b></p>
+    ${PP.where ? `<p style="font-size:14px;color:var(--muted);margin:0">${T("מימוש הפרס:")} ${esc(PP.where)}</p>` : ""}
+    <div class="pp-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><b>${T("{0} מתוך {1} חותמות", n, g)}</b>
+    ${s.claimed ? `<p style="color:var(--ok);font-weight:700">✓ ${T("הפרס מומש ב-{0}. דרכון חדש יתחיל בתקופה הבאה.", fmtD(s.claimed))}</p>`
+      : n >= g ? `<button class="btn" data-ppclaim="1">🎁 ${T("זכיתם! למימוש הפרס")}</button>` : ""}
+    <div class="row"><button class="btn" data-scan="1">📷 ${T("סריקת קוד חותמת")}</button><button class="btn alt" data-ppcode="1">⌨️ ${T("הקלדת קוד")}</button></div>
+    <p style="font-size:13px;color:var(--muted)">${T("בכל עסק משתתף יש קוד חותמת – בקשו אותו בקופה.")}</p>
     <div class="pp-grid">${ppBiz().map(b => `<button class="${s.stamps[b.id] ? "on" : ""}" data-biz="${b.id}">${s.stamps[b.id] ? "✅" : catOf(b.cat).icon}<br>${esc(b.name)}</button>`).join("")}</div>`;
   delete $("#sheet").dataset.cur; $("#sheet").scrollTop = 0;
   $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
@@ -858,16 +866,16 @@ function openPassport(){
 function showPrize(){
   const s = ppState(); if (s.claimed || ppCount(s) < ppGoal()) return;
   track("הצגת פרס הדרכון");
-  ovl(`<div class="rd-biz">🐎 דרכון האורוות · ${ppCount(s)} חותמות</div><div class="rd-t">${esc(PP.prize || "פרס")}</div>
-    ${PP.where ? `<div class="rd-s">מימוש: ${esc(PP.where)}</div>` : ""}
+  ovl(`<div class="rd-biz">🐎 ${T("דרכון האורוות")} · ${T("{0} חותמות", ppCount(s))}</div><div class="rd-t">${esc(PP.prize || T("פרס"))}</div>
+    ${PP.where ? `<div class="rd-s">${T("מימוש:")} ${esc(PP.where)}</div>` : ""}
     <div class="rd-clock" id="rdClock"></div><div class="rd-date" id="rdDate"></div><div class="rd-pulse">🎁</div>
-    <button class="btn light" id="rdOk">✓ הפרס נמסר – סמנו כמומש</button><p class="small">לוחצים רק במקום המימוש, אחרי קבלת הפרס.</p>`);
+    <button class="btn light" id="rdOk">${T("✓ הפרס נמסר – סמנו כמומש")}</button><p class="small">${T("לוחצים רק במקום המימוש, אחרי קבלת הפרס.")}</p>`);
   liveClock();
-  $("#rdOk").onclick = () => { if (!confirm("לסמן את הפרס כמומש?")) return; s.claimed = todayYmd(); LS("uravot-passport", s); track("מימוש פרס הדרכון"); ovlClose(); openPassport(); renderAll(); };
+  $("#rdOk").onclick = () => { if (!confirm(T("לסמן את הפרס כמומש?"))) return; s.claimed = todayYmd(); LS("uravot-passport", s); track("מימוש פרס הדרכון"); ovlClose(); openPassport(); renderAll(); };
 }
 function openCodeEntry(){
-  ovl(`<div class="rd-t">⌨️ קוד חותמת</div><p class="small">הקלידו את הקוד שמופיע מתחת לברקוד בקופה</p>
-    <input id="ppIn" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn light" id="ppGo">קבלת חותמת</button>`);
+  ovl(`<div class="rd-t">⌨️ ${T("קוד חותמת")}</div><p class="small">${T("הקלידו את הקוד שמופיע מתחת לברקוד בקופה")}</p>
+    <input id="ppIn" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn light" id="ppGo">${T("קבלת חותמת")}</button>`);
   const i = $("#ppIn"); setTimeout(() => i.focus(), 100);
   $("#ppGo").onclick = () => i.value.trim() && ppStamp(i.value);
   i.onkeydown = e => { if (e.key === "Enter") $("#ppGo").click(); };
@@ -875,8 +883,8 @@ function openCodeEntry(){
 function stopCam(){ if (camStream){ camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
 function loadJsQR(){ return window.jsQR ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "vendor/jsQR.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
 async function openScanner(){
-  ovl(`<div class="rd-t">📷 סריקת קוד חותמת</div><video id="cam" playsinline muted autoplay></video>
-    <p class="small" id="camMsg">מכוונים את המצלמה לברקוד שבקופה</p><button class="btn" data-ppcode="1" style="background:#fff3">⌨️ הקלדת הקוד במקום</button>`);
+  ovl(`<div class="rd-t">📷 ${T("סריקת קוד חותמת")}</div><video id="cam" playsinline muted autoplay></video>
+    <p class="small" id="camMsg">${T("מכוונים את המצלמה לברקוד שבקופה")}</p><button class="btn" data-ppcode="1" style="background:#fff3">⌨️ ${T("הקלדת הקוד במקום")}</button>`);
   try {
     await loadJsQR();
     camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
@@ -896,7 +904,7 @@ async function openScanner(){
     scan();
   } catch(e){
     stopCam(); const m = $("#camMsg");
-    if (m) m.textContent = "אין גישה למצלמה. אפשר לאשר בהגדרות הטלפון, או להקליד את הקוד שמתחת לברקוד.";
+    if (m) m.textContent = T("אין גישה למצלמה. אפשר לאשר בהגדרות הטלפון, או להקליד את הקוד שמתחת לברקוד.");
   }
 }
 
@@ -926,35 +934,35 @@ function clubHomeCard(){
   if (!clubOn()) return "";
   const CL = clubCfg();
   const m = clubMe();
-  return m ? `<div class="card club-card" data-club="card"><b>🎫 כרטיס חבר מועדון</b> · ${esc(m.name)}<div class="sub">לחצו להצגת הכרטיס בקופה</div></div>`
-           : `<div class="card club-card" data-club="join"><b>🎫 מועדון החברים של האורוות</b><div class="sub">${esc(CL.pitch || "הצטרפו בחינם וקבלו הטבות בעסקים במתחם")}</div><div class="sub" style="font-weight:700;margin-top:8px">להצטרפות ←</div></div>`;
+  return m ? `<div class="card club-card" data-club="card"><b>🎫 ${T("כרטיס חבר מועדון")}</b> · ${esc(m.name)}<div class="sub">${T("לחצו להצגת הכרטיס בקופה")}</div></div>`
+           : `<div class="card club-card" data-club="join"><b>🎫 ${T("מועדון החברים של האורוות")}</b><div class="sub">${esc(CL.pitch || T("הצטרפו בחינם וקבלו הטבות בעסקים במתחם"))}</div><div class="sub" style="font-weight:700;margin-top:8px">${T("להצטרפות ←")}</div></div>`;
 }
 function openJoin(){
   if (!clubOn()) return;
   const CL = clubCfg();
   if (clubMe()) return showMemberCard();
   track("פתיחת הצטרפות למועדון");
-  $("#sheetBody").innerHTML = `<h3>🎫 הצטרפות למועדון החברים</h3>
-    <p style="margin:4px 0">${esc(CL.pitch || "הצטרפו בחינם וקבלו הטבות בעסקים במתחם")}</p>
+  $("#sheetBody").innerHTML = `<h3>🎫 ${T("הצטרפות למועדון החברים")}</h3>
+    <p style="margin:4px 0">${esc(CL.pitch || T("הצטרפו בחינם וקבלו הטבות בעסקים במתחם"))}</p>
     <form class="cl-f" id="clF" novalidate>
-      <label for="clName">שם מלא</label><input class="search" id="clName" autocomplete="name" maxlength="60" required>
-      <label for="clPhone">טלפון נייד</label><input class="search" id="clPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" dir="ltr" style="text-align:right" required>
-      <label for="clMail">דוא״ל (לא חובה)</label><input class="search" id="clMail" type="email" inputmode="email" autocomplete="email" maxlength="80" dir="ltr" style="text-align:right">
-      <label class="chk"><input type="checkbox" id="clAds"><span>אשמח לקבל עדכונים והטבות מהמועדון ב-SMS, בווטסאפ או בדוא״ל. אפשר להסיר את ההסכמה בכל עת.</span></label>
-      <label class="chk"><input type="checkbox" id="clTerms" required><span>קראתי את <a href="privacy.html#club" target="_blank">מדיניות הפרטיות</a> ואני מסכים/ה שפרטיי יישמרו לצורך ניהול המועדון. אני בן/בת 16 ומעלה.</span></label>
+      <label for="clName">${T("שם מלא")}</label><input class="search" id="clName" autocomplete="name" maxlength="60" required>
+      <label for="clPhone">${T("טלפון נייד")}</label><input class="search" id="clPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" dir="ltr" style="text-align:${APP_LANG === "en" ? "left" : "right"}" required>
+      <label for="clMail">${T("דוא״ל (לא חובה)")}</label><input class="search" id="clMail" type="email" inputmode="email" autocomplete="email" maxlength="80" dir="ltr" style="text-align:${APP_LANG === "en" ? "left" : "right"}">
+      <label class="chk"><input type="checkbox" id="clAds"><span>${T("אשמח לקבל עדכונים והטבות מהמועדון ב-SMS, בווטסאפ או בדוא״ל. אפשר להסיר את ההסכמה בכל עת.")}</span></label>
+      <label class="chk"><input type="checkbox" id="clTerms" required><span>${T("קראתי את")} <a href="privacy.html#club" target="_blank">${T("מדיניות הפרטיות")}</a> ${T("ואני מסכים/ה שפרטיי יישמרו לצורך ניהול המועדון. אני בן/בת 16 ומעלה.")}</span></label>
       <p class="cl-err" id="clErr"></p>
-      <button class="btn" type="submit">הצטרפות</button>
-      <p style="font-size:13px;color:var(--muted)">המועדון שייך למדריך הלא רשמי לאורוות האומנים, ואינו מטעם הנהלת המתחם. ההטבות ניתנות ע״י העסקים המשתתפים.</p>
+      <button class="btn" type="submit">${T("הצטרפות")}</button>
+      <p style="font-size:13px;color:var(--muted)">${T("המועדון שייך למדריך הלא רשמי לאורוות האומנים, ואינו מטעם הנהלת המתחם. ההטבות ניתנות ע״י העסקים המשתתפים.")}</p>
     </form>`;
   delete $("#sheet").dataset.cur; $("#sheet").scrollTop = 0;
   $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); document.body.classList.add("lock");
   $("#clF").onsubmit = e => {
     e.preventDefault();
     const name = $("#clName").value.trim().replace(/\s+/g, " "), phone = $("#clPhone").value.trim(), email = $("#clMail").value.trim(), err = $("#clErr");
-    if (name.length < 2) return err.textContent = "נא למלא שם";
-    if (!phoneOk(phone)) return err.textContent = "נא למלא מספר טלפון נייד תקין, למשל 050-1234567";
-    if (!mailOk(email)) return err.textContent = "כתובת הדוא״ל לא נראית תקינה";
-    if (!$("#clTerms").checked) return err.textContent = "כדי להצטרף צריך לאשר את מדיניות הפרטיות";
+    if (name.length < 2) return err.textContent = T("נא למלא שם");
+    if (!phoneOk(phone)) return err.textContent = T("נא למלא מספר טלפון נייד תקין, למשל 050-1234567");
+    if (!mailOk(email)) return err.textContent = T("כתובת הדוא״ל לא נראית תקינה");
+    if (!$("#clTerms").checked) return err.textContent = T("כדי להצטרף צריך לאשר את מדיניות הפרטיות");
     const m = { id: newMemberId(), name, phone: phone.replace(/[\s-]/g, ""), email, consent: $("#clAds").checked ? "כן" : "לא", joined: todayYmd() };
     LS("uravot-member", m); track("הצטרפות למועדון");
     clubQueue({ ...m, action: "הצטרפות" });
@@ -964,21 +972,21 @@ function openJoin(){
 function showMemberCard(isNew){
   const m = clubMe(); if (!m) return openJoin();
   if (!isNew) track("הצגת כרטיס חבר");
-  ovl(`${isNew ? `<div class="rd-t">🎉 ברוכים הבאים למועדון!</div>` : `<div class="rd-biz">🎫 מועדון החברים · אורוות האומנים</div>`}
-    <div class="mc"><div class="mc-n">${esc(m.name)}</div><div class="mc-id">${esc(m.id)}</div><div class="mc-s">חבר/ת מועדון מאז ${fmtD(m.joined)}</div></div>
+  ovl(`${isNew ? `<div class="rd-t">🎉 ${T("ברוכים הבאים למועדון!")}</div>` : `<div class="rd-biz">🎫 ${T("מועדון החברים")} · ${esc(S.name)}</div>`}
+    <div class="mc"><div class="mc-n">${esc(m.name)}</div><div class="mc-id">${esc(m.id)}</div><div class="mc-s">${T("חבר/ת מועדון מאז {0}", fmtD(m.joined))}</div></div>
     <div class="rd-clock" id="rdClock"></div><div class="rd-date" id="rdDate"></div>
-    <p class="small">הציגו את הכרטיס בקופה בעסקים המשתתפים. השעון החי מראה שזה לא צילום מסך.</p>
-    <button class="btn light" id="clDone">סגירה</button>
-    <button class="lnk" data-club="leave" style="color:#fff">יציאה מהמועדון ומחיקת הפרטים</button>`);
+    <p class="small">${T("הציגו את הכרטיס בקופה בעסקים המשתתפים. השעון החי מראה שזה לא צילום מסך.")}</p>
+    <button class="btn light" id="clDone">${T("סגירה")}</button>
+    <button class="lnk" data-club="leave" style="color:#fff">${T("יציאה מהמועדון ומחיקת הפרטים")}</button>`);
   liveClock();
   $("#clDone").onclick = ovlClose;
 }
 function leaveClub(){
   const m = clubMe(); if (!m) return;
-  if (!confirm("לצאת מהמועדון? הכרטיס יימחק מהמכשיר, ותישלח בקשה למחוק את הפרטים שלכם מרשימת החברים.")) return;
+  if (!confirm(T("לצאת מהמועדון? הכרטיס יימחק מהמכשיר, ותישלח בקשה למחוק את הפרטים שלכם מרשימת החברים."))) return;
   clubQueue({ id: m.id, action: "מחיקה" });
   localStorage.removeItem("uravot-member"); track("יציאה מהמועדון");
-  ovlClose(); renderAll(); toast("יצאתם מהמועדון. הפרטים יימחקו מהרשימה.");
+  ovlClose(); renderAll(); toast(T("יצאתם מהמועדון. הפרטים יימחקו מהרשימה."));
 }
 clubFlush();
 
@@ -987,8 +995,8 @@ function renderClub(){
   $("#cpnBox").hidden = !cps.length; $("#coupons").innerHTML = cps.map(b => cpnCard(b)).join("");
   let h = "";
   if (ppOn()){ const s = ppState(), n = ppCount(s), g = ppGoal();
-    h += `<div class="card pp-card" data-pp="1" style="cursor:pointer;margin-top:12px"><b>🐎 דרכון האורוות</b> · ${n} מתוך ${g} חותמות
-      <div class="pp-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><div style="font-size:14px">${s.claimed ? "✓ הפרס מומש" : n >= g ? "🎉 זכיתם! לחצו למימוש" : `אספו חותמות וקבלו: ${esc(PP.prize || "")}`}</div></div>`; }
+    h += `<div class="card pp-card" data-pp="1" style="cursor:pointer;margin-top:12px"><b>🐎 ${T("דרכון האורוות")}</b> · ${T("{0} מתוך {1} חותמות", n, g)}
+      <div class="pp-bar"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><div style="font-size:14px">${s.claimed ? "✓ " + T("הפרס מומש") : n >= g ? "🎉 " + T("זכיתם! לחצו למימוש") : `${T("אספו חותמות וקבלו:")} ${esc(PP.prize || "")}`}</div></div>`; }
   $("#clubHome").innerHTML = clubHomeCard() + h;
 }
 // קוד חותמת שהגיע בקישור (סריקה במצלמה הרגילה של הטלפון)
@@ -1069,7 +1077,7 @@ $("#waze").href = `https://waze.com/ul?ll=${S.lat},${S.lng}&navigate=yes`;
 $("#gmaps").href = `https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`;
 $("#amaps").href = `https://maps.apple.com/?daddr=${S.lat},${S.lng}&q=${encodeURIComponent(S.name)}`;
 $("#moovit").href = `https://moovitapp.com/?to=${qq}&tll=${S.lat}_${S.lng}`;
-const contacts = [S.phone&&`<a href="tel:${esc(S.phone)}">${esc(S.phone)}</a>`, S.instagram&&`<a href="${esc(S.instagram)}" target="_blank">Instagram</a>`, S.facebook&&`<a href="${esc(S.facebook)}" target="_blank">Facebook</a>`, S.website&&`<a href="${esc(S.website)}" target="_blank">אתר המתחם</a>`].filter(Boolean);
+const contacts = [S.phone&&`<a href="tel:${esc(S.phone)}">${esc(S.phone)}</a>`, S.instagram&&`<a href="${esc(S.instagram)}" target="_blank">Instagram</a>`, S.facebook&&`<a href="${esc(S.facebook)}" target="_blank">Facebook</a>`, S.website&&`<a href="${esc(S.website)}" target="_blank">${T("אתר המתחם")}</a>`].filter(Boolean);
 if (contacts.length){ $("#contactCard").hidden = false; $("#contact").innerHTML = contacts.join(" · "); }
 
 renderAll();
@@ -1083,7 +1091,7 @@ const standalone = matchMedia("(display-mode: standalone)").matches || navigator
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (!standalone) $("#installBox").classList.add("on"); });
 $("#installBtn").onclick = async () => { if (deferred){ deferred.prompt(); await deferred.userChoice; deferred = null; $("#installBox").classList.remove("on"); } };
 if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)){
-  $("#installText").innerHTML = "להתקנה באייפון: לחצו על כפתור השיתוף <b>⬆️</b> ואז <b>״הוספה למסך הבית״</b>";
+  $("#installText").innerHTML = T("להתקנה באייפון: לחצו על כפתור השיתוף <b>⬆️</b> ואז <b>״הוספה למסך הבית״</b>");
   $("#installBtn").hidden = true; $("#installBox").classList.add("on");
 }
 </script>

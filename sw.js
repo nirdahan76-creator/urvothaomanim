@@ -1,6 +1,6 @@
 // מטמון לעבודה גם בלי קליטה במתחם
-const CACHE = "uravot-v23";
-const FILES = ["./", "index.html", "data.js", "manifest.json", "icon.svg", "icon-180.png", "logo.jpg", "brand.css", "fonts/fonts.css", "fonts/assistant-he.woff2", "fonts/assistant-lat.woff2", "fonts/notohe-he.woff2", "fonts/notohe-lat.woff2", "icon-192.png", "icon-512.png", "mapcore.js", "events.js", "vendor/leaflet.js", "vendor/jsQR.js", "vendor/leaflet.css", "vendor/leaflet.markercluster.js", "vendor/MarkerCluster.css", "vendor/images/layers.png", "vendor/images/layers-2x.png"];
+const CACHE = "uravot-v24";
+const FILES = ["./", "index.html", "data.js", "manifest.json", "icon.svg", "icon-180.png", "logo.jpg", "brand.css", "fonts/fonts.css", "fonts/assistant-he.woff2", "fonts/assistant-lat.woff2", "fonts/notohe-he.woff2", "fonts/notohe-lat.woff2", "icon-192.png", "icon-512.png", "mapcore.js", "events.js", "en.js", "i18n.js", "vendor/leaflet.js", "vendor/jsQR.js", "vendor/leaflet.css", "vendor/leaflet.markercluster.js", "vendor/MarkerCluster.css", "vendor/images/layers.png", "vendor/images/layers-2x.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));

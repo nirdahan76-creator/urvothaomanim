@@ -8,6 +8,10 @@
 (function (root) {
   const DN = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
   const MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+  const DN_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const isEn = () => root.APP_LANG === "en";
+  // שם יום לתצוגה (short = אות / קיצור)
+  const dn = (i, short) => isEn() ? (short ? DN_EN[i].slice(0, 3) : DN_EN[i]) : (short ? DN[i].slice(0, 1) + "׳" : DN[i]);
   const pad = n => String(n).padStart(2, "0");
   const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const fromYmd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -24,6 +28,7 @@
   }
   function daysText(ws) {
     const w = [...ws].sort();
+    if (isEn()){ if (w.length === 7) return "Every day"; const n = w.map(i => DN_EN[i] + "s"); return n.length > 1 ? n.slice(0, -1).join(", ") + " & " + n[n.length - 1] : n[0]; }
     if (w.length === 7) return "כל יום";
     if (w.length === 1 && w[0] === 6) return "כל שבת";
     const n = w.map(i => DN[i]);
@@ -33,8 +38,9 @@
     let s = "";
     if (e.day) {
       const d = fromYmd(e.day), diff = dayDiff(d, now);
-      s = diff === 0 ? "היום" : diff === 1 ? "מחר" : diff > 1 && diff < 7 ? "יום " + DN[d.getDay()] : `${DN[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}`;
-    } else if (e.weekly && e.weekly.length) s = e.label || (e.weekly.length === 1 && e.weekly[0] === 6 && (e.time || "") >= "18" ? "כל מוצ״ש" : daysText(e.weekly));
+      s = isEn() ? (diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff > 1 && diff < 7 ? DN_EN[d.getDay()] : `${DN_EN[d.getDay()].slice(0, 3)} ${d.getDate()}.${d.getMonth() + 1}`)
+        : diff === 0 ? "היום" : diff === 1 ? "מחר" : diff > 1 && diff < 7 ? "יום " + DN[d.getDay()] : `${DN[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}`;
+    } else if (e.weekly && e.weekly.length) s = (isEn() ? "" : e.label) || (e.weekly.length === 1 && e.weekly[0] === 6 && (e.time || "") >= "18" ? (isEn() ? "Saturday nights" : "כל מוצ״ש") : daysText(e.weekly));
     else s = e.label || "";
     if (e.time) s += (s ? " · " : "") + e.time + (e.end ? "–" + e.end : "");
     return s;
@@ -189,5 +195,5 @@
     throw new Error("לא נמצא קובץ צ'אט בתוך ה-ZIP");
   }
 
-  root.EventsCore = { ymd, fromYmd, isPast, occursOn, nextDate, whenText, today, upcoming, parse, readZipChat, daysText, DN };
+  root.EventsCore = { ymd, fromYmd, isPast, occursOn, nextDate, whenText, today, upcoming, parse, readZipChat, daysText, DN, dn };
 })(typeof window !== "undefined" ? window : globalThis);
