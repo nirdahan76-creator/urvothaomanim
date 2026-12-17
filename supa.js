@@ -1,8 +1,8 @@
 // חיבור ל-Supabase – אזור העדכון לעסקים (biz-update.html) ותיבת הבקשות בעורך.
 // המפתח כאן הוא המפתח הציבורי (anon / publishable) – מותר שיהיה גלוי. כל ההרשאות נאכפות בצד של Supabase.
 window.SUPA = {
-  url: "",
-  key: ""
+  url: "https://yamzmkrxpfrgvqbsypel.supabase.co",
+  key: "sb_publishable_oeWFipOIBhanUGOnFX3KUw_f2yOs5bF"
 };
 window.SupaRPC = async (fn, args) => {
   const S = window.SUPA;
