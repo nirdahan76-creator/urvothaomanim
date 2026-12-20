@@ -384,7 +384,7 @@
   snd.onclick = e => { e.stopPropagation(); startWithSound(); };                                         // רק הכפתור הייעודי מפעיל מההתחלה עם קול
   document.getElementById("introGo").onclick = e => { e.stopPropagation(); finish(true); };
   if (!calm) v.preload = "auto";
-  v.src = "intro-v3.mp4";
+  v.src = "media/intro-v3.mp4";
   if (calm) return showGate();
   stall(12000);
   tryPlay().catch(showGate);   // קודם תמיד מנסים עם קול
