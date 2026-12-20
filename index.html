@@ -194,7 +194,7 @@
   @media (min-aspect-ratio:3/4){ #intro video{object-fit:contain} }
   #intro .ib{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
   #intro button{font:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;cursor:pointer;border:2px solid #fffc;background:#140D08A6;color:#fff}
-  #intro #introSnd{background:#fff;color:#33261A;border-color:#fff} #intro button[hidden]{display:none}
+  #intro #introSnd{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);font-size:21px;padding:17px 32px;white-space:nowrap;background:#fff;color:#33261A;border-color:#fff;box-shadow:0 6px 30px #0009} #intro button[hidden]{display:none}
   @media (orientation:landscape) and (max-height:520px){ #intro{justify-content:flex-end;padding-bottom:10px} #intro .il{display:none} }
   body.lock{overflow:hidden}
   .sheet.on{transform:none}
@@ -344,7 +344,8 @@
 <div id="intro" role="dialog" aria-label="סרטון פתיחה" hidden>
   <img class="il" src="logo.jpg" alt="">
   <video id="introV" playsinline preload="none" poster="intro-v2.jpg"></video>
-  <div class="ib"><button id="introSnd" hidden>🔊 הפעלה עם סאונד</button><button id="introGo">כניסה לאפליקציה</button></div>
+  <button id="introSnd" hidden>▶ לחצו להפעלה</button>
+  <div class="ib"><button id="introGo">כניסה לאפליקציה</button></div>
 </div>
 <script>
 (() => {
@@ -362,7 +363,7 @@
     if (seen && !(Date.now() - seen >= INTRO_EVERY_DAYS * 864e5)) return;
     if (navigator.onLine === false) return;
   }
-  let done = false, started = false, timer;
+  let done = false, started = false, gate = false, timer;
   const finish = mark => {
     if (done) return; done = true; clearTimeout(timer);
     if (mark) localStorage.setItem(KEY, Date.now());
@@ -372,20 +373,18 @@
   const stall = ms => { clearTimeout(timer); timer = setTimeout(() => finish(started), ms); };            // אין קליטה / נתקע – לא מעכבים את המבקר
   box.hidden = false; document.body.classList.add("lock");
   v.onplaying = () => { started = true; clearTimeout(timer); };
-  v.onwaiting = () => stall(6000);
+  v.onwaiting = () => { if (!gate) stall(started ? 6000 : 12000); };
   v.onended = () => finish(true);
   v.onerror = () => finish(false);
-  box.onclick = () => finish(true);                                                                      // לחיצה בכל מקום = כניסה לאפליקציה
-  snd.onclick = e => { e.stopPropagation(); v.muted = false; v.currentTime = 0; snd.hidden = true; v.play().catch(() => {}); };
+  // הדפדפן חוסם קול לפני נגיעה במסך (בעיקר אייפון): הסרטון לא מתחיל מושתק – הנגיעה הראשונה מפעילה אותו מההתחלה עם קול
+  const showGate = () => { if (done) return; gate = true; clearTimeout(timer); snd.hidden = false; };
+  const startWithSound = () => { gate = false; snd.hidden = true; v.muted = false; if (v.currentTime) v.currentTime = 0; stall(12000); v.play().catch(showGate); };
+  box.onclick = () => gate ? startWithSound() : finish(true);                                            // בזמן הניגון: לחיצה בכל מקום = כניסה לאפליקציה
+  document.getElementById("introGo").onclick = e => { e.stopPropagation(); finish(true); };
   v.src = "intro-v2.mp4";
-  if (calm){ snd.hidden = false; return; }
-  stall(12000);
-  // קודם מנסים עם סאונד; אם הדפדפן חוסם – מנגנים מושתק ומציגים כפתור סאונד
-  v.play().catch(e => {
-    if (done || e.name !== "NotAllowedError") return;
-    v.muted = true; snd.hidden = false;
-    v.play().catch(() => { if (!done) clearTimeout(timer); });                                            // גם מושתק חסום (חיסכון בסוללה): נשארים על התמונה והכפתורים
-  });
+  if (calm) return showGate();
+  v.preload = "auto"; stall(12000);
+  v.play().catch(showGate);                                                   // כל סירוב (NotAllowedError, ובאייפון לפעמים AbortError) – עוברים להפעלה בנגיעה
 })();
 </script>
 <div class="app">
