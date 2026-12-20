@@ -185,15 +185,17 @@
     padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;z-index:3001;max-height:85vh;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .sheet .x{position:sticky;top:0;float:left;margin:-2px -8px 0 0;width:36px;height:36px;border-radius:50%;border:0;background:#eadfce;color:var(--ink);font-size:18px;cursor:pointer;z-index:1}
   /* מסך פתיחה: סרטון */
-  #intro{position:fixed;inset:0;z-index:9000;background:#140D08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;cursor:pointer;
-    padding:calc(16px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom));transition:opacity .35s}
+  #intro{position:fixed;inset:0;z-index:9000;background:#140D08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;
+    padding:calc(28px + env(safe-area-inset-top)) 0 calc(34px + env(safe-area-inset-bottom));transition:opacity .35s}
   #intro[hidden]{display:none} #intro.out{opacity:0;pointer-events:none}
-  #intro .il{width:84px;height:84px;object-fit:contain;border-radius:22px;background:#fff}
-  #intro video{display:block;width:100%;max-height:68vh;object-fit:contain;background:#000}
+  #intro .il{width:84px;height:84px;object-fit:contain;border-radius:22px;background:#fff;box-shadow:0 4px 18px #0006}
+  #intro .il,#intro .ib{position:relative;z-index:1}
+  #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @media (min-aspect-ratio:3/4){ #intro video{object-fit:contain} }
   #intro .ib{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
-  #intro button{font:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;cursor:pointer;border:2px solid #fff8;background:none;color:#fff}
+  #intro button{font:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;cursor:pointer;border:2px solid #fffc;background:#140D08A6;color:#fff}
   #intro #introSnd{background:#fff;color:#33261A;border-color:#fff} #intro button[hidden]{display:none}
-  @media (orientation:landscape) and (max-height:520px){ #intro{gap:8px;padding-top:8px;padding-bottom:8px} #intro .il{display:none} #intro video{max-height:calc(100vh - 76px)} }
+  @media (orientation:landscape) and (max-height:520px){ #intro{justify-content:flex-end;padding-bottom:10px} #intro .il{display:none} }
   body.lock{overflow:hidden}
   .sheet.on{transform:none}
   .sheet .grab{width:44px;height:5px;background:#d7c6b0;border-radius:3px;margin:0 auto 14px}
@@ -341,7 +343,7 @@
 <!-- ===== מסך פתיחה: סרטון ===== -->
 <div id="intro" role="dialog" aria-label="סרטון פתיחה" hidden>
   <img class="il" src="logo.jpg" alt="">
-  <video id="introV" playsinline preload="none" poster="intro.jpg"></video>
+  <video id="introV" playsinline preload="none" poster="intro-v2.jpg"></video>
   <div class="ib"><button id="introSnd" hidden>🔊 הפעלה עם סאונד</button><button id="introGo">כניסה לאפליקציה</button></div>
 </div>
 <script>
@@ -372,7 +374,7 @@
   v.onerror = () => finish(false);
   box.onclick = () => finish(true);                                                                      // לחיצה בכל מקום = כניסה לאפליקציה
   snd.onclick = e => { e.stopPropagation(); v.muted = false; v.currentTime = 0; snd.hidden = true; v.play().catch(() => {}); };
-  v.src = "intro.mp4"; stall(6000);
+  v.src = "intro-v2.mp4"; stall(6000);
   // קודם מנסים עם סאונד; אם הדפדפן חוסם – מנגנים מושתק ומציגים כפתור סאונד
   v.play().catch(e => {
     if (done || e.name !== "NotAllowedError") return;
