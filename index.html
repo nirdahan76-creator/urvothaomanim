@@ -435,6 +435,12 @@
         <a class="btn wa" data-t="קשר ליוצרים - ווטסאפ" href="https://wa.me/972545403443?text=%D7%94%D7%99%D7%99%2C%20%D7%9C%D7%92%D7%91%D7%99%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A8%D7%95%D7%95%D7%AA%20%D7%94%D7%90%D7%95%D7%9E%D7%A0%D7%99%D7%9D" target="_blank" rel="noopener" style="margin-top:8px">💬 שליחת הודעה בווטסאפ</a>
       </div>
 
+      <div class="card" id="siteCard" style="margin-top:14px" hidden>
+        <b>🌐 האתר של אורוות האומנים</b>
+        <p style="margin:4px 0 10px;color:var(--muted);font-size:14px">מידע נוסף על המתחם באתר הרשמי.</p>
+        <a class="btn alt" id="siteLink" data-t="אתר המתחם - דף הבית" target="_blank" rel="noopener">לאתר אורוות האומנים</a>
+      </div>
+
       <p class="demo-note">מדריך לא רשמי למבקרים · המידע נאסף ממקורות ציבוריים ועשוי להשתנות · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a> · <a href="business.html" style="color:inherit">לבעלי עסקים במתחם</a></p>
     </main>
   </section>
@@ -1145,6 +1151,7 @@ $("#waze").href = `https://waze.com/ul?ll=${S.lat},${S.lng}&navigate=yes`;
 $("#gmaps").href = `https://www.google.com/maps/dir/?api=1&destination=${S.lat},${S.lng}`;
 $("#amaps").href = `https://maps.apple.com/?daddr=${S.lat},${S.lng}&q=${encodeURIComponent(S.name)}`;
 $("#moovit").href = `https://moovitapp.com/?to=${qq}&tll=${S.lat}_${S.lng}`;
+if (S.website){ $("#siteLink").href = S.website; $("#siteCard").hidden = false; }
 const contacts = [S.phone&&`<a href="tel:${esc(S.phone)}">${esc(S.phone)}</a>`, S.instagram&&`<a href="${esc(S.instagram)}" target="_blank">Instagram</a>`, S.facebook&&`<a href="${esc(S.facebook)}" target="_blank">Facebook</a>`, S.website&&`<a href="${esc(S.website)}" target="_blank">${T("אתר המתחם")}</a>`].filter(Boolean);
 if (contacts.length){ $("#contactCard").hidden = false; $("#contact").innerHTML = contacts.join(" · "); }
 

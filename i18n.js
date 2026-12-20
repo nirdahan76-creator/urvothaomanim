@@ -36,6 +36,7 @@
     "♿ נגישות": "♿ Accessibility", "❤️ המועדפים שלי": "❤️ My favorites", "⭐ עסקים מובילים": "⭐ Featured places",
     "🅿️ חניה": "🅿️ Parking", "🎉 אירועים": "🎉 Events", "🎟️ הטבות וקופונים": "🎟️ Perks & coupons",
     "🏠 למרכז המתחם": "🏠 Center of the complex", "👋 צור קשר עם יוצרי האפליקציה": "👋 Contact the app's creators",
+    "🌐 האתר של אורוות האומנים": "🌐 The Artists' Stables website", "מידע נוסף על המתחם באתר הרשמי.": "More about the complex on the official website.", "לאתר אורוות האומנים": "Visit the website",
     "💬 שליחת הודעה בווטסאפ": "💬 Message us on WhatsApp", "💬 שתפו את האפליקציה בווטסאפ": "💬 Share the app on WhatsApp",
     "📍 איפה אני?": "📍 Where am I?", "📍 ניווט עם Google Maps": "📍 Navigate with Google Maps", "📞 צור קשר": "📞 Contact",
     "🔍 חיפוש עסק, אוכל, סדנה...": "🔍 Search shops, food, workshops...", "🗺️ מפה": "🗺️ Map", "🚆 ברכבת": "🚆 By train",
