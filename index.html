@@ -375,12 +375,13 @@
   v.onwaiting = () => { if (!gate) stall(started ? 6000 : 12000); };
   v.onended = () => finish(true);
   v.onerror = () => finish(false);
-  // הדפדפן חוסם קול לפני נגיעה במסך (בעיקר אייפון): מנגנים מיד בלי קול, והנגיעה הראשונה מחזירה להתחלה עם קול
+  // הדפדפן חוסם קול לפני נגיעה במסך (בעיקר אייפון): מנגנים מיד בלי קול, וכפתור ייעודי מפעיל מההתחלה עם קול
   // AbortError = הפעלה שנקטעה רגעית, לא חסימה: מנסים שוב באותו מצב. NotAllowedError = חסימה אמיתית.
   const tryPlay = (n = 5) => v.play().catch(e => { if (done || e.name !== "AbortError" || !n) throw e; return new Promise(r => setTimeout(r, 200)).then(() => { if (!done) return tryPlay(n - 1); }); });
   const showGate = () => { if (done) return; gate = true; clearTimeout(timer); snd.hidden = false; if (!calm){ v.muted = true; tryPlay().catch(() => {}); } };
   const startWithSound = () => { gate = false; snd.hidden = true; v.muted = false; if (v.currentTime) v.currentTime = 0; stall(12000); tryPlay().then(() => clearTimeout(timer), showGate); };
-  box.onclick = () => gate ? startWithSound() : finish(true);                                            // בזמן הניגון: לחיצה בכל מקום = כניסה לאפליקציה
+  box.onclick = () => finish(true);                                                                      // לחיצה בכל מקום במסך = כניסה לאפליקציה
+  snd.onclick = e => { e.stopPropagation(); startWithSound(); };                                         // רק הכפתור הייעודי מפעיל מההתחלה עם קול
   document.getElementById("introGo").onclick = e => { e.stopPropagation(); finish(true); };
   if (!calm) v.preload = "auto";
   v.src = "intro-v3.mp4";
