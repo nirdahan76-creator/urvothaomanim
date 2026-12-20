@@ -10,7 +10,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (url.hostname === "api.github.com" || url.pathname.endsWith("editor.html")) return; // העורך תמיד מהרשת
+  if (url.hostname === "api.github.com" || url.pathname.endsWith("editor.html") || url.pathname.endsWith(".mp4")) return; // העורך תמיד מהרשת
   // data.js – תמיד לבדוק מול השרת אם יש גרסה חדשה (העורך מפרסם אותה)
   const req = url.origin === location.origin && url.pathname.endsWith("/data.js") ? fetch(e.request.url, {cache: "no-cache"}) : fetch(e.request);
   e.respondWith(req.then(r => {

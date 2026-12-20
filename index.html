@@ -184,6 +184,16 @@
   .sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;
     padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;z-index:3001;max-height:85vh;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .sheet .x{position:sticky;top:0;float:left;margin:-2px -8px 0 0;width:36px;height:36px;border-radius:50%;border:0;background:#eadfce;color:var(--ink);font-size:18px;cursor:pointer;z-index:1}
+  /* מסך פתיחה: סרטון */
+  #intro{position:fixed;inset:0;z-index:9000;background:#140D08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;cursor:pointer;
+    padding:calc(16px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom));transition:opacity .35s}
+  #intro[hidden]{display:none} #intro.out{opacity:0;pointer-events:none}
+  #intro .il{width:84px;height:84px;object-fit:contain;border-radius:22px;background:#fff}
+  #intro video{display:block;width:100%;max-height:68vh;object-fit:contain;background:#000}
+  #intro .ib{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+  #intro button{font:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;cursor:pointer;border:2px solid #fff8;background:none;color:#fff}
+  #intro #introSnd{background:#fff;color:#33261A;border-color:#fff} #intro button[hidden]{display:none}
+  @media (orientation:landscape) and (max-height:520px){ #intro{gap:8px;padding-top:8px;padding-bottom:8px} #intro .il{display:none} #intro video{max-height:calc(100vh - 76px)} }
   body.lock{overflow:hidden}
   .sheet.on{transform:none}
   .sheet .grab{width:44px;height:5px;background:#d7c6b0;border-radius:3px;margin:0 auto 14px}
@@ -328,6 +338,49 @@
 </head>
 <body>
 <script>{const m=localStorage.getItem("uravot-theme")||"auto",h=new Date().getHours();if(m==="dark"||(m==="auto"&&(h>=18||h<6)))document.body.classList.add("dark");}</script>
+<!-- ===== מסך פתיחה: סרטון ===== -->
+<div id="intro" role="dialog" aria-label="סרטון פתיחה" hidden>
+  <img class="il" src="logo.jpg" alt="">
+  <video id="introV" playsinline preload="none" poster="intro.jpg"></video>
+  <div class="ib"><button id="introSnd" hidden>🔊 הפעלה עם סאונד</button><button id="introGo">כניסה לאפליקציה</button></div>
+</div>
+<script>
+(() => {
+  // ===== הגדרה: כל כמה ימים להציג שוב את הסרטון באותו מכשיר. 0 = בכל פתיחה, Infinity = רק בפעם הראשונה =====
+  const INTRO_EVERY_DAYS = 0;
+  const KEY = "uravot-intro", q = new URLSearchParams(location.search), force = q.get("intro") === "1";   // ?intro=1 – הצגה תמיד (לבדיקה)
+  const box = document.getElementById("intro"), v = document.getElementById("introV"), snd = document.getElementById("introSnd");
+  const hash = location.hash.slice(1), seen = +localStorage.getItem(KEY) || 0;
+  if (!force){
+    if (window.top !== window || q.has("stamp") || (hash && hash !== "home")) return;                     // קישור ישיר / חותמת – ישר לאפליקציה
+    if (sessionStorage.getItem(KEY)) return;                                                               // רענון / החלפת שפה / חזרה מדף אחר – זו לא פתיחה חדשה
+    if (seen && !(Date.now() - seen >= INTRO_EVERY_DAYS * 864e5)) return;
+    if (navigator.onLine === false || navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  }
+  let done = false, started = false, timer;
+  const finish = mark => {
+    if (done) return; done = true; clearTimeout(timer);
+    sessionStorage.setItem(KEY, "1"); if (mark) localStorage.setItem(KEY, Date.now());
+    box.classList.add("out"); v.pause(); document.body.classList.remove("lock");
+    setTimeout(() => { box.hidden = true; v.removeAttribute("src"); v.load(); }, 350);
+  };
+  const stall = ms => { clearTimeout(timer); timer = setTimeout(() => finish(started), ms); };            // אין קליטה / נתקע – לא מעכבים את המבקר
+  box.hidden = false; document.body.classList.add("lock");
+  v.onplaying = () => { started = true; clearTimeout(timer); };
+  v.onwaiting = () => stall(6000);
+  v.onended = () => finish(true);
+  v.onerror = () => finish(false);
+  box.onclick = () => finish(true);                                                                      // לחיצה בכל מקום = כניסה לאפליקציה
+  snd.onclick = e => { e.stopPropagation(); v.muted = false; v.currentTime = 0; snd.hidden = true; v.play().catch(() => {}); };
+  v.src = "intro.mp4"; stall(6000);
+  // קודם מנסים עם סאונד; אם הדפדפן חוסם – מנגנים מושתק ומציגים כפתור סאונד
+  v.play().catch(e => {
+    if (done || e.name !== "NotAllowedError") return;
+    v.muted = true; snd.hidden = false;
+    v.play().catch(() => { if (!done) clearTimeout(timer); });                                            // גם מושתק חסום (חיסכון בסוללה): נשארים על התמונה והכפתורים
+  });
+})();
+</script>
 <div class="app">
 
   <!-- ===== HOME ===== -->

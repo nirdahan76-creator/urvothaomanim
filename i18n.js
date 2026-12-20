@@ -103,6 +103,7 @@
     "שעות הפתיחה עדיין לא עודכנו. שעות כלליות במתחם:": "Opening hours not updated yet. General hours at the complex:",
     "שעות הפתיחה: מידע מ-Google": "Opening hours: from Google", "שעות לא ידועות": "Hours unknown", "שעות פתיחה": "Opening hours",
     "שתפו חברים": "Share with friends",
+    "סרטון פתיחה": "Opening video", "🔊 הפעלה עם סאונד": "🔊 Play with sound", "כניסה לאפליקציה": "Enter the app",
     "☀️ תמיד בהיר": "☀️ Always light", "✓ הפרס נמסר – סמנו כמומש": "✓ Prize given – mark as redeemed",
     "✓ הקופה אישרה – סמנו כמומש": "✓ Counter approved – mark as redeemed", "✓ יש לכם חותמת מכאן": "✓ you have a stamp from here",
     "🌓 אוטומטי: כהה בערב (18:00–6:00)": "🌓 Automatic: dark in the evening (18:00–6:00)", "🌙 תמיד כהה": "🌙 Always dark",
