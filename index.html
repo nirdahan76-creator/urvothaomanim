@@ -192,9 +192,9 @@
   #intro .il,#intro .ib{position:relative;z-index:1}
   #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   @media (min-aspect-ratio:3/4){ #intro video{object-fit:contain} }
-  #intro .ib{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+  #intro .ib{display:flex;gap:12px;flex-direction:column;align-items:center;padding:0 16px}
   #intro button{font:inherit;font-size:17px;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;cursor:pointer;border:2px solid #fffc;background:#140D08A6;color:#fff}
-  #intro #introSnd{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);font-size:21px;padding:17px 32px;white-space:nowrap;background:#fff;color:#33261A;border-color:#fff;box-shadow:0 6px 30px #0009} #intro button[hidden]{display:none}
+  #intro #introSnd{font-size:20px;padding:15px 28px;background:#fff;color:#33261A;border-color:#fff;box-shadow:0 6px 30px #0009} #intro button[hidden]{display:none}
   @media (orientation:landscape) and (max-height:520px){ #intro{justify-content:flex-end;padding-bottom:10px} #intro .il{display:none} }
   body.lock{overflow:hidden}
   .sheet.on{transform:none}
@@ -343,9 +343,8 @@
 <!-- ===== מסך פתיחה: סרטון ===== -->
 <div id="intro" role="dialog" aria-label="סרטון פתיחה" hidden>
   <img class="il" src="logo.jpg" alt="">
-  <video id="introV" playsinline preload="none" poster="intro-v2.jpg"></video>
-  <button id="introSnd" hidden>▶ לחצו להפעלה</button>
-  <div class="ib"><button id="introGo">כניסה לאפליקציה</button></div>
+  <video id="introV" playsinline preload="none" poster="intro-v3.jpg"></video>
+  <div class="ib"><button id="introSnd" hidden>🔊 לחצו להפעלה עם קול</button><button id="introGo">כניסה לאפליקציה</button></div>
 </div>
 <script>
 (() => {
@@ -376,15 +375,18 @@
   v.onwaiting = () => { if (!gate) stall(started ? 6000 : 12000); };
   v.onended = () => finish(true);
   v.onerror = () => finish(false);
-  // הדפדפן חוסם קול לפני נגיעה במסך (בעיקר אייפון): הסרטון לא מתחיל מושתק – הנגיעה הראשונה מפעילה אותו מההתחלה עם קול
-  const showGate = () => { if (done) return; gate = true; clearTimeout(timer); snd.hidden = false; };
-  const startWithSound = () => { gate = false; snd.hidden = true; v.muted = false; if (v.currentTime) v.currentTime = 0; stall(12000); v.play().catch(showGate); };
+  // הדפדפן חוסם קול לפני נגיעה במסך (בעיקר אייפון): מנגנים מיד בלי קול, והנגיעה הראשונה מחזירה להתחלה עם קול
+  // AbortError = הפעלה שנקטעה רגעית, לא חסימה: מנסים שוב באותו מצב. NotAllowedError = חסימה אמיתית.
+  const tryPlay = (n = 5) => v.play().catch(e => { if (done || e.name !== "AbortError" || !n) throw e; return new Promise(r => setTimeout(r, 200)).then(() => { if (!done) return tryPlay(n - 1); }); });
+  const showGate = () => { if (done) return; gate = true; clearTimeout(timer); snd.hidden = false; if (!calm){ v.muted = true; tryPlay().catch(() => {}); } };
+  const startWithSound = () => { gate = false; snd.hidden = true; v.muted = false; if (v.currentTime) v.currentTime = 0; stall(12000); tryPlay().then(() => clearTimeout(timer), showGate); };
   box.onclick = () => gate ? startWithSound() : finish(true);                                            // בזמן הניגון: לחיצה בכל מקום = כניסה לאפליקציה
   document.getElementById("introGo").onclick = e => { e.stopPropagation(); finish(true); };
-  v.src = "intro-v2.mp4";
+  if (!calm) v.preload = "auto";
+  v.src = "intro-v3.mp4";
   if (calm) return showGate();
-  v.preload = "auto"; stall(12000);
-  v.play().catch(showGate);                                                   // כל סירוב (NotAllowedError, ובאייפון לפעמים AbortError) – עוברים להפעלה בנגיעה
+  stall(12000);
+  tryPlay().catch(showGate);   // קודם תמיד מנסים עם קול
 })();
 </script>
 <div class="app">
