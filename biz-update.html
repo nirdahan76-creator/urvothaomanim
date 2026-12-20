@@ -91,7 +91,7 @@
       <label>אתר / הזמנות / לוח אירועים</label><input type="url" name="link" class="ltr" placeholder="https://…">
     </div>
 
-    <div class="card">
+    <div class="card" id="phCard" hidden>
       <h2>תמונות</h2>
       <p class="note">עד 6 תמונות. הראשונה מוצגת ברשימת העסקים. מומלץ: תמונה של המקום מבחוץ, מבפנים ושל מה שמוכרים.</p>
       <div class="phs" id="phs"></div>
@@ -141,6 +141,9 @@ async function start(){
   fill(); $("#state").hidden = true; $("#f").hidden = false;
 }
 
+const todayYmd = () => { const d = new Date(), z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+const isFeat = b => !!b.featured && (!b.featuredUntil || b.featuredUntil >= todayYmd());
+
 function fill(){
   const f = $("#f");
   for (const k of ["short","desc","phone","whatsapp","instagram","facebook","tiktok","link"]) f[k].value = biz[k] || "";
@@ -150,6 +153,7 @@ function fill(){
   $("#noHours").checked = !biz.hours; $("#hoursBox").hidden = !biz.hours;
   syncClosed();
   photos = (biz.photos || []).map(path => ({ path }));
+  $("#phCard").hidden = !isFeat(biz); // תמונות – רק לעסק מוביל פעיל (כמו באפליקציה)
   drawPhotos(); counts();
 }
 function syncClosed(){ document.querySelectorAll("[data-closed]").forEach(c => { const i = c.dataset.closed;
