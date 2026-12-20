@@ -38,7 +38,7 @@
 </div>
 <script>
 const inp = document.getElementById("url");
-inp.value = new URLSearchParams(location.search).get("u") || location.href.replace(/qr\.html.*$/, "");
+inp.value = new URLSearchParams(location.search).get("u") || new URL("./", location.href).href;
 function make(){
   const q = qrcode(0, "M"); q.addData(inp.value.trim()); q.make();
   document.getElementById("qr").innerHTML = q.createSvgTag({cellSize: 8, margin: 0, scalable: true});

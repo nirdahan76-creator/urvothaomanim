@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.nirdahan76_creator.uravot",
+      "sha256_cert_fingerprints": [
+        "91:F8:B9:A1:4E:1C:3C:BF:36:7B:81:60:47:47:09:FC:75:95:8B:BC:06:86:4F:48:0A:00:F9:5F:D8:8E:E4:FD",
+        "8C:F7:AC:DA:73:4C:BD:13:C0:00:D0:96:21:50:A4:E6:85:10:39:1F:8B:08:CA:45:82:6C:72:33:37:9E:59:06"
+      ]
+    }
+  }
+]

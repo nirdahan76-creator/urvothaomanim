@@ -10,10 +10,14 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (url.hostname === "api.github.com" || url.pathname.endsWith("editor.html") || url.pathname.endsWith(".mp4")) return; // העורך תמיד מהרשת
+  if (url.hostname === "api.github.com" || /\/editor(\.html)?$/.test(url.pathname) || url.pathname.endsWith(".mp4")) return; // העורך תמיד מהרשת
   // data.js – תמיד לבדוק מול השרת אם יש גרסה חדשה (העורך מפרסם אותה)
   const req = url.origin === location.origin && url.pathname.endsWith("/data.js") ? fetch(e.request.url, {cache: "no-cache"}) : fetch(e.request);
   e.respondWith(req.then(r => {
+    if (r.type === "opaqueredirect") return r;   // הפניה (למשל index.html ← / באירוח החדש) – לא שומרים במטמון
     const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r;
-  }).catch(() => caches.match(e.request)));
+  }).catch(async () => {
+    const c = await caches.match(e.request);
+    return e.request.mode === "navigate" && (!c || c.redirected) && /\/(index\.html)?$/.test(url.pathname) ? caches.match("./") : c;   // פתיחה בלי קליטה
+  }));
 });

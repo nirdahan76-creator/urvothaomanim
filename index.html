@@ -579,7 +579,7 @@ const byFeat = (a, b) => featRank[a.id] - featRank[b.id];
 // ---- סטטיסטיקה אנונימית (Umami, בלי עוגיות ובלי מידע אישי). לא נספר: מכשיר שפתח את העורך, תצוגה מקומית ----
 if (/[?&]nostats=1/.test(location.search)) localStorage.setItem("uravot-nostats", "1");   // לבעלים: לא לספור את המכשיר הזה
 const STATS_ID = (S.stats || {}).umami;
-if (STATS_ID && !localStorage.getItem("uravot-nostats") && location.hostname.endsWith(".github.io")){
+if (STATS_ID && !localStorage.getItem("uravot-nostats") && (location.hostname.endsWith(".github.io") || location.hostname === "urvot.nirdahan.co.il")){
   const sc = document.createElement("script"); sc.defer = true; sc.src = "https://cloud.umami.is/script.js";
   sc.dataset.websiteId = STATS_ID; sc.dataset.doNotTrack = "true"; document.head.appendChild(sc);
 }

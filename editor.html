@@ -810,9 +810,9 @@ async function publish(){
 }
 function openPub(){
   const c = gh() || {};
-  const h = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
+  const own = location.hostname === "urvot.nirdahan.co.il", h = own ? "nirdahan76-creator" : location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
   $("#gOwner").value = c.owner || h;
-  $("#gRepo").value = c.repo || (h ? (location.pathname.split("/")[1] || "") : "");
+  $("#gRepo").value = c.repo || (own ? "urvothaomanim" : h ? (location.pathname.split("/")[1] || "") : "");
   $("#gBranch").value = c.branch || "main";
   $("#gPath").value = c.path || "data.js";
   $("#gToken").value = ""; $("#gToken").placeholder = c.token ? "•••• שמור (השאירו ריק כדי לא לשנות)" : "github_pat_…";
@@ -1055,7 +1055,7 @@ fillForm(null); refresh(); markDirty(); syncLive(); loadInbox();
 // ---------- עדכונים מהעסקים (Supabase: ראו supa.js ו-supabase/setup.sql) ----------
 const RK = "uravot-supa-admin";
 const rSecret = () => localStorage.getItem(RK) || "";
-const updUrl = t => new URL("biz-update.html?k=" + encodeURIComponent(t), location.href.replace(/editor\.html.*$/, "")).href;
+const updUrl = t => new URL("biz-update.html?k=" + encodeURIComponent(t), location.href).href;
 const R_LABELS = { short: "משפט קצר", desc: "תיאור", hours: "שעות", phone: "טלפון", whatsapp: "וואטסאפ", instagram: "אינסטגרם", facebook: "פייסבוק", tiktok: "טיקטוק", link: "אתר", photos: "תמונות" };
 let reqs = [], tokens = {};
 const hoursTxt = h => !h ? "לא קבועות / בתיאום" : h.map((x, i) => `${DAYS[i]} ${x ? x.join("–") : "סגור"}`).join(" · ");
