@@ -116,7 +116,7 @@
     a.forEach((v, i) => { r = r.split("{" + i + "}").join(v); });
     return r;
   };
-  window.setLang = l => { localStorage.setItem("uravot-lang", l); location.reload(); };
+  window.setLang = l => { localStorage.setItem("uravot-lang", l); sessionStorage.setItem("uravot-intro-skip", "1"); location.reload(); };
 
   // תוכן (עסקים, קטגוריות, מסלולים, פרטי המתחם) – בזיכרון בלבד, לא נשמר
   if (LANG === "en" && window.EN_DATA) {

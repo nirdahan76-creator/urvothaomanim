@@ -353,16 +353,19 @@
   const KEY = "uravot-intro", q = new URLSearchParams(location.search), force = q.get("intro") === "1";   // ?intro=1 – הצגה תמיד (לבדיקה)
   const box = document.getElementById("intro"), v = document.getElementById("introV"), snd = document.getElementById("introSnd");
   const hash = location.hash.slice(1), seen = +localStorage.getItem(KEY) || 0;
+  const skip = sessionStorage.getItem(KEY + "-skip"); sessionStorage.removeItem(KEY + "-skip");
+  const calm = !!navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches;   // חיסכון בנתונים / הפחתת תנועה: תמונה וכפתור הפעלה, בלי ניגון אוטומטי
   if (!force){
     if (window.top !== window || q.has("stamp") || (hash && hash !== "home")) return;                     // קישור ישיר / חותמת – ישר לאפליקציה
-    if (sessionStorage.getItem(KEY)) return;                                                               // רענון / החלפת שפה / חזרה מדף אחר – זו לא פתיחה חדשה
+    const nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+    if (skip || nav === "back_forward" || (nav !== "reload" && document.referrer.startsWith(new URL("./", location.href).href))) return;   // החלפת שפה / משיכה לרענון / חזרה מדף אחר באתר – זו לא פתיחה
     if (seen && !(Date.now() - seen >= INTRO_EVERY_DAYS * 864e5)) return;
-    if (navigator.onLine === false || navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (navigator.onLine === false) return;
   }
   let done = false, started = false, timer;
   const finish = mark => {
     if (done) return; done = true; clearTimeout(timer);
-    sessionStorage.setItem(KEY, "1"); if (mark) localStorage.setItem(KEY, Date.now());
+    if (mark) localStorage.setItem(KEY, Date.now());
     box.classList.add("out"); v.pause(); document.body.classList.remove("lock");
     setTimeout(() => { box.hidden = true; v.removeAttribute("src"); v.load(); }, 350);
   };
@@ -374,7 +377,9 @@
   v.onerror = () => finish(false);
   box.onclick = () => finish(true);                                                                      // לחיצה בכל מקום = כניסה לאפליקציה
   snd.onclick = e => { e.stopPropagation(); v.muted = false; v.currentTime = 0; snd.hidden = true; v.play().catch(() => {}); };
-  v.src = "intro-v2.mp4"; stall(6000);
+  v.src = "intro-v2.mp4";
+  if (calm){ snd.hidden = false; return; }
+  stall(12000);
   // קודם מנסים עם סאונד; אם הדפדפן חוסם – מנגנים מושתק ומציגים כפתור סאונד
   v.play().catch(e => {
     if (done || e.name !== "NotAllowedError") return;
@@ -1081,7 +1086,7 @@ function renderClub(){
   }, { passive: true });
   addEventListener("touchend", () => {
     if (y0 == null) return; y0 = null; ind.style.transition = "";
-    if (dy > LIMIT){ ind.style.transform = "translate(-50%, 70px)"; ind.classList.add("spin"); setTimeout(() => location.reload(), 150); }
+    if (dy > LIMIT){ ind.style.transform = "translate(-50%, 70px)"; ind.classList.add("spin"); sessionStorage.setItem("uravot-intro-skip", "1"); setTimeout(() => location.reload(), 150); }
     else { ind.style.transform = ""; ind.classList.remove("go"); }
   });
 })();
