@@ -1671,38 +1671,12 @@ window.BUSINESSES = [
     "desc": "",
     "tags": [],
     "phone": "",
-    "hours": [
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "10:00",
-        "18:00"
-      ],
-      [
-        "09:00",
-        "15:00"
-      ],
-      null
-    ],
-    "hoursGeneral": true,
+    "hours": null,
     "verified": false,
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "pinFromGoogle": true,
-    "googleId": "ChIJDe-oeisPHRURnqd7irbJvGE"
+    "googleId": "ChIJDe-oeisPHRURnqd7irbJvGE",
+    "instagram": "@Karny_ray_art"
   },
   {
     "id": "o36",
