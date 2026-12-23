@@ -21,7 +21,11 @@
   .top{background:#fff}
   .top .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
   .top img{width:48px;height:48px;object-fit:contain}
-  .top b{font-family:var(--u-head);font-weight:800;font-size:20px;color:#4E3B2A;flex:1}
+  .top b{font-family:var(--u-head);font-weight:800;font-size:20px;color:#4E3B2A;flex:1;line-height:1.25}
+  .top b span{font-weight:600;font-size:17px;color:var(--muted)}
+  .top b span::before{content:"|";margin:0 10px;color:#cbbda8}
+  .top .cta{flex:none}
+  @media(max-width:600px){.top .wrap{gap:8px}.top img{width:42px;height:42px}.top .cta{padding:7px 12px!important;font-size:14px!important}.top b{font-size:19px;white-space:nowrap}.top b span{display:block;font-size:14px}.top b span::before{content:none}}
   .ustrip{height:8px}
   .launch{background:#FFF4CF;border-bottom:1.5px solid #EDA906}
   .launch .wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:14px 20px;text-align:center}
@@ -67,7 +71,7 @@
 </head>
 <body>
 
-<div class="top"><div class="wrap"><img src="logo.jpg" alt=""><b>אורוות האומנים</b><a class="cta line" id="ctaApp2" href="./" target="_blank" rel="noopener" style="padding:8px 18px;font-size:15px">לאפליקציה</a></div></div>
+<div class="top"><div class="wrap"><img src="logo.jpg" alt=""><b>אורוות האומנים<span>דף מידע לעסקים במתחם</span></b><a class="cta line" id="ctaApp2" href="./" target="_blank" rel="noopener" style="padding:8px 18px;font-size:15px">לאפליקציה</a></div></div>
 <div class="ustrip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="launch"><div class="wrap"><b>🎉 הצעה מיוחדת לרגל השקת האפליקציה</b><span id="launchTxt"></span><a href="#plans">לחבילות</a></div></div>
 
