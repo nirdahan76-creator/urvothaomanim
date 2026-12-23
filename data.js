@@ -2252,8 +2252,8 @@ window.BUSINESSES = [
     "unit": 84,
     "name": "תכשיטי מרפא",
     "cat": "art",
-    "short": "תכשיטי מרפא ואבני חן",
-    "desc": "החנות של נתלי לוין וברברה רז: תכשיטי אלכימיה בעבודת יד עם אבני חן וקריסטלים, ותכשיטי אורגונייט.",
+    "short": "תכשיטים בעבודת יד מאבני חן",
+    "desc": "החנות של היוצרת והמעצבת נתלי לוין.\nתכשיטי אלכימיה בעבודת יד עם אבני חן וקריסטלים,",
     "tags": [
       "תכשיטים",
       "אבני חן",
@@ -2263,7 +2263,6 @@ window.BUSINESSES = [
     "hours": [
       null,
       null,
-      null,
       [
         "11:00",
         "16:00"
@@ -2271,6 +2270,10 @@ window.BUSINESSES = [
       [
         "11:00",
         "16:00"
+      ],
+      [
+        "11:00",
+        "18:00"
       ],
       [
         "11:00",
@@ -2281,8 +2284,9 @@ window.BUSINESSES = [
     "verified": true,
     "source": "עורך המפה",
     "link": "https://natalylevin.com/",
-    "hoursFrom": "google",
-    "googleId": "ChIJa9bKpqoPHRURiY-Sx8w-jUU"
+    "googleId": "ChIJa9bKpqoPHRURiY-Sx8w-jUU",
+    "instagram": "https://www.instagram.com/alchemist.jewels.nataly.levin?bqrl=MWdnamRuZnpqN28wMw%3D%3D&utm_source=qr        פייסבוק       טיקטוק       אתר / הזמנות / לוח אירועים      משהו נוסף?  הערה לעורך האפליקציה (לא מוצגת למבקרים)      📨 שליחת העדכון",
+    "facebook": "https://www.facebook.com/share/1EQkJGucrC/?mibextid=wwXIfr        טיקטוק       אתר / הזמנות / לוח אירועים      משהו נוסף?  הערה לעורך האפליקציה (לא מוצגת למבקרים)      📨 שליחת העדכון"
   },
   {
     "id": "bmxk82gju",
@@ -2555,7 +2559,7 @@ window.BUSINESSES = [
     "name": "דני אבונפחא",
     "cat": "art",
     "short": "סדנאות ניפוח זכוכית לילדים החל מכיתה א ולמבוגרים",
-    "desc": "",
+    "desc": "סדנה קצרה ( 15-20 דקות ) אחד על אחד, שבה מכינים אחת משלוש דוגמאות. קיפוד, עכבר, חזרזיר או ברבור. \nהעלות 99 ש\"ח. אשראי, מזומן וביט",
     "tags": [],
     "phone": "0544841234",
     "hours": [
@@ -2580,7 +2584,8 @@ window.BUSINESSES = [
       null
     ],
     "verified": true,
-    "source": "עורך המפה"
+    "source": "עורך המפה",
+    "whatsapp": "0544841234"
   }
 ];
 
@@ -2801,6 +2806,22 @@ window.EVENTS = [
     "day": "2027-02-06",
     "time": "20:00",
     "link": "https://traklin.mevalim.co.il/event/EuM_X9oiQMuxg9U"
+  },
+  {
+    "id": "emy0dwytvby1",
+    "biz": "ruti",
+    "title": "הערב 🖤 אילן לב",
+    "text": "אילן לב על העמדה עם היפ הופ, R&B, סול ופאנק מהניינטיז. · מ־20:00, כניסה חופשית. בואו.",
+    "day": "2026-12-23",
+    "time": "20:00"
+  },
+  {
+    "id": "emy0dwytw9po",
+    "biz": "unicorn",
+    "title": "Adi Bareket",
+    "text": "| מחר, בחמישי: · UNICORN DANCE 🦄🎶 ADI BAREKET · עדי ברקת מגיעה אלינו עם סלקשן מוזיקלי צבעוני, שובב ומלא גרוב! התגעגענו ❤️ · מאפריקה דרך ברזיל והאיים הקריביים ועד לרייבים של אנגליה, בין מקצבים שבטיים, גלובל קלאב וביטים אלקטרוניים…",
+    "day": "2026-12-24",
+    "link": "https://tinyurl.com/396tmyyf"
   }
 ];
 
