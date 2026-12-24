@@ -1240,7 +1240,7 @@ window.BUSINESSES = [
   {
     "id": "o17",
     "unit": 38,
-    "name": "HUGANDTAG",
+    "name": "האג אנד טאג",
     "cat": "design",
     "short": "חנות / גלריה",
     "desc": "",
