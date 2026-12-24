@@ -2598,6 +2598,19 @@ window.BUSINESSES = [
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
+  },
+  {
+    "id": "bmy21m2ap",
+    "unit": 100,
+    "name": "Mama",
+    "cat": "food",
+    "short": "עגלת מזון",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
   }
 ];
 
@@ -3150,6 +3163,10 @@ window.COORDS = {
   "bmy20thy7": [
     32.471783,
     34.981323
+  ],
+  "bmy21m2ap": [
+    32.473251,
+    34.981672
   ]
 };
 
