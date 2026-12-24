@@ -709,7 +709,10 @@ window.BUSINESSES = [
     "source": "עורך המפה",
     "googleId": "ChIJv3_hDaoPHRURcQ7-uXlg1GQ",
     "link": "https://mekomot-eruim.co.il/businesses/hayaar-pardeshana",
-    "featured": true
+    "featured": true,
+    "whatsapp": "0502377577",
+    "instagram": "https://www.instagram.com/hayaar_glamping?igsh=MTVhZWsyc2NkbGlpdg%3D%3D&utm_source=qr",
+    "facebook": "https://www.facebook.com/share/1Mrf3jHQmg/"
   },
   {
     "id": "bmxfyzbc8",
@@ -822,7 +825,7 @@ window.BUSINESSES = [
   {
     "id": "o2",
     "unit": 23,
-    "name": "ביינג",
+    "name": "ביאינג",
     "cat": "wellness",
     "short": "מתחם רווחה, טיפולים וסדנאות",
     "desc": "",
@@ -1933,7 +1936,7 @@ window.BUSINESSES = [
   {
     "id": "o46",
     "unit": 67,
-    "name": "ביינג קפה",
+    "name": "ביאינג קפה",
     "cat": "coffee",
     "short": "בית קפה",
     "desc": "",
@@ -2822,6 +2825,23 @@ window.EVENTS = [
     "text": "| מחר, בחמישי: · UNICORN DANCE 🦄🎶 ADI BAREKET · עדי ברקת מגיעה אלינו עם סלקשן מוזיקלי צבעוני, שובב ומלא גרוב! התגעגענו ❤️ · מאפריקה דרך ברזיל והאיים הקריביים ועד לרייבים של אנגליה, בין מקצבים שבטיים, גלובל קלאב וביטים אלקטרוניים…",
     "day": "2026-12-24",
     "link": "https://tinyurl.com/396tmyyf"
+  },
+  {
+    "id": "emy1ebq6qlwb",
+    "biz": "ruti",
+    "title": "היום חמישי: שתי רחבות פתוחות 🕺🌀",
+    "text": "❤️ ברותי: all time HITS · על העמדה יניב מדינה. מ־20:00, כניסה חופשית. · 🌀 באחתעשרה: טראנס · על העמדה Shlaaki ו־Osher 313. מ־21:00, כניסה 30₪. · תכננו את שישי בהתאם.",
+    "day": "2026-12-24",
+    "time": "20:00"
+  },
+  {
+    "id": "emy1ebq6qe5m",
+    "biz": "o46",
+    "title": "🥁חדש באורוות האמנים🥁",
+    "text": "מאיה סושי מגיעה ל-being🤤 · ימי חמישי 17:00-23:30 · היום בתפריט: · סושי טבעוני | קארי תאילנדי | סלט פפאיה | בירה סאנגה | צ׳ייסר סאקי · מוזמנים כולםן🩵🌴",
+    "day": "2026-12-24",
+    "time": "17:00",
+    "end": "23:30"
   }
 ];
 
