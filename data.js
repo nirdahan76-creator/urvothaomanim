@@ -1269,7 +1269,7 @@ window.BUSINESSES = [
     ],
     "verified": true,
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
-    "instagram": "https://www.instagram.com/hugandtag.design_ronilevi?bqrl=MWYyOGszdHJ3ODZnbQ%3D%3D&utm_source=qr        פייסבוק       טיקטוק       אתר / הזמנות / לוח אירועים      משהו נוסף?  הערה לעורך האפליקציה (לא מוצגת למבקרים)      📨 שליחת העדכון",
+    "instagram": "https://www.instagram.com/hugandtag.design_ronilevi?bqrl=MWYyOGszdHJ3ODZnbQ%3D%3D&utm_source=qr",
     "link": "https://hugandtag.com/",
     "whatsapp": "0505990088"
   },
