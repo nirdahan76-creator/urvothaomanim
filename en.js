@@ -220,7 +220,8 @@ window.EN_DATA = {
   },
   "o17": {
    "name": "HUGANDTAG",
-   "short": "Shop / gallery"
+   "short": "Gifts, dried flowers and craft workshops",
+   "desc": "HUGANDTAG is a brand of original, locally made and handcrafted products: paper goods, special texts, handmade dried-flower bouquets and unique gifts for the home, for others and for yourself.\nWe host SLOW CRAFT workshops in flowers and crafts, for individuals and organizations.\nYou can also book a tour of the Stables or a fun day with us.\nCall us: 050-599-0088"
   },
   "o18": {
    "name": "Touch of the East",
@@ -333,8 +334,8 @@ window.EN_DATA = {
   },
   "bmxk811ko": {
    "name": "Healing Jewelry",
-   "short": "Healing jewelry and gemstones",
-   "desc": "Natalie Levin and Barbara Raz's shop: handmade alchemy jewelry with gemstones and crystals, plus orgonite jewelry."
+   "short": "Handmade gemstone jewelry",
+   "desc": "The shop of designer and maker Nataly Levin.\nHandmade alchemy jewelry with gemstones and crystals."
   },
   "bmxk82gju": {
    "name": "Grandpa's Yard",
@@ -376,6 +377,19 @@ window.EN_DATA = {
   },
   "bmxk9n61d": {
    "name": "Shlomi's Garden"
+  },
+  "bmy0bxaar": {
+   "name": "Dani Abunafha",
+   "short": "Glassblowing workshops for adults and kids from first grade up",
+   "desc": "A short one-on-one workshop (15–20 minutes) where you make a glass animal: a hedgehog, mouse, piglet or swan.\nPrice: ₪99. Credit card, cash or Bit."
+  },
+  "bmy20thy7": {
+   "name": "Vered & Tula",
+   "short": "Second-hand clothing and custom-designed jewelry"
+  },
+  "bmy21m2ap": {
+   "name": "Mama",
+   "short": "Food cart"
   }
  }
 };
