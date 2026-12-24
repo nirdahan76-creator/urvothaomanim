@@ -1055,7 +1055,8 @@ fillForm(null); refresh(); markDirty(); syncLive(); loadInbox();
 // ---------- עדכונים מהעסקים (Supabase: ראו supa.js ו-supabase/setup.sql) ----------
 const RK = "uravot-supa-admin";
 const rSecret = () => localStorage.getItem(RK) || "";
-const updUrl = t => new URL("biz-update.html?k=" + encodeURIComponent(t), location.href).href;
+// הקישור האישי תמיד בדומיין שלנו, גם כשהעורך נפתח מהכתובת הישנה ב-GitHub
+const updUrl = t => new URL("biz-update.html?k=" + encodeURIComponent(t), location.hostname.endsWith(".github.io") ? "https://urvot.nirdahan.co.il/" : location.href).href;
 const R_LABELS = { short: "משפט קצר", desc: "תיאור", hours: "שעות", phone: "טלפון", whatsapp: "וואטסאפ", instagram: "אינסטגרם", facebook: "פייסבוק", tiktok: "טיקטוק", link: "אתר", photos: "תמונות" };
 let reqs = [], tokens = {};
 const hoursTxt = h => !h ? "לא קבועות / בתיאום" : h.map((x, i) => `${DAYS[i]} ${x ? x.join("–") : "סגור"}`).join(" · ");

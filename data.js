@@ -2285,8 +2285,8 @@ window.BUSINESSES = [
     "source": "עורך המפה",
     "link": "https://natalylevin.com/",
     "googleId": "ChIJa9bKpqoPHRURiY-Sx8w-jUU",
-    "instagram": "https://www.instagram.com/alchemist.jewels.nataly.levin?bqrl=MWdnamRuZnpqN28wMw%3D%3D&utm_source=qr        פייסבוק       טיקטוק       אתר / הזמנות / לוח אירועים      משהו נוסף?  הערה לעורך האפליקציה (לא מוצגת למבקרים)      📨 שליחת העדכון",
-    "facebook": "https://www.facebook.com/share/1EQkJGucrC/?mibextid=wwXIfr        טיקטוק       אתר / הזמנות / לוח אירועים      משהו נוסף?  הערה לעורך האפליקציה (לא מוצגת למבקרים)      📨 שליחת העדכון"
+    "instagram": "https://www.instagram.com/alchemist.jewels.nataly.levin?bqrl=MWdnamRuZnpqN28wMw%3D%3D&utm_source=qr",
+    "facebook": "https://www.facebook.com/share/1EQkJGucrC/?mibextid=wwXIfr"
   },
   {
     "id": "bmxk82gju",
