@@ -196,7 +196,8 @@ function readHours(){
   }
   return { hours: out.every(h => !h) ? null : out };
 }
-const url = v => { v = v.trim(); return v && !/^https?:\/\//i.test(v) ? "https://" + v : v; };
+// רק הכתובת עצמה – בלי טקסט שנדבק אחריה בהדבקה
+const url = (v, at = "https://") => { v = (v.match(/https?:\/\/\S+/i) || [v.trim().split(/\s+/)[0]])[0]; return v[0] === "@" ? at + v.slice(1) : v && !/^https?:\/\//i.test(v) ? "https://" + v : v; };
 
 $("#f").onsubmit = async e => {
   e.preventDefault(); const f = e.target, err = $("#err"); err.hidden = true;
@@ -212,8 +213,8 @@ $("#f").onsubmit = async e => {
       out.push("sb:" + await SupaUpload(`${req}/${n}-${Date.now().toString(36)}.jpg`, p.blob));
     }
     const payload = { name: biz.name, short: f.short.value.trim(), desc: f.desc.value.trim(), hours: h.hours,
-      phone: f.phone.value.trim(), whatsapp: f.whatsapp.value.trim(), instagram: url(f.instagram.value), facebook: url(f.facebook.value),
-      tiktok: url(f.tiktok.value), link: url(f.link.value), photos: out, note: f.note.value.trim() };
+      phone: f.phone.value.trim(), whatsapp: f.whatsapp.value.trim(), instagram: url(f.instagram.value, "https://www.instagram.com/"), facebook: url(f.facebook.value),
+      tiktok: url(f.tiktok.value, "https://www.tiktok.com/@"), link: url(f.link.value), photos: out, note: f.note.value.trim() };
     btn.textContent = "⏳ שולח…";
     await SupaRPC("submit_request", { t: token, req, p: payload });
     window.scrollTo(0, 0);

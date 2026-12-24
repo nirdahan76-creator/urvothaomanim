@@ -564,6 +564,9 @@ function fillForm(b){
   f.ppIn.checked = !!(b && pp().codes[b.id]); $("#cpBox").open = !!(b?.coupon || f.ppIn.checked);
 }
 // ---- תמונות לעסק מוביל: מוקטנות במכשיר ועולות לתיקייה img במאגר ----
+// קישורים: רק הכתובת עצמה, בלי טקסט שנדבק אחריה בהדבקה
+const URL_KEYS = ["instagram","facebook","tiktok","link"], AT = { instagram: "https://www.instagram.com/", tiktok: "https://www.tiktok.com/@" },
+  cleanUrl = (v, k) => { v = String(v || ""); v = (v.match(/https?:\/\/\S+/i) || [v.trim().split(/\s+/)[0]])[0]; return v[0] === "@" && AT[k] ? AT[k] + v.slice(1) : v; };
 let formPhotos = [], phUp = 0; const phCache = {};
 function drawPhotos(){
   $("#phList").innerHTML = formPhotos.map((p,i) => `<div><img src="${esc(phCache[p] || p)}" alt=""><button type="button" data-phdel="${i}" title="הסרה">✕</button></div>`).join("") +
@@ -601,7 +604,7 @@ $("#f").onsubmit = e => {
     if (hours.every(h => !h)) hours = null; }  // nothing filled in = hours unknown
   const data = { name, cat: f.cat.value, short: f.short.value.trim(), desc: f.desc.value.trim(),
     tags: f.tags.value.split(",").map(s => s.trim()).filter(Boolean), phone: f.phone.value.trim(),
-    instagram: f.instagram.value.trim() || undefined, facebook: f.facebook.value.trim() || undefined, tiktok: f.tiktok.value.trim() || undefined, link: f.link.value.trim() || undefined,
+    instagram: cleanUrl(f.instagram.value, "instagram") || undefined, facebook: cleanUrl(f.facebook.value) || undefined, tiktok: cleanUrl(f.tiktok.value, "tiktok") || undefined, link: cleanUrl(f.link.value) || undefined,
     hours, verified: f.verified.checked,
     featured: f.featured.checked || undefined, featuredUntil: f.featured.checked && f.featuredUntil.value || undefined,
     whatsapp: f.whatsapp.value.trim() || undefined, photos: formPhotos.length ? [...formPhotos] : undefined,
@@ -1111,7 +1114,7 @@ async function approveReq(r, btn){
       phCache[path] = data; photos.push(path);
     }
     if (!same("hours", b.hours, p.hours)){ b.hours = p.hours || null; delete b.hoursGeneral; delete b.hoursFrom; }
-    for (const k of ["short","desc","phone","whatsapp","instagram","facebook","tiktok","link"]) if (k in p){ if (p[k]) b[k] = p[k]; else if (k === "short" || k === "desc" || k === "phone") b[k] = ""; else delete b[k]; }
+    for (const k of ["short","desc","phone","whatsapp","instagram","facebook","tiktok","link"]) if (k in p){ if (p[k]) b[k] = URL_KEYS.includes(k) ? cleanUrl(p[k], k) : p[k]; else if (k === "short" || k === "desc" || k === "phone") b[k] = ""; else delete b[k]; }
     if ("photos" in p){ if (photos.length) b.photos = photos; else delete b.photos; }
     b.verified = true;
     save(); refresh(); if (editing === b.id) fillForm(b);

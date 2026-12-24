@@ -1675,7 +1675,7 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "pinFromGoogle": true,
     "googleId": "ChIJDe-oeisPHRURnqd7irbJvGE",
-    "instagram": "@Karny_ray_art"
+    "instagram": "https://www.instagram.com/Karny_ray_art"
   },
   {
     "id": "o36",
