@@ -2585,6 +2585,19 @@ window.BUSINESSES = [
     "verified": true,
     "source": "עורך המפה",
     "whatsapp": "0544841234"
+  },
+  {
+    "id": "bmy20thy7",
+    "unit": 99,
+    "name": "ורד וטולה",
+    "cat": "design",
+    "short": "בגדים יד שניה ותכשיטים בעיצוב אישי",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
   }
 ];
 
@@ -3133,6 +3146,10 @@ window.COORDS = {
   "bmy0bxaar": [
     32.472862,
     34.980671
+  ],
+  "bmy20thy7": [
+    32.471783,
+    34.981323
   ]
 };
 
