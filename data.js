@@ -2610,6 +2610,32 @@ window.BUSINESSES = [
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
+  },
+  {
+    "id": "bmy2ihmel",
+    "unit": 101,
+    "name": "הקלויז",
+    "cat": "food",
+    "short": "בר בפרדס",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
+  },
+  {
+    "id": "bmy2iip3z",
+    "unit": 102,
+    "name": "מישרים",
+    "cat": "community",
+    "short": "אדריכלות נוף",
+    "desc": "",
+    "tags": [],
+    "phone": "",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
   }
 ];
 
@@ -3174,6 +3200,14 @@ window.COORDS = {
   "bmy21m2ap": [
     32.473251,
     34.981672
+  ],
+  "bmy2ihmel": [
+    32.47329,
+    34.981737
+  ],
+  "bmy2iip3z": [
+    32.47333,
+    34.98179
   ]
 };
 
