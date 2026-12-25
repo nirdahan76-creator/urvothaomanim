@@ -656,7 +656,7 @@ window.BUSINESSES = [
     "id": "cosmic",
     "unit": 18,
     "cat": "design",
-    "name": "Cosmic House",
+    "name": "הבית הקוסמי",
     "short": "חנות קריסטלים ואבנים",
     "desc": "חנות קריסטלים ואבנים בדרום-מערב המתחם, ליד רחוב סיני.",
     "hours": [
@@ -2601,7 +2601,7 @@ window.BUSINESSES = [
   {
     "id": "bmy21m2ap",
     "unit": 100,
-    "name": "Mama",
+    "name": "ממה",
     "cat": "food",
     "short": "עגלת מזון",
     "desc": "",
