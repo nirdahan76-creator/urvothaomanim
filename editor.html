@@ -168,12 +168,12 @@
             <label>תיאור באנגלית</label><textarea name="descEn" dir="ltr"></textarea>
             <p class="note">נשמר יחד עם העסק, ועולה לאפליקציה ב-☁️ פרסום (בקובץ en.js). שדה ריק = מוצג הטקסט בעברית.</p>
           </details>
-          <details class="featbox" id="cpBox" style="border-color:#c8743a;background:#fff8ef"><summary style="color:var(--brand)">🎟️ קופון / הטבה ודרכון</summary>
+          <details class="featbox" id="cpBox" style="border-color:#c8743a;background:#fff8ef"><summary style="color:var(--brand)">🎟️ קופון / הטבה</summary>
             <label>ההטבה (ריק = אין קופון)</label><input name="cpTitle" placeholder="למשל: 10% הנחה / קפה מתנה">
             <label>תנאים</label><input name="cpTerms" placeholder="למשל: בקנייה מעל 50 ₪, לא כולל אלכוהול">
             <label>בתוקף עד (ריק = בלי תאריך סיום)</label><input type="date" name="cpUntil" style="direction:ltr">
             <div class="chk"><input type="checkbox" name="cpMembers" id="cpMembers"><label for="cpMembers" style="margin:0;color:var(--ink)">🎫 רק לחברי המועדון (כשהמועדון פעיל)</label></div>
-            <div class="chk"><input type="checkbox" name="ppIn" id="ppIn"><label for="ppIn" style="margin:0;color:var(--ink)">🐎 משתתף בדרכון האורוות (מקבל קוד חותמת)</label></div>
+            <div class="chk" style="display:none"><input type="checkbox" name="ppIn" id="ppIn"><label for="ppIn" style="margin:0;color:var(--ink)">🐎 משתתף בדרכון האורוות (מקבל קוד חותמת)</label></div>
             <p class="note">המבקר לוחץ "למימוש בקופה" ומציג מסך עם שעון חי; הקופה לוחצת "אושר" וההטבה נחסמת במכשיר הזה. שינוי בנוסח ההטבה = הטבה חדשה שאפשר לממש שוב.</p>
           </details>
           <details class="featbox" id="featBox"><summary>⭐ עסק מוביל (בתשלום)</summary>
@@ -300,7 +300,8 @@
           <p class="note">בקשת יציאה מהמועדון מגיעה לגיליון כשורה עם פעולה "מחיקה" ומספר החבר. צריך למחוק את כל השורות של אותו מספר חבר בהקדם.</p>
         </details>
       </div>
-      <div class="card">
+      <!-- דרכון האורוות מוסתר כרגע (דצמבר 2026). להחזרה: למחוק את style="display:none" כאן ובשדה ppIn בטופס העסק -->
+      <div class="card" style="display:none">
         <h2>🐎 דרכון האורוות</h2>
         <p class="note">מבקרים אוספים חותמות: בכל עסק משתתף יש ברקוד (וקוד קצר) שסורקים באפליקציה. אחרי מספר חותמות – פרס. החותמות נשמרות בטלפון של המבקר.</p>
         <div class="chk"><input type="checkbox" id="ppActive"><label for="ppActive" style="margin:0;color:var(--ink)">הדרכון פעיל באפליקציה</label></div>
@@ -318,7 +319,7 @@
       <div class="card">
         <h2>🎟️ הקופונים (<span id="cpCnt"></span>)</h2>
         <div id="cpList"></div>
-        <p class="note">מוסיפים קופון בטופס העסק (לשונית 🛍️ עסקים) ← "🎟️ קופון / הטבה ודרכון".</p>
+        <p class="note">מוסיפים קופון בטופס העסק (לשונית 🛍️ עסקים) ← "🎟️ קופון / הטבה".</p>
       </div>
     </section>
 
