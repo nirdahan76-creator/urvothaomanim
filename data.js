@@ -712,7 +712,12 @@ window.BUSINESSES = [
     "featured": true,
     "whatsapp": "0502377577",
     "instagram": "https://www.instagram.com/hayaar_glamping?igsh=MTVhZWsyc2NkbGlpdg%3D%3D&utm_source=qr",
-    "facebook": "https://www.facebook.com/share/1Mrf3jHQmg/"
+    "facebook": "https://www.facebook.com/share/1Mrf3jHQmg/",
+    "coupon": {
+      "title": "10% הנחה",
+      "terms": "לחברי המועדון בלבד",
+      "members": true
+    }
   },
   {
     "id": "bmxfyzbc8",
@@ -2609,7 +2614,8 @@ window.BUSINESSES = [
     "phone": "",
     "hours": null,
     "verified": true,
-    "source": "עורך המפה"
+    "source": "עורך המפה",
+    "featured": true
   },
   {
     "id": "bmy2ihmel",
