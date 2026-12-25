@@ -715,7 +715,7 @@ window.BUSINESSES = [
     "facebook": "https://www.facebook.com/share/1Mrf3jHQmg/",
     "coupon": {
       "title": "10% הנחה",
-      "terms": "לחברי המועדון בלבד",
+      "terms": "בתיאום מוקדם ועל בסיס מקום פנוי",
       "members": true
     }
   },
@@ -2468,8 +2468,7 @@ window.BUSINESSES = [
     "verified": true,
     "source": "עורך המפה",
     "googleId": "ChIJ2yOxYrYPHRURbJKdnmm3_I4",
-    "link": "https://hashukbaorvot.com/",
-    "featured": true
+    "link": "https://hashukbaorvot.com/"
   },
   {
     "id": "bmxk9fiih",
