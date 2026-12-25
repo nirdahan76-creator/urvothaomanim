@@ -1347,8 +1347,7 @@ window.BUSINESSES = [
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
     "hoursFrom": "google",
     "link": "https://or-ot.co.il/",
-    "googleId": "ChIJKaj5FZgPHRUR6uCYfXNdMFs",
-    "featured": true
+    "googleId": "ChIJKaj5FZgPHRUR6uCYfXNdMFs"
   },
   {
     "id": "o20",
