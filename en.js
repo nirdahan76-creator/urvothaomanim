@@ -390,6 +390,14 @@ window.EN_DATA = {
   "bmy21m2ap": {
    "name": "Mama",
    "short": "Food cart"
+  },
+  "bmy2ihmel": {
+   "name": "The Kloyz",
+   "short": "Bar in Pardes Hanna"
+  },
+  "bmy2iip3z": {
+   "name": "Meisharim",
+   "short": "Landscape architecture"
   }
  }
 };
