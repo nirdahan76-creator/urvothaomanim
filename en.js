@@ -64,7 +64,7 @@ window.EN_DATA = {
   "סיבוב טעימות": {
    "title": "Tasting tour",
    "time": "Lunchtime",
-   "text": "Vegan curry at Ananda or wings at the Thai Underground – then freshly roasted coffee at Olika."
+   "text": "Vegan curry at Ananda – then freshly roasted coffee at Olika."
   },
   "יוצרים ועבודת יד": {
    "title": "Makers & handcraft",
