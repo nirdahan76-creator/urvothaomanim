@@ -61,7 +61,7 @@
   .tile b{font-size:16px}
   .tile span{font-size:13px;color:var(--muted)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
-  .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:16px}
+  .search{color:var(--ink);width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:16px}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none;border:1px solid var(--line);background:var(--field);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;white-space:nowrap}
@@ -94,7 +94,7 @@
   .rd-clock{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;margin:18px 0 4px;letter-spacing:1px}
   .rd-date{opacity:.9;margin-bottom:10px}
   .rd-pulse{font-size:54px;animation:pulse 1s ease-in-out infinite} @keyframes pulse{50%{transform:scale(1.25) rotate(-8deg)}}
-  #ovl .btn{max-width:360px;margin-top:16px} #ovl .btn.light{background:#fff;color:var(--brand)}
+  #ovl .btn{max-width:360px;margin-top:16px} #ovl .btn.light{background:#fff;color:var(--brand)} body.dark #ovl .btn.light{color:#0B5F6D}
   #ovl .small{font-size:13px;opacity:.85;max-width:340px}
   #ovl video{width:100%;max-width:380px;aspect-ratio:1;object-fit:cover;border-radius:18px;border:3px solid #fff;background:#000}
   #ovl input{font:inherit;font-size:26px;text-align:center;letter-spacing:4px;text-transform:uppercase;width:220px;padding:10px;border-radius:12px;border:0;direction:ltr}
@@ -188,7 +188,7 @@
   #intro{position:fixed;inset:0;z-index:9000;background:#140D08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;
     padding:calc(28px + env(safe-area-inset-top)) 0 calc(34px + env(safe-area-inset-bottom));transition:opacity .35s}
   #intro[hidden]{display:none} #intro.out{opacity:0;pointer-events:none}
-  #intro .il{width:84px;height:84px;object-fit:contain;border-radius:22px;background:#fff;box-shadow:0 4px 18px #0006}
+  #intro .il{width:84px;height:84px;padding:8px;box-sizing:border-box;object-fit:contain;border-radius:22px;background:#fff;box-shadow:0 4px 18px #0006}
   #intro .il,#intro .ib{position:relative;z-index:1}
   #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   @media (min-aspect-ratio:3/4){ #intro video{object-fit:contain} }
@@ -283,7 +283,7 @@
   body:not(.dark) h1,body:not(.dark) h2,body:not(.dark) h3{color:#4E3B2A}
   header.top{background:#fff;padding-bottom:12px;margin:0 0 0}
   body.dark header.top{background:transparent}
-  .top .logo{width:50px;height:50px;border-radius:8px;object-fit:contain;background:#fff}
+  .top .logo{width:50px;height:50px;padding:4px;box-sizing:border-box;border-radius:8px;object-fit:contain;background:#fff}
   .top small{color:#6B5A4A} body.dark .top small{color:var(--muted)}
   .thm{border-radius:999px}
   .ustrip{margin-bottom:4px}
@@ -500,9 +500,11 @@
         <b>♿ נגישות</b>
         <p style="margin:4px 0 0">שבילי המתחם מישוריים ברובם. שירותים נגישים ליד החצר המרכזית.</p>
       </div>
-      <div class="card" id="contactCard" hidden>
-        <b>📞 צור קשר</b>
-        <div id="contact" style="margin-top:6px"></div>
+      <div class="card" id="contactCard">
+        <b>👋 צור קשר עם יוצרי האפליקציה</b>
+        <p style="margin:4px 0 10px;color:var(--muted);font-size:14px">הצעות, תיקונים או שאלות על האפליקציה – נשמח לשמוע.</p>
+        <a class="btn alt" data-t="קשר ליוצרים - טלפון" href="tel:+972545403443">📞 054-5403443</a>
+        <a class="btn wa" data-t="קשר ליוצרים - ווטסאפ" href="https://wa.me/972545403443?text=%D7%94%D7%99%D7%99%2C%20%D7%9C%D7%92%D7%91%D7%99%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A8%D7%95%D7%95%D7%AA%20%D7%94%D7%90%D7%95%D7%9E%D7%A0%D7%99%D7%9D" target="_blank" rel="noopener" style="margin-top:8px">💬 שליחת הודעה בווטסאפ</a>
       </div>
     </main>
   </section>
@@ -1152,8 +1154,6 @@ $("#gmaps").href = `https://www.google.com/maps/dir/?api=1&destination=${S.lat},
 $("#amaps").href = `https://maps.apple.com/?daddr=${S.lat},${S.lng}&q=${encodeURIComponent(S.name)}`;
 $("#moovit").href = `https://moovitapp.com/?to=${qq}&tll=${S.lat}_${S.lng}`;
 if (S.website){ $("#siteLink").href = S.website; $("#siteCard").hidden = false; }
-const contacts = [S.phone&&`<a href="tel:${esc(S.phone)}">${esc(S.phone)}</a>`, S.instagram&&`<a href="${esc(S.instagram)}" target="_blank">Instagram</a>`, S.facebook&&`<a href="${esc(S.facebook)}" target="_blank">Facebook</a>`, S.website&&`<a href="${esc(S.website)}" target="_blank">${T("אתר המתחם")}</a>`].filter(Boolean);
-if (contacts.length){ $("#contactCard").hidden = false; $("#contact").innerHTML = contacts.join(" · "); }
 
 renderAll();
 go((location.hash.slice(1)) || "home");
