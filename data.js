@@ -2643,7 +2643,7 @@ window.BUSINESSES = [
     "short": "עגלת מזון",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "0522858047",
     "hours": null,
     "verified": true,
     "source": "עורך המפה",
