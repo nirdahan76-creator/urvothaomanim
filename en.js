@@ -237,7 +237,8 @@ window.EN_DATA = {
   },
   "o21": {
    "name": "Avnei Ahava",
-   "short": "Shop / gallery"
+   "short": "Kind words on Jerusalem stone",
+   "desc": "Our goal is to bring a smile to your everyday moments, so we chose kind words and put them on Jerusalem stones that are millions of years old, to give the power of a good word a lasting presence. You'll find stones with original sayings, simpler words (such as Queen, Health and Success), larger stones with original sayings, books, and other stone items such as biblical blessings on Jerusalem stone (A Psalm of Thanksgiving, Song of Ascents, Woman of Valor), Shabbat candlesticks and more. We look forward to seeing you in our space <3"
   },
   "o22": {
    "name": "Arel Antiques",
@@ -333,7 +334,7 @@ window.EN_DATA = {
    "name": "Dansky"
   },
   "bmxk811ko": {
-   "name": "Healing Jewelry",
+   "name": "Nataly Levin – Alchemy Jewelry",
    "short": "Handmade gemstone jewelry",
    "desc": "The shop of designer and maker Nataly Levin.\nHandmade alchemy jewelry with gemstones and crystals."
   },
@@ -385,7 +386,8 @@ window.EN_DATA = {
   },
   "bmy20thy7": {
    "name": "Vered & Tula",
-   "short": "Second-hand clothing and custom-designed jewelry"
+   "short": "Vered – second-hand fashion and knitwear | Tula – art jewelry for women and men",
+   "desc": "An intimate shop full of character in the heart of the Artists' Stables, where two creative worlds meet.\n\nVered offers second-hand clothing chosen with love and care, alongside hand-knitted hats, ponchos, shawls, gloves and bags.\n\nTula designs and makes jewelry for women and men: rings, bracelets, earrings, pendants and necklaces of natural stones, hand-knotted and mala style, combined with silver, in textures and tones with an antique, distinctive character.\n\nA place for lovers of originality, authenticity and soulful craft.\n\nContact and orders:\nVered: 050-5659229\nTula: 050-7203236"
   },
   "bmy21m2ap": {
    "name": "Mama",
