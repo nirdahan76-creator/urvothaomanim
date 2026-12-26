@@ -1395,8 +1395,8 @@ window.BUSINESSES = [
     "unit": 42,
     "name": "אבני אהוה",
     "cat": "design",
-    "short": "חנות / גלריה",
-    "desc": "",
+    "short": "אבני אהוה - מילים טובות על אבני ירושלים",
+    "desc": "המטרה שלנו היא להעלות לכם חיוכים ברגעים ביום יום, אז בחרנו במילים טובות ושמנו אותן על גבי אבני ירושלים בנות מילוני שנים, כדי להנכיח לנצח את העוצמה שבמילה טובה. תוכלו לראות אצלנו אבנים עם משפטים מקוריים, ומילים יותר פשוטות [כמו מלכה, בריאות והצלחה..], אבנם גדולות יותר עם משפטים מקוריים, ספרים, ומוצרי אבן נוספים כמו ברכות מקראיות על גבי אבנים ירושלמיות [מזמור לתודה, שיר למעלות, אשת חיל..], פמוטי שבת ועוד. מחכים לראות אתכם במרחב שלנו 3>",
     "tags": [],
     "phone": "052-861-7615",
     "hours": [
@@ -1415,16 +1415,17 @@ window.BUSINESSES = [
         "21:00"
       ],
       [
-        "11:00",
+        "10:30",
         "15:30"
       ],
       null
     ],
-    "verified": false,
+    "verified": true,
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
-    "hoursFrom": "google",
     "link": "https://ahavastones.co.il/",
-    "googleId": "ChIJUbzIXgUPHRURi-I_oE6wE8I"
+    "googleId": "ChIJUbzIXgUPHRURi-I_oE6wE8I",
+    "instagram": "https://www.instagram.com/ahava.stones/",
+    "facebook": "https://www.facebook.com/AhavaStones?locale=he_IL"
   },
   {
     "id": "o22",
