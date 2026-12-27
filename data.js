@@ -180,7 +180,7 @@ window.BUSINESSES = [
       ],
       null
     ],
-    "phone": "",
+    "phone": "0547699254",
     "tags": [
       "טבעוני",
       "ללא גלוטן"
@@ -1985,7 +1985,7 @@ window.BUSINESSES = [
     "short": "צ׳ורוס",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "0522227261",
     "hours": [
       [
         "09:00",
@@ -2674,6 +2674,19 @@ window.BUSINESSES = [
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
+  },
+  {
+    "id": "bmy5f7vhy",
+    "unit": 103,
+    "name": "אורי מלבי",
+    "cat": "food",
+    "short": "מלבי טבעוני ועל בסיס שמנת/קרם קוקוס",
+    "desc": "",
+    "tags": [],
+    "phone": "0506401911",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
   }
 ];
 
@@ -3280,6 +3293,10 @@ window.COORDS = {
   "bmy2iip3z": [
     32.47333,
     34.98179
+  ],
+  "bmy5f7vhy": [
+    32.472014,
+    34.981802
   ]
 };
 
