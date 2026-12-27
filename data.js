@@ -2982,6 +2982,15 @@ window.EVENTS = [
     "day": "2026-12-26",
     "time": "20:00",
     "link": "https://web.vibez.io/events/265b6d2a-63f7-4104-9a54-c4ea9c6bd360"
+  },
+  {
+    "id": "emy5miksou1v",
+    "biz": "yolo",
+    "title": "YOLO NEW YEAR FESTIVAL |.2026 🔥",
+    "text": "השנה אנחנו לא סתם מחליפים שנה – אנחנו יוצרים לילה שיישאר אתכם הרבה אחרי שהמוזיקה תיפסק. · בלב אורוות האמנים בפרדס חנה, הכנו עבורכם חגיגה יוצאת דופן, שבה המוזיקה, האנשים, החופש והאנרגיות נפגשים על רחבה אחת. · ליינאפ משובח שנבחר בקפידה,…",
+    "day": "2026-12-31",
+    "time": "19:00",
+    "link": "https://yolopizzabar.mevalim.co.il/event/GzfHPbLsYuwl9OV"
   }
 ];
 
