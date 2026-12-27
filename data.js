@@ -2220,24 +2220,24 @@ window.BUSINESSES = [
     "unit": 83,
     "name": "דנסקי",
     "cat": "food",
-    "short": "",
-    "desc": "",
+    "short": "בית לג׳לטו איטלקי, קפה משובח, מאפים טריים, קינוחים  וקוקטיילים",
+    "desc": "בלב אורוות האומנים מסתתרת פינה קטנה בטעם של אירופה.\n\nאצלנו בדנסקי לוקחים את התענוגות הקטנים של החיים מאוד ברצינות.\n\nאת הג׳לטו האיטלקי שלנו אנחנו מכינים בעבודת יד, מחומרי הגלם המשובחים ביותר, ומשתעשעים כל הזמן בטעמים ובשילובים חדשים. גם לטבעונים שביניכם מחכים ג׳לטו וסורבטים נהדרים.\n\nיש לנו קפה שאנחנו קצת מאוהבים בו, מאפים טריים בעבודת יד, קרואסונים שממש כדאי לנסות עם הג׳לטו שלנו ושוקולטה איטלקית חמה וסמיכה שאנחנו מכינים במיוחד בשבילכם, עם השוקולד שתבחרו – חלב, לבן או מריר.\n\nובכל חמישי, החל משעה 18:00, החצר שלנו הופכת לבר קוקטיילים על בסיס הסורבטים שלנו.\n\nאז אם כבר הגעתם עד אלינו, תעשו לעצמכם טובה ואל תמהרו לשום מקום.",
     "tags": [],
     "phone": "055-980-1108",
     "hours": [
       null,
       null,
       [
-        "12:00",
-        "20:00"
-      ],
-      [
-        "12:00",
-        "20:00"
-      ],
-      [
-        "12:00",
+        "15:00",
         "22:00"
+      ],
+      [
+        "15:00",
+        "22:00"
+      ],
+      [
+        "12:00",
+        "23:00"
       ],
       [
         "10:00",
@@ -2248,8 +2248,16 @@ window.BUSINESSES = [
     "verified": true,
     "source": "עורך המפה",
     "googleId": "ChIJ90OhOQAPHRURkaF_ylEWc2Y",
-    "hoursFrom": "google",
-    "link": "https://dansky-artisanal-gelato.lovable.app/"
+    "instagram": "https://www.instagram.com/dansky_gelato?cnvx=N3MyNW8ybGRmNTZs&utm_source=qr",
+    "facebook": "https://www.facebook.com/share/1NgzNCeQqf/?mibextid=wwXIfr",
+    "photos": [
+      "img/bmxk7xy54-my5yleqs.jpg",
+      "img/bmxk7xy54-my5ylgx1.jpg",
+      "img/bmxk7xy54-my5ylixu.jpg",
+      "img/bmxk7xy54-my5yll5t.jpg",
+      "img/bmxk7xy54-my5yln4s.jpg",
+      "img/bmxk7xy54-my5ylovb.jpg"
+    ]
   },
   {
     "id": "bmxk811ko",
