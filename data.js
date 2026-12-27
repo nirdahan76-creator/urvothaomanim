@@ -877,7 +877,7 @@ window.BUSINESSES = [
     "short": "מרחב נשי – טיפולים וסדנאות",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "0525588500",
     "hours": null,
     "verified": false,
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
@@ -2152,7 +2152,7 @@ window.BUSINESSES = [
     "short": "",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "0526970530",
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
@@ -2551,7 +2551,7 @@ window.BUSINESSES = [
     "short": "",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "0526981200",
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
@@ -2692,7 +2692,7 @@ window.ROUTES = [
     "title": "סיבוב טעימות",
     "time": "צהריים",
     "icon": "🍛",
-    "text": "קארי טבעוני באננדה – ואחר כך קפה טרי מהקלייה באוליקה.",
+    "text": "קארי טבעוני באננדה או כנפיים במחתרת התאילנדית – ואחר כך קפה טרי מהקלייה באוליקה.",
     "stops": [
       "ananda",
       "olika"
