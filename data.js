@@ -2665,7 +2665,7 @@ window.BUSINESSES = [
     "short": "בר בפרדס",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "0506890897",
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
@@ -2678,7 +2678,7 @@ window.BUSINESSES = [
     "short": "אדריכלות נוף",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "0506890897",
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
