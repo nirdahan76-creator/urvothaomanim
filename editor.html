@@ -62,7 +62,7 @@
   .toast.on{opacity:1}
   dialog{border:0;border-radius:14px;max-width:640px;width:92vw}
   dialog textarea{height:50vh;direction:ltr;font-family:monospace;font-size:12px}
-  #bPub.dirty::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand2);margin-inline-start:6px;vertical-align:middle}
+  #bPub[data-n]::after{content:attr(data-n);display:inline-block;min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:99px;background:#EDA906;color:#33261A;font-size:13px;font-weight:700;text-align:center;margin-inline-start:6px;vertical-align:middle}
   #bPub[disabled]{opacity:.6}
   #pubDlg input{direction:ltr;text-align:left}
   .featbox{border:1.5px solid #d9a441;border-radius:10px;padding:6px 9px;margin-top:10px;background:#fffaf0}
@@ -749,9 +749,9 @@ $("#bSave").onclick = () => {
 $("#bCopy").onclick = async () => { try { await navigator.clipboard.writeText(exportJs()); toast("הקוד הועתק"); } catch { $("#dlgTxt").value = exportJs(); $("#dlg").showModal(); } };
 $("#bReset").onclick = async () => {
   if (!confirm("לבטל את כל השינויים שלא פורסמו ולחזור לגרסה שבאתר?")) return;
-  localStorage.removeItem(KEY); localStorage.removeItem(ENK); DEN = clone(EN0); markDirty();
-  if (gh()){ try { const f = await ghApi(gh(), "GET"); localStorage.setItem(SHAK, f.sha); return loadData(parseData(b64dec(f.content)), "נטענה הגרסה מהאתר"); } catch(e){ toast(e.message, 4000); } }
-  loadData(ORIGINAL, "אופס");
+  localStorage.removeItem(KEY); localStorage.removeItem(ENK); DEN = clone(LIVE_EN); markDirty();
+  if (gh()){ try { const f = await ghApi(gh(), "GET"); localStorage.setItem(SHAK, f.sha); LIVE = parseData(b64dec(f.content)); return loadData(LIVE, "נטענה הגרסה מהאתר"); } catch(e){ toast(e.message, 4000); } }
+  loadData(LIVE, "אופס");
 };
 function loadData(x, msg){ D = clone(x); selBiz = null; endFeatEdit(); fillForm(null); refresh(); map.setView([D.SITE.lat, D.SITE.lng], 18); if (msg) toast(msg); }
 
@@ -763,7 +763,27 @@ const gh = () => JSON.parse(localStorage.getItem(GHK) || "null");
   const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
   if (repo && !repo.includes(".") && c.owner.toLowerCase() === owner.toLowerCase() && c.repo !== repo){ c.repo = repo; localStorage.setItem(GHK, JSON.stringify(c)); }
 })();
-function markDirty(){ const b = $("#bPub"); if (b) b.classList.toggle("dirty", !!localStorage.getItem(KEY) || !!localStorage.getItem(ENK)); }
+// כמה עדכונים מחכים לפרסום: ההבדל בין הטיוטה לגרסה שבאתר. כל עסק, אירוע או סימון ששונה, נוסף או נמחק = 1
+let LIVE = clone(ORIGINAL), LIVE_EN = clone(EN0);
+const canon = v => JSON.stringify(v, (k, o) => o && typeof o === "object" && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map(x => [x, o[x]])) : o);
+function pendingCount(){
+  const ids = new Set(), diff = (tag, a, b) => { for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) if (canon((a || {})[k]) !== canon((b || {})[k])) ids.add(tag + k); };
+  const byId = l => Object.fromEntries((l || []).map(x => [x.id, x]));
+  // בלי מזהה (סימונים, מסלולים): סימון ששונה נחשב פעם אחת, לא כמחיקה + הוספה
+  const loose = (a, b) => { const left = (a || []).map(canon); let add = 0; for (const x of (b || []).map(canon)){ const i = left.indexOf(x); i < 0 ? add++ : left.splice(i, 1); } return Math.max(add, left.length); };
+  let n = 0;
+  if (localStorage.getItem(KEY)){
+    diff("biz:", byId(LIVE.BUSINESSES), byId(D.BUSINESSES)); diff("biz:", LIVE.COORDS, D.COORDS);   // פרטים ומיקום של אותו עסק = עדכון אחד
+    diff("evt:", byId(LIVE.EVENTS), byId(D.EVENTS)); diff("cat:", byId(LIVE.CATEGORIES), byId(D.CATEGORIES));
+    const site = ({ lat, lng, ...o }) => ({ ...o, nav: [lat, lng] }); diff("site:", site(LIVE.SITE), site(D.SITE));
+    n += loose(LIVE.FEATURES, D.FEATURES) + loose(LIVE.ROUTES, D.ROUTES);
+  }
+  if (localStorage.getItem(ENK)){ const { biz: a, ...ao } = LIVE_EN, { biz: b, ...bo } = DEN; diff("biz:", a, b); diff("en:", ao, bo); }
+  return n + ids.size;
+}
+function markDirty(){ const b = $("#bPub"); if (!b) return; const n = pendingCount();
+  if (n) b.dataset.n = n; else delete b.dataset.n;
+  b.title = !n ? "אין עדכונים שמחכים לפרסום" : n === 1 ? "עדכון אחד מחכה לפרסום" : n + " עדכונים מחכים לפרסום"; }
 const b64enc = s => { const u = new TextEncoder().encode(s); let t = ""; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
 function ghMsg(s, j){
@@ -793,7 +813,7 @@ async function syncLive(){
   const cfg = gh(); if (!cfg) return;
   let f; try { f = await ghApi(cfg, "GET"); } catch(e){ toast("לא ניתן לבדוק את הגרסה באתר: " + e.message, 4000); return; }
   let live; try { live = parseData(b64dec(f.content)); } catch(e){ toast(e.message, 4000); return; }
-  const draft = !!localStorage.getItem(KEY);
+  const draft = !!localStorage.getItem(KEY); LIVE = clone(live); markDirty();
   if (!draft){ localStorage.setItem(SHAK, f.sha); loadData(live); return; }
   if (localStorage.getItem(SHAK) === f.sha) return;
   if (confirm("באתר יש גרסה שפורסמה אחרי שהתחלתם את הטיוטה במכשיר הזה (אולי ממכשיר אחר).\n\nאישור = לטעון את הגרסה מהאתר (השינויים שלא פורסמו כאן יימחקו)\nביטול = להמשיך עם הטיוטה שבמכשיר")){
@@ -805,6 +825,7 @@ async function publish(){
   if (!confirm("לפרסם את הנתונים לאפליקציה?\nהמבקרים יראו את השינויים תוך כמה דקות.")) return;
   const btn = $("#bPub"); btn.disabled = true; btn.textContent = "⏳ מפרסם…";
   const put = sha => ghApi(cfg, "PUT", { message: "עדכון מהעורך – " + new Date().toLocaleString("he-IL"), content: b64enc(exportJs()), branch: cfg.branch, ...(sha ? {sha} : {}) });
+  const sent = clone(D);
   try {
     let res;
     try { res = await put(localStorage.getItem(SHAK)); }
@@ -814,12 +835,12 @@ async function publish(){
       let cur; try { cur = (await ghApi(cfg, "GET")).sha; } catch(e2){ if (e2.status !== 404) throw e2; }
       res = await put(cur);
     }
-    localStorage.setItem(SHAK, res.content.sha); localStorage.removeItem(KEY); markDirty();
+    localStorage.setItem(SHAK, res.content.sha); localStorage.removeItem(KEY); LIVE = sent; markDirty();
     if (localStorage.getItem(ENK)){
       const ecfg = { ...cfg, path: "en.js" };
       let esha; try { esha = (await ghApi(ecfg, "GET")).sha; } catch(e2){ if (e2.status !== 404) throw e2; }
       await ghApi(ecfg, "PUT", { message: "תרגומים לאנגלית מהעורך – " + new Date().toLocaleString("he-IL"), content: b64enc(exportEn()), branch: cfg.branch, ...(esha ? { sha: esha } : {}) });
-      localStorage.removeItem(ENK); markDirty();
+      localStorage.removeItem(ENK); LIVE_EN = clone(DEN); markDirty();
     }
     toast("✔ פורסם! המבקרים יראו את העדכון תוך כמה דקות", 3500);
   } catch(e){ alert("הפרסום נכשל: " + e.message); }
