@@ -577,6 +577,11 @@ function openState(b, now = new Date()){
 // ---- עסקים מובילים (מקודמים בתשלום): featured + תאריך סיום אופציונלי ----
 const todayYmd = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const isFeat = b => !!b.featured && (!b.featuredUntil || b.featuredUntil >= todayYmd());
+// ---- חבילות (כמו בדף לעסקים): עד תאריך ההשקה (SITE.launch, נקבע בעורך; ריק = עוד לא הושק) דף כל עסק מוצג במלואו.
+// מיום ההשקה: בסיסי = 0 · חברות במועדון = 1 (רשתות חברתיות, הטבות) · עסק מוביל = 2 (גם תמונות ו-וואטסאפ)
+const launched = () => !!S.launch && todayYmd() >= S.launch;
+const isClub = b => !!b.club && (!b.clubUntil || b.clubUntil >= todayYmd());
+const planOf = b => !launched() || isFeat(b) ? 2 : isClub(b) ? 1 : 0;
 // סדר אקראי למובילים – מוגרל פעם אחת בכל פתיחה (לא קופץ כל דקה), הוגן לכל המובילים
 const featRank = Object.fromEntries(B.map(b => [b.id, Math.random()]));
 const byFeat = (a, b) => featRank[a.id] - featRank[b.id];
@@ -599,7 +604,7 @@ function toggleFav(id){ favs.has(id) ? favs.delete(id) : favs.add(id); localStor
 function bizRow(b){
   const st = openState(b), c = catOf(b.cat), f = isFeat(b);
   return `<div class="card biz ${f?"feat":""}" data-biz="${b.id}">
-    <div class="av">${f && b.photos?.length ? `<img src="${esc(b.photos[0])}" alt="" loading="lazy">` : c.icon}</div>
+    <div class="av">${planOf(b) >= 2 && b.photos?.length ? `<img src="${esc(b.photos[0])}" alt="" loading="lazy">` : c.icon}</div>
     <div class="t"><b>${esc(b.name)}</b><small>${esc(b.short)}</small>
       ${f?`<span class="badge feat">⭐ ${T("מוביל")}</span> `:""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span>${b.verified===false?` <span class="badge unk">${T("לאימות")}</span>`:""} <span class="unitno">· ${T("יחידה {0}", b.unit)}</span></div>
     <button class="fav" data-fav="${b.id}" aria-label="${T("מועדף")}">${favs.has(b.id)?"❤️":"🤍"}</button>
@@ -826,13 +831,13 @@ document.addEventListener("visibilitychange", () => { if (!me.on) return; docume
 // ---- detail sheet ----
 function openBiz(id){
   const b = byId(id); if (!b) return;
-  const st = openState(b), c = catOf(b.cat), d = new Date().getDay(), f = isFeat(b);
+  const st = openState(b), c = catOf(b.cat), d = new Date().getDay(), f = isFeat(b), plan = planOf(b);
   track("צפייה בעסק", b);
-  const wa = f && b.whatsapp ? "https://wa.me/" + b.whatsapp.replace(/\D/g, "").replace(/^0/, "972") : "";
+  const wa = plan >= 2 && b.whatsapp ? "https://wa.me/" + b.whatsapp.replace(/\D/g, "").replace(/^0/, "972") : "";
   $("#sheetBody").innerHTML = `
     <div style="display:flex;gap:12px;align-items:center"><div class="biz"><div class="av">${c.icon}</div></div>
       <div><h3>${esc(b.name)}</h3><div style="color:var(--muted);font-size:14px">${c.label} · ${T("יחידה {0}", b.unit)}</div></div></div>
-    ${f && b.photos?.length ? `<div class="gal">${b.photos.map(p => `<img src="${esc(p)}" alt="${esc(b.name)}" loading="lazy">`).join("")}</div>` : ""}
+    ${plan >= 2 && b.photos?.length ? `<div class="gal">${b.photos.map(p => `<img src="${esc(p)}" alt="${esc(b.name)}" loading="lazy">`).join("")}</div>` : ""}
     <p>${f?`<span class="badge feat">⭐ ${T("עסק מוביל")}</span> `:""}<span class="badge ${st.open===null?"unk":st.open?"open":"closed"}">${st.text}</span></p>
     <p>${esc(b.desc)}</p>
     ${cpnValid(b) ? cpnCard(b, true) : ""}
@@ -843,7 +848,7 @@ function openBiz(id){
     <table class="hrs">${b.hours.map((h,i)=>`<tr class="${i===d?"today":""}"><td>${DAYS[i]}</td><td style="text-align:end" dir="ltr">${h?`${h[0]}–${h[1]}`:T("סגור")}</td></tr>`).join("")}</table>${b.hoursFrom==="google"?`<p style="color:var(--muted);font-size:13px;margin-top:4px">${T("שעות הפתיחה: מידע מ-Google")}</p>`:""}${b.hoursGeneral?`<p style="color:var(--muted);font-size:13px;margin-top:4px">${T("אלה השעות הכלליות של המתחם (לפי אתר אורוות האומנים) – בעסק עצמו ייתכנו שינויים.")}</p>`:""}`:`<p style="color:var(--muted);font-size:14px">${T("שעות הפתיחה עדיין לא עודכנו. שעות כלליות במתחם:")} ${esc(S.generalHours)}</p>`}
     <div class="row">
       ${COORDS[b.id]?`<button class="btn" data-showmap="${b.id}">🗺️ ${T("הצג במפה")}</button>`:""}
-      ${b.phone?`<a class="btn alt" data-t="טלפון" href="tel:${esc(b.phone)}">📞 ${T("התקשרו")}</a>`:""}${b.instagram?`<a class="btn alt" data-t="אינסטגרם" href="${esc(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}${b.facebook?`<a class="btn alt" data-t="פייסבוק" href="${esc(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`:""}${b.tiktok?`<a class="btn alt" data-t="טיקטוק" href="${esc(b.tiktok)}" target="_blank" rel="noopener">TikTok</a>`:""}
+      ${b.phone?`<a class="btn alt" data-t="טלפון" href="tel:${esc(b.phone)}">📞 ${T("התקשרו")}</a>`:""}${plan>=1&&b.instagram?`<a class="btn alt" data-t="אינסטגרם" href="${esc(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`:""}${plan>=1&&b.facebook?`<a class="btn alt" data-t="פייסבוק" href="${esc(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`:""}${plan>=1&&b.tiktok?`<a class="btn alt" data-t="טיקטוק" href="${esc(b.tiktok)}" target="_blank" rel="noopener">TikTok</a>`:""}
     </div>
     ${wa?`<a class="btn wa" data-t="וואטסאפ" href="${esc(wa)}" target="_blank" rel="noopener">💬 ${T("וואטסאפ להזמנות ושאלות")}</a>`:""}
     ${b.link?`<a class="btn alt" data-t="אתר" href="${esc(b.link)}" target="_blank" rel="noopener">🎟️ ${T("אתר / לוח אירועים")}</a>`:""}
@@ -871,7 +876,7 @@ function liveClock(){
 }
 
 // ---- קופונים ----
-const cpnValid = b => !!(b && b.coupon && b.coupon.title && (!b.coupon.until || b.coupon.until >= todayYmd()));
+const cpnValid = b => !!(b && planOf(b) >= 1 && b.coupon && b.coupon.title && (!b.coupon.until || b.coupon.until >= todayYmd()));
 // הטבה לחברי מועדון בלבד: נעולה למי שלא הצטרף (רק כשהמועדון פעיל; אחרת היא פתוחה לכולם)
 function cpnLocked(b){ return !!(b.coupon.members && clubOn() && !clubMe()); }
 const cpnKey = b => [b.id, b.coupon.title, b.coupon.until || ""].join("|");
