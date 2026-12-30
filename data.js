@@ -832,8 +832,8 @@ window.BUSINESSES = [
     "unit": 23,
     "name": "ביאינג",
     "cat": "wellness",
-    "short": "מרכז וולנס לגוף ולנפש",
-    "desc": "מרחב לנוע, לנשום ולהיות - שפע שיעורי כושר ותנועה, אקסטטיק דאנס, מרחב עבודה, מתחם ריקאברי (סאונה וקרח) וקהילה של אנשים מקסימים 🩵 \nבית קפה ובר בריאות פתוח לכולםן🌱",
+    "short": "מתחם רווחה, טיפולים וסדנאות",
+    "desc": "",
     "tags": [],
     "phone": "055-684-6313",
     "hours": [
@@ -859,27 +859,15 @@ window.BUSINESSES = [
       ],
       [
         "08:00",
-        "16:00"
+        "16:30"
       ],
-      [
-        "17:00",
-        "22:00"
-      ]
+      null
     ],
-    "verified": true,
+    "verified": false,
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "hoursFrom": "google",
     "link": "https://www.beingspace.co.il/",
-    "googleId": "ChIJj1Als-0PHRURvydIIghC6Cg",
-    "instagram": "https://www.instagram.com/being.wellness.center?dmpr=dzB5ODd5YjhvMm9h&utm_source=qr",
-    "facebook": "https://www.facebook.com/share/19xvmC2yTN/?mibextid=wwXIfr",
-    "tiktok": "https://www.tiktok.com/@being.wellness.cen?_r=1&_t=ZS-9CdBWnlqQ4a",
-    "photos": [
-      "img/o2-my8nxiqj.jpg",
-      "img/o2-my8nxkqa.jpg",
-      "img/o2-my8nxne3.jpg",
-      "img/o2-my8nxozz.jpg",
-      "img/o2-my8nxqub.jpg"
-    ]
+    "googleId": "ChIJj1Als-0PHRURvydIIghC6Cg"
   },
   {
     "id": "o3",
@@ -1951,43 +1939,50 @@ window.BUSINESSES = [
     "unit": 67,
     "name": "ביאינג קפה",
     "cat": "coffee",
-    "short": "בית קפה",
-    "desc": "",
+    "short": "בר בריאות ומטבח ביתי מהצומח🌱",
+    "desc": "הכל נעשה כאן אצלנו מאפס\nמחומרי גלם איכותיים\nומתוך מחשבה על בריאות, איזון וטעם\n\nתפריט עשיר בסיבים תזונתיים, חלבון, פטריות מרפא, מאקה, ספירולינה\nועוד המון רכיבים טובים שמכניסים אנרגיה חיונית וקלילה לגוף\n\nטעמים של בית\nבגרסת הצומח🌿\n\nאה, וכן\nיש פה גם מרכז וולנס",
     "tags": [],
-    "phone": "",
+    "phone": "055-684-6313",
     "hours": [
       [
         "09:00",
-        "23:00"
+        "20:00"
       ],
       [
         "09:00",
-        "23:00"
+        "20:00"
       ],
       [
         "09:00",
-        "23:00"
+        "20:00"
       ],
       [
         "09:00",
-        "23:00"
+        "20:00"
       ],
       [
         "09:00",
-        "23:00"
+        "20:00"
       ],
       [
         "09:00",
         "15:00"
       ],
-      [
-        "19:00",
-        "23:00"
-      ]
+      null
     ],
-    "hoursGeneral": true,
-    "verified": false,
-    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)"
+    "verified": true,
+    "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
+    "instagram": "https://www.instagram.com/being.wellness.center?bqrl=dzB5ODd5YjhvMm9h&utm_source=qr",
+    "facebook": "https://www.facebook.com/share/19xvmC2yTN/?mibextid=wwXIfr",
+    "tiktok": "https://www.tiktok.com/@being.wellness.cen?_r=1&_t=ZS-9CdCTKYdamy",
+    "link": "https://www.beingspace.co.il/",
+    "photos": [
+      "img/o46-my9mliuo.jpg",
+      "img/o46-my9mlm8p.jpg",
+      "img/o46-my9mlnyd.jpg",
+      "img/o46-my9mlpxd.jpg",
+      "img/o46-my9mlri9.jpg"
+    ]
   },
   {
     "id": "o47",
@@ -2222,7 +2217,7 @@ window.BUSINESSES = [
     "short": "",
     "desc": "",
     "tags": [],
-    "phone": "0505452044",
+    "phone": "",
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
@@ -3040,6 +3035,13 @@ window.EVENTS = [
     "day": "2026-12-30",
     "time": "19:00",
     "end": "23:00"
+  },
+  {
+    "id": "emy9mmq2ztqy",
+    "biz": "o47",
+    "title": "אפילו בספרד יודעים שלא מסיימים את השנה בלי צ׳ורוס ❤️",
+    "text": "מחכים לכם בסילבסטר עם מלא דברים טעימים 🤤 · אווירה אש 🔥 🔥 · וכמובן שאיך אפשר להתחיל את השנה בלי הפתעות חדשות 🫶🏽",
+    "day": "2026-12-31"
   }
 ];
 
