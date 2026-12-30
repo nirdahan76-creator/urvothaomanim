@@ -2673,8 +2673,7 @@ window.BUSINESSES = [
     "phone": "0522858047",
     "hours": null,
     "verified": true,
-    "source": "עורך המפה",
-    "featured": true
+    "source": "עורך המפה"
   },
   {
     "id": "bmy2ihmel",
