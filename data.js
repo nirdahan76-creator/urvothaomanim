@@ -2714,6 +2714,19 @@ window.BUSINESSES = [
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
+  },
+  {
+    "id": "bmy9u5672",
+    "unit": 104,
+    "name": "עיסוי רפואי",
+    "cat": "community",
+    "short": "לגוף ולנפש",
+    "desc": "",
+    "tags": [],
+    "phone": "0547421771",
+    "hours": null,
+    "verified": true,
+    "source": "עורך המפה"
   }
 ];
 
@@ -3369,6 +3382,10 @@ window.COORDS = {
   "bmy5f7vhy": [
     32.472014,
     34.981802
+  ],
+  "bmy9u5672": [
+    32.472316,
+    34.980538
   ]
 };
 
