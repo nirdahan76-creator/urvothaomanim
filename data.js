@@ -832,8 +832,8 @@ window.BUSINESSES = [
     "unit": 23,
     "name": "ביאינג",
     "cat": "wellness",
-    "short": "מתחם רווחה, טיפולים וסדנאות",
-    "desc": "",
+    "short": "מרכז וולנס לגוף ולנפש",
+    "desc": "מרחב לנוע, לנשום ולהיות - שפע שיעורי כושר ותנועה, אקסטטיק דאנס, מרחב עבודה, מתחם ריקאברי (סאונה וקרח) וקהילה של אנשים מקסימים 🩵 \nבית קפה ובר בריאות פתוח לכולםן🌱",
     "tags": [],
     "phone": "055-684-6313",
     "hours": [
@@ -859,15 +859,27 @@ window.BUSINESSES = [
       ],
       [
         "08:00",
-        "16:30"
+        "16:00"
       ],
-      null
+      [
+        "17:00",
+        "22:00"
+      ]
     ],
-    "verified": false,
+    "verified": true,
     "source": "אתר אורוות האומנים – העסקים שלנו (urvothamanim.co.il)",
-    "hoursFrom": "google",
     "link": "https://www.beingspace.co.il/",
-    "googleId": "ChIJj1Als-0PHRURvydIIghC6Cg"
+    "googleId": "ChIJj1Als-0PHRURvydIIghC6Cg",
+    "instagram": "https://www.instagram.com/being.wellness.center?dmpr=dzB5ODd5YjhvMm9h&utm_source=qr",
+    "facebook": "https://www.facebook.com/share/19xvmC2yTN/?mibextid=wwXIfr",
+    "tiktok": "https://www.tiktok.com/@being.wellness.cen?_r=1&_t=ZS-9CdBWnlqQ4a",
+    "photos": [
+      "img/o2-my8nxiqj.jpg",
+      "img/o2-my8nxkqa.jpg",
+      "img/o2-my8nxne3.jpg",
+      "img/o2-my8nxozz.jpg",
+      "img/o2-my8nxqub.jpg"
+    ]
   },
   {
     "id": "o3",
@@ -2217,7 +2229,7 @@ window.BUSINESSES = [
     "short": "",
     "desc": "",
     "tags": [],
-    "phone": "",
+    "phone": "0505452044",
     "hours": null,
     "verified": true,
     "source": "עורך המפה"
