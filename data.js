@@ -1957,23 +1957,23 @@ window.BUSINESSES = [
     "phone": "055-684-6313",
     "hours": [
       [
-        "09:00",
+        "08:00",
         "20:00"
       ],
       [
-        "09:00",
+        "08:00",
         "20:00"
       ],
       [
-        "09:00",
+        "08:00",
         "20:00"
       ],
       [
-        "09:00",
+        "08:00",
         "20:00"
       ],
       [
-        "09:00",
+        "08:00",
         "20:00"
       ],
       [
@@ -2116,8 +2116,8 @@ window.BUSINESSES = [
     "unit": 76,
     "name": "המאורה",
     "cat": "design",
-    "short": "חנות",
-    "desc": "",
+    "short": "חנות דיסקים תקליטים וקלטות",
+    "desc": "מגוון עצום של מוזיקה על תקליטים , דיסקים , קלטות\nמוזמנים לחפירות :)",
     "tags": [],
     "phone": "050-889-5581",
     "hours": [
@@ -2129,7 +2129,10 @@ window.BUSINESSES = [
         "11:00",
         "18:00"
       ],
-      null,
+      [
+        "11:00",
+        "17:30"
+      ],
       [
         "11:00",
         "18:00"
@@ -2144,11 +2147,16 @@ window.BUSINESSES = [
       ],
       null
     ],
-    "hoursFrom": "google",
-    "verified": false,
+    "verified": true,
     "source": "Google Places",
     "googleId": "ChIJdYF4kdQPHRURE4IW4e3wFFo",
-    "featured": true
+    "featured": true,
+    "instagram": "https://hameurarecordshop",
+    "facebook": "https://המאורה",
+    "photos": [
+      "img/g8-myag6ryg.jpg",
+      "img/g8-myag6xfs.jpg"
+    ]
   },
   {
     "id": "bmxk7ot5y",
@@ -3083,6 +3091,14 @@ window.EVENTS = [
     "title": "השנה החדשה הולכת להתחיל עם הרבה פקה פקה! 🐔🥂",
     "text": "נפרדים מ־2026 ופותחים את 2027 כמו שצריך – עם פקקים שעפים, שמפניה, אוכל מטורף, אלכוהול, הפתעות ואווירה שעושה חשק להישאר עד השנה הבאה! · תביאו את החברים, תגיעו רעבים ותתכוננו לערב חגיגי במיוחד. · 🍾 חמישי | 31.12.26 · 📍 פקה פקה – אורוות…",
     "day": "2026-12-31"
+  },
+  {
+    "id": "emyag95il384",
+    "biz": "leiblev",
+    "title": "סילבסטר אצלנו בלֵייבַּלֵב",
+    "text": "עם @mrjones_jonah · מי · שלא · בא · מפסיד · כרטיסים כאן:",
+    "day": "2026-12-31",
+    "link": "https://web.vibez.io/events/10eaa3cd-eda6-4dbb-bc24-94b339a518cb"
   }
 ];
 
